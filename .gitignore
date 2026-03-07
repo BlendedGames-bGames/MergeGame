@@ -1,3 +1,19 @@
 # Godot 4+ specific ignores
 .godot/
 /android/
+
+# Archivos temporales
+.import/
+export_presets.cfg
+*.tmp
+*.log
+
+# Ejecutables
+*.exe
+*.apk
+*.idsig
+
+# Carpeta de builds
+EXEs/
+
+
