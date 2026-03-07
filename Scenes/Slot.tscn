@@ -1,0 +1,42 @@
+[gd_scene load_steps=2 format=3 uid="uid://bn3t1g2rx366h"]
+
+[ext_resource type="Script" uid="uid://elctdykqy0hd" path="res://Scripts/Grid/Slot.gd" id="1_vqo0j"]
+
+[node name="Slot" type="PanelContainer"]
+custom_minimum_size = Vector2(96, 96)
+offset_right = 64.0
+offset_bottom = 64.0
+script = ExtResource("1_vqo0j")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 2
+
+[node name="IconoItem" type="TextureRect" parent="Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="BloqueoItem" type="TextureRect" parent="Button"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Tiempo" type="TextureRect" parent="Button"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -26.0
+offset_top = -21.0
+grow_horizontal = 0
+grow_vertical = 0

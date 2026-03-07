@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3 uid="uid://cbi68rvjxvlte"]
+
+[ext_resource type="Texture2D" uid="uid://dtbe1o3r6u07p" path="res://Assets/Items/botella-agua1.png" id="1_u2a0i"]
+[ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://Scripts/Resources/ItemBase.gd" id="2_ldilg"]
+
+[resource]
+script = ExtResource("2_ldilg")
+nombre = "lata de agua"
+tipo = "botella-agua"
+nivel = 1
+descripcion = "Una lata pequeña"
+icono = ExtResource("1_u2a0i")
+is_fusion = true
+precio = 10.0
+bloqueado = false
+item_id = "agua1"
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"

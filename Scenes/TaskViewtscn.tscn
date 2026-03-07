@@ -1,0 +1,51 @@
+[gd_scene load_steps=2 format=3 uid="uid://bvc5uj44fxfqv"]
+
+[ext_resource type="Script" uid="uid://bh36j4e1sno24" path="res://Scripts/Task/TaskView.gd" id="1_rhewh"]
+
+[node name="TaskView" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_rhewh")
+
+[node name="DragArea" type="Control" parent="."]
+custom_minimum_size = Vector2(50, 50)
+anchors_preset = 0
+offset_right = 721.0
+offset_bottom = 136.0
+
+[node name="Content" type="Control" parent="DragArea"]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 593.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 0
+mouse_filter = 1
+
+[node name="ColorRect" type="ColorRect" parent="DragArea/Content"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.719903, 0.842981, 0.920027, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="DragArea/Content/ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 50
+theme_override_constants/margin_right = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="DragArea/Content/ColorRect/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 250

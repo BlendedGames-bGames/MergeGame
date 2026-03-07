@@ -1,0 +1,56 @@
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
+
+config_version=5
+
+[application]
+
+config/name="Merge2"
+run/main_scene="uid://c1cbpg31luq54"
+config/features=PackedStringArray("4.4", "GL Compatibility")
+config/icon="res://icon.svg"
+
+[autoload]
+
+Managergrids="*res://Scripts/Manager/ManagerGrids.gd"
+Managergenerator="*res://Scripts/Manager/ManagerGenerator.gd"
+Manageruser="*res://Scripts/Manager/ManagerUser.gd"
+Manageritem="*res://Scripts/Manager/ManagerItem.gd"
+Systemfusion="*res://Scripts/SystemFusion.gd"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/stretch/mode="viewport"
+window/handheld/orientation=1
+
+[file_customization]
+
+folder_colors={
+"res://Assets/": "yellow",
+"res://EXEs/": "gray",
+"res://Resouces/": "red",
+"res://Resouces/GridItems/": "red",
+"res://Resouces/Items/": "red",
+"res://Scenes/": "green",
+"res://Scripts/": "blue"
+}
+
+[input_devices]
+
+pointing/android/enable_long_press_as_right_click=true
+pointing/emulate_touch_from_mouse=true
+
+[rendering]
+
+textures/canvas_textures/default_texture_filter=0
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
+2d/snap/snap_2d_transforms_to_pixel=true

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3 uid="uid://degglugcb318k"]
+
+[ext_resource type="Texture2D" uid="uid://ihjnow7jkf0c" path="res://Assets/Items/pan3.png" id="1_71osv"]
+[ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://Scripts/Resources/ItemBase.gd" id="1_iabqb"]
+
+[resource]
+script = ExtResource("1_iabqb")
+nombre = "hamburguesa"
+tipo = "pan"
+nivel = 3
+descripcion = "hburguesa básica"
+icono = ExtResource("1_71osv")
+is_fusion = false
+precio = 15.0
+bloqueado = false
+item_id = "pan3"
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"
