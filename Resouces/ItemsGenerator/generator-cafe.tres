@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="ItemGenerator" load_steps=5 format=3 uid="uid://c71g6eyk7i537"]
+
+[ext_resource type="Texture2D" uid="uid://b82yell2c0271" path="res://Assets/ItemGenerator/generador1.png" id="1_m5c2b"]
+[ext_resource type="Resource" uid="uid://cbi68rvjxvlte" path="res://Resouces/Items/cafe1.tres" id="2_0xnpi"]
+[ext_resource type="Resource" uid="uid://bi4jy7xyd40ch" path="res://Resouces/Items/cafe2.tres" id="3_e1tr3"]
+[ext_resource type="Script" uid="uid://c47selptss5pr" path="res://Scripts/Resources/ItemGenerator.gd" id="4_lxowr"]
+
+[resource]
+script = ExtResource("4_lxowr")
+items = {
+ExtResource("2_0xnpi"): 0.5,
+ExtResource("3_e1tr3"): 0.5
+}
+uses_max = 3
+cooldown_max = 10.0
+nombre = "generador1"
+tipo = "generador"
+nivel = 1
+descripcion = "es un generador"
+icono = ExtResource("1_m5c2b")
+is_fusion = false
+precio = 30.0
+bloqueado = false
+item_id = "generator_cafe"
+metadata/_custom_type_script = "uid://c47selptss5pr"

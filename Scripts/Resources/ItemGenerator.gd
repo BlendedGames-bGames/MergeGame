@@ -2,8 +2,8 @@ extends ItemBase
 class_name ItemGenerator
 
 @export var items: Dictionary = {}   # { ItemBase : probabilidad }
-@export var uses_max: int = 3
-@export var cooldown_max: float = 60.0   # segundos
+@export var uses_max: int
+@export var cooldown_max: float  # segundos que dura el enfriamiento
 
 var uses_current: int = 0
 var cooldown_end_time: float = 0.0   # timestamp absoluto
@@ -11,41 +11,34 @@ var cooldown_end_time: float = 0.0   # timestamp absoluto
 '''Método para incializar el generador'''
 func initialize_runtime() -> void:
 	update_state_from_time()
-	
-	if uses_current <= 0 and cooldown_end_time <= 0:
-		uses_current = uses_max
+
+	if cooldown_end_time <= 0:
+		if uses_current <= 0:
+			uses_current = uses_max
 		
 '''Método que ve el tiempo de ahora'''
 func _now() -> float:
 	return Time.get_unix_time_from_system()
 	
 '''Método para actualizar la recarga'''
-func update_state_from_time() -> void:
-	if cooldown_end_time <= 0:
-		return
-	
+func update_state_from_time():
 	var now = _now()
-	
-	if now >= cooldown_end_time:
+
+	# protección contra valores corruptos
+	if cooldown_end_time > now + 86400: # más de 1 día en el futuro
+		cooldown_end_time = 0
+		uses_current = uses_max
+		return
+
+	if cooldown_end_time > 0 and now >= cooldown_end_time:
 		cooldown_end_time = 0
 		uses_current = uses_max
 		
-'''Método que verifica si se está en tiempo de enfriamiento'''
-func is_on_cooldown() -> bool:
-	update_state_from_time()
-	
-	if cooldown_end_time <= 0:
-		return false
-	
-	return _now() < cooldown_end_time
+		
 	
 '''Método que verifica si se puede generar'''
 func can_generate() -> bool:
 	update_state_from_time()
-	
-	if is_on_cooldown():
-		return false
-	
 	return uses_current > 0
 	
 '''Método que recopila el tiempo restante'''
@@ -61,30 +54,36 @@ func get_remaining_cooldown() -> float:
 func generate_item() -> ItemBase:
 	update_state_from_time()
 	
-	if not can_generate():
-		print("No puede generar (cooldown o sin usos)")
+	print("NOW:", _now())
+	print("COOLDOWN_MAX:", cooldown_max)
+	print("SET END:", _now() + cooldown_max)
+
+	if uses_current <= 0:
+		print("No puede generar (cooldown)")
+		print("Tiempo restante:", get_remaining_cooldown())
 		return null
+
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var rand_value = rng.randf()
 	
-	var rand_value := randf()
 	var cumulative := 0.0
-	
+
 	for item in items.keys():
 		cumulative += items[item]
-		
+
 		if rand_value <= cumulative:
-			
+
 			uses_current -= 1
-			
-			# Si se quedó sin usos → iniciar cooldown
+
 			if uses_current <= 0:
 				cooldown_end_time = _now() + cooldown_max
-			
+
 			var new_item = item.duplicate(true)
-			
-			# Si genera otro generador
+
 			if new_item is ItemGenerator:
 				new_item.initialize_runtime()
-			
+
 			return new_item
-	
+
 	return null

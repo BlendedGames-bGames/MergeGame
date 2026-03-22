@@ -55,7 +55,7 @@ func _ready() -> void:
 func _spawn_initial_items():
 	var a = preload("res://Resouces/Items/pan1.tres")
 	var b = preload("res://Resouces/Items/pan2.tres")
-	var c = preload("res://Resouces/ItemsGenerator/generator-agua.tres")
+	var c = preload("res://Resouces/ItemsGenerator/generator-cafe.tres")
 	var d = preload("res://Resouces/ItemsGenerator/generator-pan.tres")
 
 	var slot0 = board.gridContainer.get_child(0)
@@ -73,7 +73,7 @@ func _spawn_initial_items():
 
 
 func _refresh_ui():
-	board.sync_grid_ui()
+	board._sync_ui()
 	
 '''Método para ir a world'''
 func button_to_world():

@@ -1,8 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://dw5jevrrmsf0r"]
+[gd_scene load_steps=5 format=3 uid="uid://dw5jevrrmsf0r"]
 
 [ext_resource type="Script" uid="uid://dcd8vnpcfj4i5" path="res://Scripts/UIWorld.gd" id="1_grgb0"]
 [ext_resource type="PackedScene" uid="uid://d0mxmh6lnmxhy" path="res://Scenes/TopBar.tscn" id="2_q0rk8"]
 [ext_resource type="PackedScene" uid="uid://ddpqe2ku2m33g" path="res://Scenes/LoggerLSG.tscn" id="3_k7s31"]
+[ext_resource type="Texture2D" uid="uid://l5mdsh77girp" path="res://Assets/Gemini_Generated_Image_s458qps458qps458.png" id="4_j8y7m"]
 
 [node name="UIWorld" type="Node2D"]
 script = ExtResource("1_grgb0")
@@ -42,3 +43,8 @@ offset_top = -187.0
 offset_right = -357.0
 offset_bottom = -187.0
 size_flags_horizontal = 4
+
+[node name="GeminiGeneratedImageS458Qps458Qps458" type="Sprite2D" parent="."]
+position = Vector2(364.5, 648.5)
+scale = Vector2(0.477214, 0.46548)
+texture = ExtResource("4_j8y7m")

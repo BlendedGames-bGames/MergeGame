@@ -2,13 +2,15 @@ extends Node
 class_name ManagerItem
 
 var items := {
-	"agua1": preload("res://Resouces/Items/botella-agua1.tres"),
-	"agua2": preload("res://Resouces/Items/botella-agua2.tres"),
-	"agua3": preload("res://Resouces/Items/botella-agua3.tres"),
+	"cafe1": preload("res://Resouces/Items/cafe1.tres"),
+	"cafe2": preload("res://Resouces/Items/cafe2.tres"),
+	"cafe3": preload("res://Resouces/Items/cafe3.tres"),
+	"cafe4": preload("res://Resouces/Items/cafe4.tres"),
 	"pan1": preload("res://Resouces/Items/pan1.tres"),
 	"pan2": preload("res://Resouces/Items/pan2.tres"),
 	"pan3": preload("res://Resouces/Items/pan3.tres"),
-	"generator_agua": preload("res://Resouces/ItemsGenerator/generator-agua.tres"),
+	"pan4": preload("res://Resouces/Items/pan4.tres"),
+	"generator_cafe": preload("res://Resouces/ItemsGenerator/generator-cafe.tres"),
 	"generator_pan": preload("res://Resouces/ItemsGenerator/generator-pan.tres")
 }
 

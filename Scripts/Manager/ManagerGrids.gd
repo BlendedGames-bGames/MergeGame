@@ -1,14 +1,19 @@
 extends Node
 class_name ManagerGrids
 
+enum GridType {
+	MAIN,
+	INVENTORY
+}
+
 var grids := {
-	"main": {
+	GridType.MAIN: {
 		"resource": preload("res://Resouces/GridItems/main-items.tres"),
 		"ancho": 16,
 		"largo": 4,
 		"instance": null
 	},
-	"inventory": {
+	GridType.INVENTORY: {
 		"resource": preload("res://Resouces/GridItems/inventory-items.tres"),
 		"ancho": 5,
 		"largo": 4,
@@ -16,34 +21,39 @@ var grids := {
 	},
 }
 
-
 var save_pending := false
 
-'''Método para obtener la grilla'''
-func get_grid(key: String) -> GridItems:
-	if not grids.has(key):
+func get_grid(tipo: int) -> GridItems:
+	if not grids.has(tipo):
+		push_error("GridType inválido")
 		return null
-	if grids[key].instance == null:
-		# duplicar el recurso la primera vez para crear una instancia independiente
-		grids[key].instance = grids[key].resource.duplicate(true)
-	return grids[key].instance
+		
+	if grids[tipo].instance == null:
+		grids[tipo].instance = grids[tipo].resource.duplicate(true)
+		
+	return grids[tipo].instance
+
 	
 '''Método para obtener las dimensiones de la grilla'''
-func get_dimensions(key: String) -> Dictionary:
+func get_dimensions(tipo: int) -> Dictionary:
+	if not grids.has(tipo):
+		return {}
+		
 	return {
-		"ancho": grids[key].ancho,
-		"largo": grids[key].largo
-	} if key in grids else {}
+		"ancho": grids[tipo].ancho,
+		"largo": grids[tipo].largo
+	}
 	
 '''Método para guardar datos de las grillas'''
 func save_game():
 	var save := SaveGame.new()
 	
-	save.grid_main_data = get_grid("main").serialize()
-	save.grid_inventory_data = get_grid("inventory").serialize()
+	save.grid_main_data = get_grid(GridType.MAIN).serialize()
+	save.grid_inventory_data = get_grid(GridType.INVENTORY).serialize()
 	
 	ResourceSaver.save(save, "user://savegame.tres")
 	print("Juego guardado")
+
 	
 '''Método para cargar datos de las grillas guardados anteriormente'''
 func load_game():
@@ -52,16 +62,14 @@ func load_game():
 	
 	var save = load("user://savegame.tres")
 	
-	get_grid("main").deserialize(save.grid_main_data)
-	get_grid("inventory").deserialize(save.grid_inventory_data)
+	get_grid(GridType.MAIN).deserialize(save.grid_main_data)
+	get_grid(GridType.INVENTORY).deserialize(save.grid_inventory_data)
 	
-	for item in get_grid("main").gridItems:
-		if item is ItemGenerator:
-			item.update_state_from_time()
-
-	for item in get_grid("inventory").gridItems:
-		if item is ItemGenerator:
-			item.update_state_from_time()
+	# actualizar generadores
+	for tipo in grids.keys():
+		for item in get_grid(tipo).gridItems:
+			if item is ItemGenerator:
+				item.update_state_from_time()
 	
 	print("Juego cargado")
 	

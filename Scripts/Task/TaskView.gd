@@ -22,11 +22,13 @@ var list_taskview : Array = main_task.get_list_task()
 @onready var drag_area: Control = $DragArea
 @onready var content: Control = $DragArea/Content 
 @onready var hboxcontainer : HBoxContainer = $DragArea/Content/ColorRect/MarginContainer/HBoxContainer
+@onready var background: ColorRect = $DragArea/Content/ColorRect
 var TaskScene := preload("res://Scenes/Task.tscn")
 
 func _ready():
 	# Para captar el movimiento
 	drag_area.mouse_filter = Control.MOUSE_FILTER_PASS
+	_update_background_size()
 	
 	if has_node("MergeGrid"):
 		$MergeGrid.mouse_filter = Control.MOUSE_FILTER_STOP
@@ -62,22 +64,26 @@ func _process(delta):
 		
 '''Método para agregar una tarea'''
 func add_task() -> void:
-	var list_items = main_task.create_task("main")
+	var list_items = main_task.create_task(ManagerGrids.GridType.MAIN)
 	var new_task = TaskScene.instantiate() 
 	
 	# agregar new_task como hijo de HBoxContainer
 	hboxcontainer.add_child(new_task)
 	new_task.init_icon_task(list_items)
+	
+	_update_background_size()
+	
 	print("create_task: new task listo")
 	
 	
 '''Método para marcar los items'''
 func _on_grid_updated() -> void:
-	var current_items = Managergrids.get_grid("main").gridItems
+	var current_items = Managergrids.get_grid(ManagerGrids.GridType.MAIN).gridItems
 	for task in hboxcontainer.get_children():
 		if task is Task:
 			task.update_state(current_items)
 
+'''Método para el arrastre de Content'''
 func _input(event):
 	# INICIO / FIN DRAG
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
@@ -122,3 +128,9 @@ func _end_drag() -> void:
 '''Método que verifica si una posición dada está dentro del área de arrastre'''
 func _is_inside_drag_area(pos: Vector2) -> bool:
 	return drag_area.get_global_rect().has_point(pos)
+	
+'''Método para alargar el fondo en caso de más tareas'''
+func _update_background_size():
+	var content_width = hboxcontainer.get_combined_minimum_size().x + 300
+	background.custom_minimum_size.x = content_width
+	print("ancho: ", content_width)

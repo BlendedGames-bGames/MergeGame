@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://c11lvvrvx7mcs"]
 
 [ext_resource type="Script" uid="uid://bni1l2eyvbeis" path="res://Scripts/Task/Task.gd" id="1_jfwfr"]
-[ext_resource type="Texture2D" uid="uid://ffhh4i12m750" path="res://Assets/cliente64x64.png" id="2_yalfa"]
+[ext_resource type="Texture2D" uid="uid://gb7qnn5ualwr" path="res://Assets/chico96x86_2_20_03_26.png" id="2_yalfa"]
 
 [node name="Task" type="Control" groups=["pedido"]]
 layout_mode = 3
@@ -9,10 +9,13 @@ anchors_preset = 0
 script = ExtResource("1_jfwfr")
 
 [node name="TextureRect" type="TextureRect" parent="."]
-custom_minimum_size = Vector2(64, 64)
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 1
-offset_right = 216.0
-offset_bottom = 121.0
+offset_left = 11.0
+offset_top = -54.0
+offset_right = 107.0
+offset_bottom = 42.0
+scale = Vector2(2, 2)
 texture = ExtResource("2_yalfa")
 stretch_mode = 5
 
@@ -43,29 +46,29 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = -2.0
 offset_top = -14.0
-offset_right = -4.0
+offset_right = -5.0
 offset_bottom = 16.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 10
 
 [node name="Item1" type="TextureRect" parent="Pedido/HBoxContainer"]
-custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 3
+expand_mode = 1
 stretch_mode = 5
 
 [node name="Item2" type="TextureRect" parent="Pedido/HBoxContainer"]
-custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 3
+expand_mode = 1
 stretch_mode = 5
 
 [node name="Item3" type="TextureRect" parent="Pedido/HBoxContainer"]
 texture_filter = 1
-custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 3
+expand_mode = 1
 stretch_mode = 5
 
 [node name="Button" type="Button" parent="Pedido"]

@@ -11,8 +11,8 @@ script = ExtResource("1_wrqni")
 [node name="PanelContainerItem" type="PanelContainer" parent="."]
 layout_mode = 2
 offset_left = 2.0
-offset_right = 516.0
-offset_bottom = 56.0
+offset_right = 549.0
+offset_bottom = 72.0
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainerItem"]
 layout_mode = 2
@@ -45,5 +45,17 @@ offset_bottom = 13.0
 [node name="LabelItem" type="Label" parent="PanelContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
+
+[node name="TimeGenerator" type="Label" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 388.0
+offset_top = 4.0
+offset_right = 440.0
+offset_bottom = 27.0
+text = "00:00"
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
 
 [connection signal="button_down" from="PanelContainerItem/MarginContainer/VBoxContainer/Vender" to="." method="_on_vender_button_down"]

@@ -32,12 +32,12 @@ func _ready():
 	
 '''Método para inicializar un inventario'''
 func _init_inventory() -> void:
-	gridInventory = Managergrids.get_grid("inventory")
-	var dims = Managergrids.get_dimensions("inventory")
+	gridInventory = Managergrids.get_grid(ManagerGrids.GridType.INVENTORY)
+	var dims = Managergrids.get_dimensions(ManagerGrids.GridType.INVENTORY)
 	ancho = dims.ancho
 	largo = dims.largo
-	var area : int = ancho * largo
 	
+	var area : int = ancho * largo
 	if gridInventory.gridItems.size() == 0:
 		gridInventory.create_items_array(area)
 		
@@ -49,7 +49,7 @@ func add_item_to_inventory(item: ItemBase) -> void:
 		print("Inventario lleno")
 		return
 		
-	var index = gridInventory.get_empty_index()
+	var index = gridInventory.get_empty_index() # en inventario solo se encuentra una posición para colocar el item si es que existe, no se elije posición especifica
 	if index == -1:
 		return 
 		
@@ -88,12 +88,13 @@ func sync_inventory_ui():
 func send_item_to_grid(item: ItemBase) -> void:
 	delete_item_to_inventory(item.slot_index)
 	emit_signal("item_to_grid", item, null, false, false)
+	gridContainer.get_child(item.slot_index).empty_slot()
 	Managergrids.request_save()
 	
 '''Método para eliminar un item'''
 func delete_item_to_inventory(slot_index: int) -> void:
-	update_slot_inventory_ui(slot_index)
 	gridInventory.delete_item(slot_index)
+	update_slot_inventory_ui(slot_index)
 	Managergrids.request_save()
 
 '''Método para cerrar inventario'''

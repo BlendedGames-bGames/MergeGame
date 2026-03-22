@@ -14,12 +14,14 @@ var rules_fusion = {
 	"pan": {
 		0: preload("res://Resouces/Items/pan1.tres"),
 		1: preload("res://Resouces/Items/pan2.tres"),
-		2: preload("res://Resouces/Items/pan3.tres")
+		2: preload("res://Resouces/Items/pan3.tres"),
+		3: preload("res://Resouces/Items/pan4.tres")
 	},
-	"botella-agua": {
-		0: preload("res://Resouces/Items/botella-agua1.tres"),
-		1: preload("res://Resouces/Items/botella-agua2.tres"),
-		2: preload("res://Resouces/Items/botella-agua3.tres")
+	"cafe": {
+		0: preload("res://Resouces/Items/cafe1.tres"),
+		1: preload("res://Resouces/Items/cafe2.tres"),
+		2: preload("res://Resouces/Items/cafe3.tres"),
+		3: preload("res://Resouces/Items/cafe4.tres")
 	}
 }
 

@@ -12,8 +12,7 @@ signal level_up(new_level)
 @export var ENERGY_RECOVERY_TIME : int = 5 # segundos por punto
 @export var exp : float = 0.0 # experiencia actual
 
-# el útlimo tiempo en que se obtuvo energia
-var last_energy_timestamp : float = 0.0
+var last_energy_timestamp : float = 0.0 # el último tiempo en que se obtuvo energia
 var level : int = 1 # nivel del usuario
 
 func _ready() -> void:

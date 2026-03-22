@@ -21,7 +21,7 @@ func _get_generators(grid: Array) -> Array:
 '''Método para crear una tarea
 - atributos básicos de una petición, máximo puede tener MAX_ITEMS items
 '''
-func create_task(tipo: String) -> Array:
+func create_task(tipo) -> Array:
 	var grid = Managergrids.get_grid(tipo).get_griditems()
 	var generators = _get_generators(grid)
 	var num_task = randi_range(MIN_ITEMS, MAX_ITEMS) # 1, 2 o 3

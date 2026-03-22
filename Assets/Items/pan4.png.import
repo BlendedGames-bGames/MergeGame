@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnkydwc0m5nhs"
-path="res://.godot/imported/botella-agua2.png-604ff742e07b3392e5cd5f242aaa3d23.ctex"
+uid="uid://p63evq3nivph"
+path="res://.godot/imported/pan4.png-a4367e5c10815f786a461387c9312920.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Items/botella-agua2.png"
-dest_files=["res://.godot/imported/botella-agua2.png-604ff742e07b3392e5cd5f242aaa3d23.ctex"]
+source_file="res://Assets/Items/pan4.png"
+dest_files=["res://.godot/imported/pan4.png-a4367e5c10815f786a461387c9312920.ctex"]
 
 [params]
 

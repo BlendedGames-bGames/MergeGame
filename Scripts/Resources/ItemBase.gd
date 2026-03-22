@@ -11,6 +11,7 @@ descripcion: texto que describe el item
 icono: icono del item
 is_fusion: V puede fusionar, F no puede
 precio: precio del item al venderlo
+bloqueado: indica si tiene un bloqueo que impide el movimiento
 slot_index: posición del item ne Grid
 '''
 @export var nombre: String;
@@ -23,8 +24,6 @@ slot_index: posición del item ne Grid
 @export var bloqueado: bool = false
 @export var item_id : String
 var slot_index : int = -1
-
-
 
 '''Método para obtener nombre'''
 func get_item_nombre() -> String:

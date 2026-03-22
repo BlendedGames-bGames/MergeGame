@@ -29,7 +29,7 @@ var mouse_over_inventory = false
 @onready var icono_item : TextureRect = $Button/IconoItem; 
 @onready var bloqueo_item : TextureRect = $Button/BloqueoItem 
 @onready var button : Button = $Button
-
+@onready var cooldown_bar : TextureProgressBar = $Button/CooldownBar
 var icono_bloqueo = ResourceLoader.load("res://Assets/bloqueo.png") as Texture2D
 
 func _ready() -> void:
@@ -38,6 +38,8 @@ func _ready() -> void:
 	# iniciar señales para control de puntero
 	button.button_down.connect(_on_button_down)
 	button.button_up.connect(_on_button_up)
+	cooldown_bar.radial_initial_angle = -90.0
+	
 	
 func _process(_delta):
 	if dragging:
@@ -51,6 +53,11 @@ func _process(_delta):
 			
 		# Actualiza la posición global del ícono para que siga al puntero
 		icono_item.global_position = get_global_mouse_position() + drag_offset
+		
+	if slot_item is ItemGenerator:
+		update_cooldown_visual()
+		
+		
 		
 '''Método que se dispara cuando se presiona'''
 func _on_button_down() -> void:
@@ -69,7 +76,7 @@ func _on_button_down() -> void:
 	drag_offset = icono_item.global_position - get_global_mouse_position()  
 	icono_item.z_index = 100 # el icono está sobre z de la grid
 	#print("_on_button_down: DRAG START:", name)
-	emit_signal("item_clicked", slot_item, self) 
+	
 
 '''Método que se dispara al soltar el ratón'''
 func _on_button_up() -> void:
@@ -95,7 +102,6 @@ func _on_button_up() -> void:
 			mouse_over_inventory = false
 	
 	if mouse_over_inventory: # vacio referencias y lo mando a Grid
-		print("_on_button_up: Cayo en un inventario")
 		emit_signal("item_to_inventory", slot_item)
 		_cancel_drop()
 		return
@@ -126,14 +132,8 @@ func _on_slot_clicked() -> void:
 	
 	emit_signal("item_clicked", slot_item, self)
 	
-	# Si es un generador se tiene que ver la lógica de agregar nuevo item
-	if slot_item is ItemGenerator:
-		print("Enviado a agregar item")
-		emit_signal("item_add_generator", slot_item, null, false, true)
-	
 	# Si se hizo click en un slot de inventario se devuelve el item a la grilla
 	if self.is_in_group("ui_slot_inventory") and slot_item != null:
-		print("Click en un inventario")
 		emit_signal("item_to_grid", slot_item)
 		pass
 			
@@ -156,11 +156,33 @@ func _get_slot_under_mouse_ui() -> Slot:
 func _reset_icon_position() -> void:
 	icono_item.global_position = original_icon_pos
 	
+	
+'''Método para actualizar el dibujo de tiempo de los generadores'''
+func update_cooldown_visual():
+	#print(cooldown_bar.value)
+	if slot_item is ItemGenerator:
+		
+		var gen : ItemGenerator = slot_item
+		gen.update_state_from_time()  # actualizo tiempo
+		var remaining = gen.get_remaining_cooldown()
+		
+		if remaining > 0:
+			cooldown_bar.visible = true
+			cooldown_bar.value = lerp(cooldown_bar.value, remaining / gen.cooldown_max, 0.2)
+		else:
+			cooldown_bar.visible = false
+			cooldown_bar.value = 0.0
+			
+	else:
+		cooldown_bar.visible = false
+
+	
 '''Método que verifica si hay item en el slot
 V -> esta vacio; F -> no lo esta
 '''
 func is_slot_empty() -> bool:
 	return slot_item == null;
+	
 	
 '''Método para asignar un item a un slot'''
 func assign_slot(item: ItemBase) -> void:
@@ -181,3 +203,9 @@ func empty_slot() -> void:
 		icono_item.texture = null
 		slot_item = null
 	
+'''Método que cambia color del slot seleccionado'''
+func set_selected(active: bool) -> void:
+	if active:
+		self.modulate = Color(0.8, 0.8, 1.0) # azul tenue
+	else:
+		self.modulate = Color(1, 1, 1) # normal

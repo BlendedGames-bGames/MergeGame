@@ -6,22 +6,27 @@ signal grid_updated
 signal item_selected(item: ItemBase, slot: Slot) # señal para el item seleccionado enviarlo a UIBarInfoItem
 signal item_to_inventory(item: ItemBase)
 
-# Variables de editor
-@export var tipo : String = "main" # 6x9
-
 # Otras variables
 var ancho : int 
 var largo : int
-var gridItems : GridItems # contenedor para la lista de items lógico asociado, contiene gridItems y limite
+var gridItems : GridItems # contenedor para la lista de items
+var slots: Array[Slot] = []
+var selected_slot: Slot = null
+
+@export var tipo: ManagerGrids.GridType = ManagerGrids.GridType.MAIN # 6x9
 
 # Referencias a otros nodos
 @export var gridContainer : GridContainer # contenedor de Slot's
 
+
 func _ready() -> void: # se ejecuta cuando se instancia la escena
-	_init_grid(tipo)
+	for child in gridContainer.get_children():
+		if child is Slot:
+			slots.append(child)
+	_init_grid()
 	
 '''Método para inicializar una Grid según su tipo'''
-func _init_grid(tipo : String) -> void:
+func _init_grid() -> void:
 	
 	# traer información lógica
 	gridItems = Managergrids.get_grid(tipo)
@@ -30,7 +35,7 @@ func _init_grid(tipo : String) -> void:
 	largo = dims.largo
 		
 	# conectar señales a slots de UI
-	for slot in gridContainer.get_children():
+	for slot in slots:
 		if slot is Slot:
 			slot.item_add_generator.connect(add_item_to_grid)
 			slot.item_clicked.connect(_on_slot_item_clicked)
@@ -41,15 +46,14 @@ func _init_grid(tipo : String) -> void:
 	var area : int = ancho * largo
 	if gridItems.gridItems.size() == 0:
 		gridItems.create_items_array(area)
-		print("_init_grid: listo conexión grid container con slots de dimensiones: " + str(ancho) + "x" + str(largo));
 	
-	sync_grid_ui()
+	_sync_ui()
+	
 	
 '''Método para actualizar según índice'''
 func update_slot_ui(index: int) -> void:
-	var slot = gridContainer.get_child(index)
-	var item = gridItems.gridItems[index]
-	
+	var slot = slots[index]
+	var item = gridItems.get_item_by_index(index)
 	if item != null:
 		slot.assign_slot(item)
 		if item.bloqueado:
@@ -62,72 +66,89 @@ func update_slot_ui(index: int) -> void:
 	emit_signal("grid_updated")
 	
 '''Método para sincronizar datos de todos los slots'''
-func sync_grid_ui():
-	var slots = gridContainer.get_children()
-	
+func _sync_ui():
 	for i in range(slots.size()):
+		var item = gridItems.get_item_by_index(i)
 		var slot = slots[i]
-		var item = gridItems.gridItems[i]
 		
-		if item != null:
-			slot.assign_slot(item)
-			
-			if item.bloqueado:
-				slot.assign_slot_bloqueo()
-			else:
-				slot.empty_slot_bloqueo()
-		else:
-			slot.empty_slot()
+		update_slot_ui(i)
+		
+		if item is ItemGenerator:
+			item.update_state_from_time()
 			
 	emit_signal("grid_updated")
+
 	
-'''Método para obtener el slot vacio'''
+'''Método para obtener slot vacio'''
 func _get_empty_slot_index() -> int:
 	return gridItems.get_empty_index()
 	
 '''Método para añadir un item'''
-func add_item_to_grid(item: ItemBase, slot: Slot, bloqueo: bool, is_generated : bool) -> void:
-	
+func add_item_to_grid(item: ItemBase, slot: Slot, bloqueo: bool, is_generated: bool) -> void:
+
 	if gridItems.is_full():
-		print("Grid lleno")
 		return
 		
-	# inicializar si es generador
-	if item is ItemGenerator and not is_generated:
-		item.initialize_runtime()
-	
-	# Si es un item agregado de un generador
+	# Si es un generador y se quiere generar, debe estar seleccionado
 	if item is ItemGenerator and is_generated:
-		var new_item = item.generate_item()
-		
-		if new_item != null:
-			Manageruser.subtract_energy(1)
-			item = new_item
-			
-			# inicializar si es item generado es generador XD
-			if item is ItemGenerator and not is_generated:
-				item.initialize_runtime()
-				
-		else:
+		if selected_slot == null:
 			return
-	
-	var slot_index = -1
-	
-	# Si no se especifica slot, buscar vacío
-	if slot == null:
-		slot_index = _get_empty_slot_index()
 		
-	else: # en caso contrario se añade en la posición especifica, en caso de que esa posición no tenga datos
-		slot_index = slot.get_index()
+		# Validar que el slot seleccionado corresponde al item
+		if selected_slot != slot:
+			return
+			
+		if not item.can_generate():
+			return
+			
+	item = _handle_generator(item, is_generated)
+	if item == null:
+		return
+
+	var slot_index : int
+
+	if is_generated:
+		slot_index = gridItems.get_empty_index()
+	else:
+		slot_index = _resolve_slot(slot)
 		
 	if slot_index == -1:
 		return
-	
-	gridItems.add_item(item, slot_index)
-	item.slot_index = slot_index
+
+	if not gridItems.add_item(item, slot_index):
+		return
+
 	item.bloqueado = bloqueo
 	update_slot_ui(slot_index)
 	Managergrids.request_save()
+	
+func _handle_generator(item: ItemBase, is_generated: bool) -> ItemBase:
+	if item is ItemGenerator:
+		if is_generated:
+
+			var new_item = item.generate_item()
+			if new_item == null:
+				return null
+			
+			Manageruser.subtract_energy(1)
+			item = new_item
+			
+			if item is ItemGenerator:
+				item.initialize_runtime()
+		else:
+			item.initialize_runtime()
+			
+	return item
+	
+func _resolve_slot(slot: Slot) -> int:
+	if slot == null:
+		return gridItems.get_empty_index()
+	
+	var idx = slot.get_index()
+	if gridItems.get_item_by_index(idx) == null:
+		return idx
+		
+	return -1
 	
 	
 '''Método que maneja la mécanica de merge'''
@@ -144,11 +165,12 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 		
 	# Caso 1: destino vacío
 	if to_item == null:
-		print("CASO 1")
-		gridItems.gridItems[to_idx] = from_item
-		gridItems.gridItems[from_idx] = null
+		print("CASO VACIO")
+		
+		gridItems.delete_item(from_idx)
+		gridItems.add_item(from_item, to_idx)
 		from_item.slot_index = to_idx
-
+		
 		update_slot_ui(from_idx)
 		update_slot_ui(to_idx)
 		Managergrids.request_save()
@@ -156,7 +178,7 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 
 	# Caso 2: fusión
 	if Systemfusion.is_fusion(from_item, to_item):
-		print("CASO 2")
+		print("CASO FUSION")
 		var new_item = Systemfusion.get_fusion_result(from_item.tipo, from_item.nivel)
 		
 		if new_item == null:
@@ -178,7 +200,7 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 		return
 		
 	# Caso 3: intercambio
-	print("CASO 3")
+	print("CASO INTERCAMBIO")
 	gridItems.gridItems[from_idx] = to_item
 	gridItems.gridItems[to_idx] = from_item
 
@@ -195,15 +217,34 @@ func add_item_to_inventory(item: ItemBase) -> void:
 	emit_signal("item_to_inventory", item)
 	Managergrids.request_save()
 		
-'''Método para eliminar un item''' # tengo que ver la lógica cuando el item es un generador
+'''Método para eliminar un item''' 
 func delete_item_to_grid(slot_index: int) -> void:
-	gridItems.delete_item(slot_index)
-	update_slot_ui(slot_index)
+	
+	if gridContainer.get_child(slot_index).slot_item is ItemGenerator: # no se puede eliminar item generador
+		return
+	else:
+		gridItems.delete_item(slot_index)
+		update_slot_ui(slot_index)
+	
 	Managergrids.request_save()
 		
-'''Método para enviar la información del item a UIBarInfoItem'''	
+'''Método que recibe un click de un item, la información del item se envia a UIBarInfoItem'''	
 func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:
-	if item is ItemBase:
+	# Caso: ya estaba seleccionado y se vuelve a hacer click
+	if selected_slot == slot and item is ItemGenerator:
+		# intentar generar directamente
+		add_item_to_grid(item, slot, false, true)
+		return
+		
+	# Caso normal: cambiar selección, se limpia referencia anterior para colocar la nueva
+	if selected_slot != null:
+		selected_slot.set_selected(false)
+	
+	selected_slot = slot
+	selected_slot.set_selected(true)
+	
+	# emitir señal con el item
+	if item != null:
 		emit_signal("item_selected", item, slot)
 	else:
 		emit_signal("item_selected", null, null)

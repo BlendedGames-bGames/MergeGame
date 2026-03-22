@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyl2swmsjhy4b"
-path="res://.godot/imported/circulo64x64.png-301d4e21fef50b020b1d78eadb6f6a10.ctex"
+uid="uid://dtbe1o3r6u07p"
+path="res://.godot/imported/cafe1.png-457cf00f52d402d77316bfe8e2063948.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/circulo64x64.png"
-dest_files=["res://.godot/imported/circulo64x64.png-301d4e21fef50b020b1d78eadb6f6a10.ctex"]
+source_file="res://Assets/Items/cafe1.png"
+dest_files=["res://.godot/imported/cafe1.png-457cf00f52d402d77316bfe8e2063948.ctex"]
 
 [params]
 

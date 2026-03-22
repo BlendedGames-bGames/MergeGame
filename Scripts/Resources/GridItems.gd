@@ -18,8 +18,7 @@ func create_items_array(limit: int) -> void:
 		gridItems[i] = null
 		
 '''
-Método para verificar si el inventario puede tener más item's
-V -> esta lleno; F -> hay espacio
+Método para verificar si la grilla esta llena
 '''
 func is_full() -> bool:
 	return not gridItems.has(null)
@@ -32,11 +31,12 @@ func get_griditems() -> Array:
 func get_limite() -> int:
 	return limite
 	
-'''Método para encontrar y traer un item de la lista'''
+'''Método para encontrar y traer un item de la lista según posición'''
 func get_item_by_index(index: int) -> ItemBase:
 	if index < 0 or index >= limite:
 		return null
 	return gridItems[index]
+	
 
 '''Método para añadir un item a la lista'''
 func add_item(item: ItemBase, slot_index: int) -> bool:
@@ -48,7 +48,7 @@ func add_item(item: ItemBase, slot_index: int) -> bool:
 		return false
 	gridItems[slot_index] = item
 	item.slot_index = slot_index
-	print("add_item: item añadido en slot", slot_index)
+	#print("add_item: item añadido en slot", slot_index)
 	return true
 	
 '''Método para eliminar un item de la lista'''
@@ -59,7 +59,7 @@ func delete_item(slot_index: int) -> bool:
 		return false
 	gridItems[slot_index].slot_index = -1
 	gridItems[slot_index] = null
-	print("delete_item: item eliminado")
+	#print("delete_item: item eliminado")
 	return true
 
 '''Método para encontrar posición vacia'''
@@ -72,7 +72,6 @@ func _is_grid_empty() -> bool:
 		if item != null:
 			return false
 	return true
-	
 	
 '''Método para preparar información de los items del arrat'''
 func serialize() -> Array:
@@ -89,7 +88,9 @@ func serialize() -> Array:
 			
 			if item is ItemGenerator:
 				item_data["uses_current"] = item.uses_current
-				item_data["cooldown_end_time"] = item.cooldown_end_time
+				item_data["cooldown_end_time"] = int(item.cooldown_end_time)
+				print("Para item " + item.nombre + "Cooldown_end_time guardado es ", item.cooldown_end_time)
+				
 				
 			data.append(item_data)
 			
@@ -133,14 +134,15 @@ func deserialize(data: Array) -> void:
 		# Restaurar estado runtime de generadores
 		if new_item is ItemGenerator:
 			
-			# Primero restaurar valores guardados
+			# Restaurar valores guardados
 			if item_data.has("uses_current"):
 				new_item.uses_current = item_data["uses_current"]
 
 			if item_data.has("cooldown_end_time"):
-				new_item.cooldown_end_time = item_data["cooldown_end_time"]
-				
-			# Luego inicializar runtime (registro en manager, etc)
+				new_item.cooldown_end_time = float(item_data["cooldown_end_time"])
+			
+			print("Para item ", new_item.nombre + "Cooldown_end_time traido es ", new_item.cooldown_end_time)
+			# Luego inicializar runtime
 			new_item.initialize_runtime()
 			
 		# Guardar en el array

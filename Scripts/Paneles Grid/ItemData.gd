@@ -14,8 +14,12 @@ var last_slot_selected : Slot
 @onready var item_data_label : Label = $PanelContainer/LabelItem
 @onready var descripcion_label : Label = $PanelContainerItem/MarginContainer/VBoxContainer/LabelDescripcion
 @onready var button_vender : Button = $PanelContainerItem/MarginContainer/VBoxContainer/Venders
+@onready var time_generator_label : Label = $TimeGenerator
+@onready var timer : Timer = $Timer
 
-
+func _ready():
+	timer.timeout.connect(_on_timer_timeout)
+	
 '''Método para mostrar información del item'''
 func show_item(item: ItemBase, slot: Slot) -> void:
 	if item == null:
@@ -40,6 +44,23 @@ func format_time(seconds: float) -> String:
 	
 	return str(minutes).pad_zeros(2) + ":" + str(secs).pad_zeros(2)
 
+'''Método para mostrar el tiempo de generador en caso de que este en enfriamiento'''
+func _on_timer_timeout() -> void:
+
+	if last_item_selected == null:
+		return
+
+	if last_item_selected is ItemGenerator:
+
+		var gen : ItemGenerator = last_item_selected
+		var remaining = gen.get_remaining_cooldown()
+
+		if remaining > 0:
+			time_generator_label.text = format_time(remaining)
+			time_generator_label.visible = true
+		else:
+			time_generator_label.text = ""
+			time_generator_label.visible = false
 
 '''Método para vender'''
 func _on_vender_button_down() -> void:

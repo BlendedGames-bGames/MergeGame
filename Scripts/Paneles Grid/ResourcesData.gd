@@ -18,8 +18,8 @@ func _ready() -> void:
 	_update_energy_label()
 	_update_label_coin()
 	_update_label_level()
-	button_lsg.pressed.connect(open_perfil_lsg)
-	logger_lsg.closed_perfil_lsg.connect(closed_perfil_lsg)
+	button_lsg.pressed.connect(_open_perfil_lsg)
+	logger_lsg.closed_perfil_lsg.connect(_closed_perfil_lsg)
 	
 '''Método que actualiza los label de ResoucesData'''
 func _update_label_coin() -> void:
@@ -39,17 +39,16 @@ func _format_time(seconds: int) -> String:
 	var s = seconds % 60
 	return "%02d:%02d" % [m, s]
 
-'''Abrir el perfil LSG'''
-func open_perfil_lsg():
+'''Abrir el perfil para iniciar sesión LSG'''
+func _open_perfil_lsg():
 	if not lsg_open:
 		logger_lsg.visible = true
-		
 		
 	else:
 		logger_lsg.visible = false
 		
 	lsg_open = !lsg_open
 
-func closed_perfil_lsg():
+func _closed_perfil_lsg():
 	logger_lsg.visible = false
 	lsg_open = false
