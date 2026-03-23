@@ -56,3 +56,7 @@ func get_item_precio() -> float:
 '''Método para obtener la posición en Grid'''
 func get_item_slot_index() -> int:
 	return slot_index
+
+'''Método para obtener el item id'''
+func get_item_id():
+	return item_id

@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://d0mxmh6lnmxhy"]
 
 [ext_resource type="Script" uid="uid://bsri6uksk2se7" path="res://Scripts/Paneles Grid/ResourcesData.gd" id="1_ob7vs"]
-[ext_resource type="Texture2D" uid="uid://cyl2swmsjhy4b" path="res://Assets/circulo64x64.png" id="2_ay65w"]
+[ext_resource type="Texture2D" uid="uid://duikfh82rq3ex" path="res://Assets/circulo96x96.png" id="2_2s05a"]
 [ext_resource type="Texture2D" uid="uid://c048m3n5wa8v3" path="res://Assets/Icons/icono_energy.png" id="3_h1mc7"]
 [ext_resource type="Texture2D" uid="uid://t0bh3b63egva" path="res://Assets/Icons/icono_coin.png" id="4_qfb0i"]
 [ext_resource type="Texture2D" uid="uid://b5mwk2cmqcnt5" path="res://Assets/iconoLSG64x64.png" id="5_ay65w"]
@@ -28,7 +28,7 @@ alignment = 1
 
 [node name="TextureRect" type="TextureRect" parent="ResourcesData/MarginContainer/HBoxContainer3"]
 layout_mode = 2
-texture = ExtResource("2_ay65w")
+texture = ExtResource("2_2s05a")
 expand_mode = 3
 stretch_mode = 5
 

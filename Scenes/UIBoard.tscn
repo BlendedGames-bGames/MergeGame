@@ -17,18 +17,16 @@ script = ExtResource("1_lobgg")
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 9.0
-offset_top = -1069.0
-offset_right = 705.0
-offset_bottom = -163.0
+offset_left = 12.0
+offset_top = -1013.0
+offset_right = 708.0
+offset_bottom = -107.0
 grow_vertical = 0
 size_flags_horizontal = 4
 
 [node name="TaskView" parent="CanvasLayer" instance=ExtResource("3_x55da")]
-offset_left = 6.0
-offset_top = 69.0
-offset_right = 6.0
-offset_bottom = 69.0
+offset_top = 124.0
+offset_bottom = 124.0
 
 [node name="NodeBottomBar" type="Node2D" parent="CanvasLayer"]
 

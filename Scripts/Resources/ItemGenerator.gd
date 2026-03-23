@@ -54,9 +54,9 @@ func get_remaining_cooldown() -> float:
 func generate_item() -> ItemBase:
 	update_state_from_time()
 	
-	print("NOW:", _now())
-	print("COOLDOWN_MAX:", cooldown_max)
-	print("SET END:", _now() + cooldown_max)
+	#print("NOW:", _now())
+	#print("COOLDOWN_MAX:", cooldown_max)
+	#print("SET END:", _now() + cooldown_max)
 
 	if uses_current <= 0:
 		print("No puede generar (cooldown)")

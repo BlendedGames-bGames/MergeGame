@@ -62,8 +62,6 @@ func update_slot_ui(index: int) -> void:
 			slot.empty_slot_bloqueo()
 	else:
 		slot.empty_slot()
-		
-	emit_signal("grid_updated")
 	
 '''Método para sincronizar datos de todos los slots'''
 func _sync_ui():
@@ -75,9 +73,6 @@ func _sync_ui():
 		
 		if item is ItemGenerator:
 			item.update_state_from_time()
-			
-	emit_signal("grid_updated")
-
 	
 '''Método para obtener slot vacio'''
 func _get_empty_slot_index() -> int:
@@ -120,6 +115,7 @@ func add_item_to_grid(item: ItemBase, slot: Slot, bloqueo: bool, is_generated: b
 
 	item.bloqueado = bloqueo
 	update_slot_ui(slot_index)
+	emit_signal("grid_updated")
 	Managergrids.request_save()
 	
 func _handle_generator(item: ItemBase, is_generated: bool) -> ItemBase:
@@ -184,14 +180,14 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 		if new_item == null:
 			return
 		
-		gridItems.gridItems[from_idx] = null
+		gridItems.gridItems[from_idx] = null  # REVISAR
 		gridItems.gridItems[to_idx] = new_item
 		new_item.slot_index = to_idx
 		
 		update_slot_ui(from_idx)
 		update_slot_ui(to_idx)
+		emit_signal("grid_updated")
 		Managergrids.request_save()
-		
 		return
 		
 	# Si hay un bloqueo en el destino no deberían de intercambiarse
@@ -226,6 +222,7 @@ func delete_item_to_grid(slot_index: int) -> void:
 		gridItems.delete_item(slot_index)
 		update_slot_ui(slot_index)
 	
+	emit_signal("grid_updated")
 	Managergrids.request_save()
 		
 '''Método que recibe un click de un item, la información del item se envia a UIBarInfoItem'''	

@@ -12,6 +12,8 @@ class_name UIBoard
 
 func _ready() -> void:
 	
+	
+	
 	Managergrids.load_game()
 	var resoucesdata = topbar.get_node("ResourcesData")
 	var inv = storage.get_node("Inventory")
@@ -20,15 +22,7 @@ func _ready() -> void:
 		print("Spaw items iniciales")
 		_spawn_initial_items()
 	
-	_refresh_ui()
-	
-	# crear una tarea
-	taskview.add_task()
-	taskview.add_task()
-	taskview.add_task()
-	taskview.add_task()
-	taskview.add_task()
-	taskview.add_task()
+	taskview.add_tasks(6)
 	
 	# conectar señales
 	button_world.pressed.connect(button_to_world)
@@ -41,9 +35,14 @@ func _ready() -> void:
 	board.grid_updated.connect(taskview._on_grid_updated)
 	itemdata.grid_updated.connect(taskview._on_grid_updated)
 	
+	# refrescar items en ui
+	_refresh_ui()
+	taskview._on_grid_updated()
+	
 	inv.item_to_grid.connect(board.add_item_to_grid) # enviar item a grilla
 	board.item_to_inventory.connect(inv.add_item_to_inventory)
 	inv.sync_inventory_ui()
+	
 	
 	# Esto es para verificar si las claves concuerdan, es DEBUG
 	for id in Manageritem.items.keys():

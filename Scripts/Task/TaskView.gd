@@ -62,6 +62,7 @@ func _process(delta):
 		content.position.x = lerp(content.position.x, max_x, delta * 6.0)
 		velocity *= edge_resistance
 		
+		
 '''Método para agregar una tarea'''
 func add_task() -> void:
 	var list_items = main_task.create_task(ManagerGrids.GridType.MAIN)
@@ -73,9 +74,11 @@ func add_task() -> void:
 	
 	_update_background_size()
 	
-	print("create_task: new task listo")
-	
-	
+'''Método para agregar varias tareas'''
+func add_tasks(num: int) -> void:
+	for i in range(num):
+		add_task()
+
 '''Método para marcar los items'''
 func _on_grid_updated() -> void:
 	var current_items = Managergrids.get_grid(ManagerGrids.GridType.MAIN).gridItems
@@ -133,4 +136,4 @@ func _is_inside_drag_area(pos: Vector2) -> bool:
 func _update_background_size():
 	var content_width = hboxcontainer.get_combined_minimum_size().x + 300
 	background.custom_minimum_size.x = content_width
-	print("ancho: ", content_width)
+	#print("ancho: ", content_width)

@@ -43,7 +43,7 @@ func update_state(grid_array: Array) -> void:
 		var task_item = task_content[i]
 		var slot = slots[i]
 		
-		if task_item in unlocked_items:
+		if _has_item(task_item, unlocked_items):
 			_mark_slot(slot, true)
 		else:
 			_mark_slot(slot, false)
@@ -52,6 +52,12 @@ func update_state(grid_array: Array) -> void:
 	# la tarea tiene todos sus items
 	_mark_task(all_items_task)
 
+'''Método que compara si dos items tienen mismo ID'''
+func _has_item(task_item: ItemBase, items: Array) -> bool:
+	for item in items:
+		if item.item_id == task_item.item_id:
+			return true
+	return false
 
 '''Método simple para marcar en caso de que esten todos los items'''
 func _mark_task(all_items : bool) -> void:

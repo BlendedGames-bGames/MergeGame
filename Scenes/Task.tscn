@@ -72,6 +72,7 @@ expand_mode = 1
 stretch_mode = 5
 
 [node name="Button" type="Button" parent="Pedido"]
+visible = false
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

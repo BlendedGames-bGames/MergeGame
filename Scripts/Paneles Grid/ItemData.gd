@@ -28,6 +28,7 @@ func show_item(item: ItemBase, slot: Slot) -> void:
 	last_item_selected = item
 	last_slot_selected = slot
 	item_data_label.text = item.nombre + " (LV" + str(item.nivel) + ")"
+	time_generator_label.text = ""
 	
 	# descripciones según si se puede seguir fusionando
 	if last_item_selected.get_item_is_fusion():
@@ -41,12 +42,10 @@ func format_time(seconds: float) -> String:
 	var total_seconds := int(ceil(seconds))
 	var minutes := total_seconds / 60
 	var secs := total_seconds % 60
-	
 	return str(minutes).pad_zeros(2) + ":" + str(secs).pad_zeros(2)
 
 '''Método para mostrar el tiempo de generador en caso de que este en enfriamiento'''
 func _on_timer_timeout() -> void:
-
 	if last_item_selected == null:
 		return
 
@@ -78,4 +77,4 @@ func _on_vender_button_down() -> void:
 	
 	emit_signal("item_sold", last_item_selected.get_item_slot_index())
 	emit_signal("update_label_coin")
-	emit_signal("grid_updated")
+	emit_signal("grid_updated")  # revisar su ya no es necesario colocarlo, puesto que item_sold va a deleteitem

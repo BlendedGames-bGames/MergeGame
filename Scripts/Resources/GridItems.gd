@@ -89,7 +89,7 @@ func serialize() -> Array:
 			if item is ItemGenerator:
 				item_data["uses_current"] = item.uses_current
 				item_data["cooldown_end_time"] = int(item.cooldown_end_time)
-				print("Para item " + item.nombre + "Cooldown_end_time guardado es ", item.cooldown_end_time)
+				#print("Para item " + item.nombre + "Cooldown_end_time guardado es ", item.cooldown_end_time)
 				
 				
 			data.append(item_data)
@@ -141,7 +141,7 @@ func deserialize(data: Array) -> void:
 			if item_data.has("cooldown_end_time"):
 				new_item.cooldown_end_time = float(item_data["cooldown_end_time"])
 			
-			print("Para item ", new_item.nombre + "Cooldown_end_time traido es ", new_item.cooldown_end_time)
+			#print("Para item ", new_item.nombre + "Cooldown_end_time traido es ", new_item.cooldown_end_time)
 			# Luego inicializar runtime
 			new_item.initialize_runtime()
 			
