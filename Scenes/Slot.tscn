@@ -10,10 +10,10 @@ offset_right = 64.0
 offset_bottom = 64.0
 script = ExtResource("1_vqo0j")
 
-[node name="Button" type="Button" parent="."]
+[node name="ButtonSlot" type="Button" parent="."]
 layout_mode = 2
 
-[node name="IconoItem" type="TextureRect" parent="Button"]
+[node name="IconoItem" type="TextureRect" parent="ButtonSlot"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,7 +22,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="CooldownBar" type="TextureProgressBar" parent="Button"]
+[node name="CooldownBar" type="TextureProgressBar" parent="ButtonSlot"]
 visible = false
 layout_mode = 1
 anchors_preset = 3
@@ -44,7 +44,7 @@ texture_under = ExtResource("2_ncnge")
 texture_progress = ExtResource("2_4h18v")
 tint_progress = Color(0.853157, 0.628521, 0.443838, 1)
 
-[node name="BloqueoItem" type="TextureRect" parent="Button"]
+[node name="BloqueoItem" type="TextureRect" parent="ButtonSlot"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0

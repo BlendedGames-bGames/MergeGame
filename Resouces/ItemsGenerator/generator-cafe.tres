@@ -11,7 +11,7 @@ items = {
 ExtResource("2_0xnpi"): 0.5,
 ExtResource("3_e1tr3"): 0.5
 }
-uses_max = 3
+uses_max = 30
 cooldown_max = 10.0
 nombre = "generador1"
 tipo = "generador"

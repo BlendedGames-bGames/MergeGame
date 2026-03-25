@@ -1,6 +1,10 @@
 extends Control
 class_name TaskView
 
+# Señales
+signal task_complete()
+signal remove_task_items_to_grid(list_items : Array)
+
 # Variables de editor
 @export var scroll_speed : float = 1.0
 @export var friction : float = 8.0              # qué tan rápido se frena la inercia
@@ -71,8 +75,26 @@ func add_task() -> void:
 	# agregar new_task como hijo de HBoxContainer
 	hboxcontainer.add_child(new_task)
 	new_task.init_icon_task(list_items)
+	new_task.label_precio.text = str(main_task.precio) + " +"
+	
+	new_task.task_complete.connect(to_task_complete)
 	
 	_update_background_size()
+	
+'''Método para mandar señal cuando una tarea se completa'''
+func to_task_complete(list_items : Array):
+	emit_signal("task_complete") # para actualizar coin
+	emit_signal("remove_task_items_to_grid", list_items)
+	
+	var is_task = 0
+	# reviso si aún hay tareas para poder agregarlas en caso de que no
+	for child in hboxcontainer.get_children():
+		if child is Task:
+			is_task += 1
+			
+	if is_task == 1: # cuando llega a esta función con solo una tarea, es que esa es la última
+		add_tasks(6)
+		_on_grid_updated()
 	
 '''Método para agregar varias tareas'''
 func add_tasks(num: int) -> void:

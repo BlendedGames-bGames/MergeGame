@@ -11,10 +11,10 @@ var last_item_selected : ItemBase
 var last_slot_selected : Slot
 
 # Referencias de nodos
-@onready var item_data_label : Label = $PanelContainer/LabelItem
+@onready var item_data_label : Label = $PanelContainerNameItem/LabelItem
 @onready var descripcion_label : Label = $PanelContainerItem/MarginContainer/VBoxContainer/LabelDescripcion
-@onready var button_vender : Button = $PanelContainerItem/MarginContainer/VBoxContainer/Venders
-@onready var time_generator_label : Label = $TimeGenerator
+@onready var button_vender : Button = $PanelContainerItem/MarginContainer/VBoxContainer/ButtonVender
+@onready var time_generator_label : Label = $LabelTimeGenerator
 @onready var timer : Timer = $Timer
 
 func _ready():
@@ -50,7 +50,6 @@ func _on_timer_timeout() -> void:
 		return
 
 	if last_item_selected is ItemGenerator:
-
 		var gen : ItemGenerator = last_item_selected
 		var remaining = gen.get_remaining_cooldown()
 
@@ -66,12 +65,13 @@ func _on_vender_button_down() -> void:
 	if last_item_selected == null:
 		return
 	
+	# no se venden items generadores o que estén bloqueados
 	if last_item_selected is ItemGenerator:
 		return
 	
 	if last_item_selected.bloqueado != false:
 		return
-	
+		
 	Manageruser.add_coin(last_item_selected.get_item_precio())
 	last_slot_selected.empty_slot()
 	

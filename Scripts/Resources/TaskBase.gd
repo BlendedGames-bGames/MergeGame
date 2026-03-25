@@ -5,6 +5,13 @@ class_name TaskBase
 var list_task : Array = []
 var MAX_ITEMS : int = 3
 var MIN_ITEMS : int = 1
+var precio : int
+
+
+enum TaskType {
+	MAIN,
+	SPECIAL
+}
 
 '''Método para enviar la lista de tareas'''
 func get_list_task():
@@ -23,6 +30,7 @@ func _get_generators(grid: Array) -> Array:
 '''
 func create_task(tipo) -> Array:
 	var grid = Managergrids.get_grid(tipo).get_griditems()
+	var precio_temp = 0
 	var generators = _get_generators(grid)
 	var num_task = randi_range(MIN_ITEMS, MAX_ITEMS) # 1, 2 o 3
 	
@@ -36,6 +44,12 @@ func create_task(tipo) -> Array:
 	# mezclar y tomar los primeros num_task
 	all_items.shuffle()
 	var seleccion = all_items.slice(0, num_task)
+	
+	for item in seleccion:
+		precio_temp += item.precio
+	
+	precio = precio_temp
+	
 	'''
 	for task in seleccion:
 		print("add_task: seleccionados: ", task.nombre)

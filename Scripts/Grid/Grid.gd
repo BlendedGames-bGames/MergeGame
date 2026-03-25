@@ -171,24 +171,46 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 		update_slot_ui(to_idx)
 		Managergrids.request_save()
 		return
-
+		
 	# Caso 2: fusión
-	if Systemfusion.is_fusion(from_item, to_item):
-		print("CASO FUSION")
-		var new_item = Systemfusion.get_fusion_result(from_item.tipo, from_item.nivel)
-		
-		if new_item == null:
+	var result = Systemfusion.is_fusion(from_item, to_item)
+
+	if result.size() > 0: # Tiene un resultado de la fusión
+		if result["type"] == "power":
+			print("CASO FUSION / POWER UP")
+			var items = result["items"]
+
+			# eliminar originales
+			gridItems.gridItems[from_idx] = null
+			gridItems.gridItems[to_idx] = null
+
+			update_slot_ui(from_idx)
+			update_slot_ui(to_idx)
+			
+			# hacer que el primer item de items esté en la posición de to_idx
+			add_item_to_grid(items[0], to_slot, false, false)
+
+			# agregar los demás resultados
+			for i in range(1, items.size()):
+				add_item_to_grid(items[i], null, false, false)
+
+			emit_signal("grid_updated")
+			Managergrids.request_save()
 			return
-		
-		gridItems.gridItems[from_idx] = null  # REVISAR
-		gridItems.gridItems[to_idx] = new_item
-		new_item.slot_index = to_idx
-		
-		update_slot_ui(from_idx)
-		update_slot_ui(to_idx)
-		emit_signal("grid_updated")
-		Managergrids.request_save()
-		return
+			
+		elif result["type"] == "fusion":
+			print("CASO FUSION")
+			var new_item = result["items"][0]
+			
+			gridItems.gridItems[from_idx] = null  # REVISAR
+			gridItems.gridItems[to_idx] = new_item
+			new_item.slot_index = to_idx
+			
+			update_slot_ui(from_idx)
+			update_slot_ui(to_idx)
+			emit_signal("grid_updated")
+			Managergrids.request_save()
+			return
 		
 	# Si hay un bloqueo en el destino no deberían de intercambiarse
 	if to_slot.bloqueo_item.texture != null:
@@ -215,7 +237,6 @@ func add_item_to_inventory(item: ItemBase) -> void:
 		
 '''Método para eliminar un item''' 
 func delete_item_to_grid(slot_index: int) -> void:
-	
 	if gridContainer.get_child(slot_index).slot_item is ItemGenerator: # no se puede eliminar item generador
 		return
 	else:
@@ -224,6 +245,14 @@ func delete_item_to_grid(slot_index: int) -> void:
 	
 	emit_signal("grid_updated")
 	Managergrids.request_save()
+	
+'''Método para eliminar una lista de items'''
+func delete_items_to_grid(items : Array):
+	for item in items:
+		var it = gridItems.get_item_by_id(item.item_id)
+		if it != null:
+			delete_item_to_grid(it.slot_index)
+		
 		
 '''Método que recibe un click de un item, la información del item se envia a UIBarInfoItem'''	
 func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:

@@ -11,7 +11,9 @@ var items := {
 	"pan3": preload("res://Resouces/Items/pan3.tres"),
 	"pan4": preload("res://Resouces/Items/pan4.tres"),
 	"generator_cafe": preload("res://Resouces/ItemsGenerator/generator-cafe.tres"),
-	"generator_pan": preload("res://Resouces/ItemsGenerator/generator-pan.tres")
+	"generator_pan": preload("res://Resouces/ItemsGenerator/generator-pan.tres"),
+	"duplicator1": preload("res://Resouces/PowerUps/item-duplicator1.tres"),
+	"generator_duplicator": preload("res://Resouces/ItemsGenerator/generator-duplicator.tres")
 }
 
 func get_item(id: String):

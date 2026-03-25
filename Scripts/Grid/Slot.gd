@@ -26,10 +26,10 @@ var is_click : bool = true
 var mouse_over_inventory = false
 
 # Referencias a nodos
-@onready var icono_item : TextureRect = $Button/IconoItem; 
-@onready var bloqueo_item : TextureRect = $Button/BloqueoItem 
-@onready var button : Button = $Button
-@onready var cooldown_bar : TextureProgressBar = $Button/CooldownBar
+@onready var icono_item : TextureRect = $ButtonSlot/IconoItem; 
+@onready var bloqueo_item : TextureRect = $ButtonSlot/BloqueoItem 
+@onready var button : Button = $ButtonSlot
+@onready var cooldown_bar : TextureProgressBar = $ButtonSlot/CooldownBar
 var icono_bloqueo = ResourceLoader.load("res://Assets/bloqueo.png") as Texture2D
 
 func _ready() -> void:
@@ -54,6 +54,7 @@ func _process(_delta):
 		# Actualiza la posición global del ícono para que siga al puntero
 		icono_item.global_position = get_global_mouse_position() + drag_offset
 		
+	# actualiza el temporizador visual de los generadores
 	if slot_item is ItemGenerator:
 		update_cooldown_visual()
 		

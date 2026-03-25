@@ -29,25 +29,24 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Selecciona un item para obtener información"
 
-[node name="Vender" type="Button" parent="PanelContainerItem/MarginContainer/VBoxContainer"]
+[node name="ButtonVender" type="Button" parent="PanelContainerItem/MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_font_sizes/font_size = 18
 text = "VENDER"
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
+[node name="PanelContainerNameItem" type="PanelContainer" parent="."]
 layout_mode = 0
 offset_left = 24.0
 offset_top = -21.0
 offset_right = 315.0
 offset_bottom = 13.0
 
-[node name="LabelItem" type="Label" parent="PanelContainer"]
+[node name="LabelItem" type="Label" parent="PanelContainerNameItem"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 
-[node name="TimeGenerator" type="Label" parent="."]
-visible = false
+[node name="LabelTimeGenerator" type="Label" parent="."]
 layout_mode = 0
 offset_left = 388.0
 offset_top = 4.0
@@ -58,4 +57,4 @@ text = "00:00"
 [node name="Timer" type="Timer" parent="."]
 autostart = true
 
-[connection signal="button_down" from="PanelContainerItem/MarginContainer/VBoxContainer/Vender" to="." method="_on_vender_button_down"]
+[connection signal="button_down" from="PanelContainerItem/MarginContainer/VBoxContainer/ButtonVender" to="." method="_on_vender_button_down"]

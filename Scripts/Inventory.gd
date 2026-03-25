@@ -6,6 +6,7 @@ signal item_to_grid(item: ItemBase, slot : Slot, bloqueo : bool, is_generated : 
 
 # Otras variables
 var gridInventory : GridItems
+var slots: Array[Slot] = []
 var largo: int
 var ancho:int
 var inv_open : bool = false
@@ -20,13 +21,14 @@ func _ready():
 	# agregar señal
 	button_inventory.pressed.connect(_open_inventory)
 	button_cerrar.pressed.connect(_closed_inventory)
+	button_inventory.add_to_group("inventory_button")
 	
-	# recorrer hijos slot y agregarlos a un grupo
-	for slot in gridContainer.get_children():
-		if slot is Slot:
-			slot.add_to_group("ui_slot_inventory")
-			slot.item_to_grid.connect(send_item_to_grid)
-	
+	for child in gridContainer.get_children():
+		if child is Slot:
+			slots.append(child)
+			child.add_to_group("ui_slot_inventory")
+			child.item_to_grid.connect(send_item_to_grid)
+			
 	_init_inventory()
 	
 	
@@ -48,8 +50,8 @@ func add_item_to_inventory(item: ItemBase) -> void:
 	if gridInventory.is_full():
 		print("Inventario lleno")
 		return
-		
-	var index = gridInventory.get_empty_index() # en inventario solo se encuentra una posición para colocar el item si es que existe, no se elije posición especifica
+	# en inventario solo se encuentra una posición para colocar el item si es que existe, no se elije posición especifica
+	var index = gridInventory.get_empty_index() 
 	if index == -1:
 		return 
 		
@@ -61,34 +63,26 @@ func add_item_to_inventory(item: ItemBase) -> void:
 	
 '''Método para actualizar según índice'''
 func update_slot_inventory_ui(index: int) -> void:
-	var slot = gridContainer.get_child(index)
-	var item = gridInventory.gridItems[index]
-	
+	var slot = slots[index]
+	var item = gridInventory.get_item_by_index(index)
+
 	if item != null:
 		slot.assign_slot(item)
-		if item.bloqueado:
-			slot.assign_slot_bloqueo()
-		else:
-			slot.empty_slot_bloqueo()
 	else:
 		slot.empty_slot()
 	
 '''Método para sincronizar datos'''
 func sync_inventory_ui():
-	for i in range(gridInventory.gridItems.size()):
-		var item = gridInventory.gridItems[i]
-		var slot = gridContainer.get_child(i)
-		if slot is Slot:
-			if item != null:
-				slot.assign_slot(item)
-			else:
-				slot.empty_slot()
+	for i in range(slots.size()):
+		var item = gridInventory.get_item_by_index(i)
+		var slot = slots[i]
+		update_slot_inventory_ui(i)
 				
 '''Método para enviar item a la grilla'''
 func send_item_to_grid(item: ItemBase) -> void:
+	var index_temp = item.slot_index
 	delete_item_to_inventory(item.slot_index)
 	emit_signal("item_to_grid", item, null, false, false)
-	gridContainer.get_child(item.slot_index).empty_slot()
 	Managergrids.request_save()
 	
 '''Método para eliminar un item'''
@@ -106,7 +100,6 @@ func _closed_inventory():
 func _open_inventory():
 	if not inv_open:
 		inv.visible = true
-		
 	else:
 		inv.visible = false
 		

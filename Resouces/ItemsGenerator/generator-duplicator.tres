@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ItemGenerator" load_steps=4 format=3 uid="uid://dottfhdj6qwfe"]
+
+[ext_resource type="Script" uid="uid://c47selptss5pr" path="res://Scripts/Resources/ItemGenerator.gd" id="1_0evcg"]
+[ext_resource type="Texture2D" uid="uid://dylc0mkxa5clb" path="res://Assets/circulo96x97.png" id="1_bfur6"]
+[ext_resource type="Resource" uid="uid://c4dr251bovqrr" path="res://Resouces/PowerUps/item-duplicator1.tres" id="2_em10k"]
+
+[resource]
+script = ExtResource("1_0evcg")
+items = {
+ExtResource("2_em10k"): 1.0
+}
+uses_max = 60
+cooldown_max = 10.0
+nombre = "generador de duplicadores"
+tipo = "duplicator"
+nivel = 1
+descripcion = "solo entrega duplicadores"
+icono = ExtResource("1_bfur6")
+is_fusion = false
+precio = 0.0
+bloqueado = false
+item_id = "generator_duplicator"
+metadata/_custom_type_script = "uid://c47selptss5pr"

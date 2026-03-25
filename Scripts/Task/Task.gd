@@ -1,6 +1,9 @@
 extends Control
 class_name Task
 
+# Señal
+signal task_complete(list_item : Array)
+
 # Otras variables
 var task_content : Array = []
 var slots : Array
@@ -8,12 +11,13 @@ var slots : Array
 # Referencias a nodos
 @onready var pedido: Control = $Pedido
 @onready var button: Button = $Pedido/Button
+@onready var label_precio : Label = $PanelContainer/VBoxContainer/LabelPrecio
 
 func _ready():
 	slots = [
-		$Pedido/HBoxContainer/Item1,
-		$Pedido/HBoxContainer/Item2,
-		$Pedido/HBoxContainer/Item3
+		$Pedido/PanelContainerItems/HBoxContainer/Item1,
+		$Pedido/PanelContainerItems/HBoxContainer/Item2,
+		$Pedido/PanelContainerItems/HBoxContainer/Item3
 	]
 	
 	# conectar botón
@@ -48,11 +52,11 @@ func update_state(grid_array: Array) -> void:
 		else:
 			_mark_slot(slot, false)
 			all_items_task = false
-			
+	
 	# la tarea tiene todos sus items
 	_mark_task(all_items_task)
-
-'''Método que compara si dos items tienen mismo ID'''
+	
+'''Método que compara si los items de la tarea están en la grilla'''
 func _has_item(task_item: ItemBase, items: Array) -> bool:
 	for item in items:
 		if item.item_id == task_item.item_id:
@@ -77,6 +81,8 @@ func _mark_slot(slot: TextureRect, state: bool) -> void:
 
 
 func _on_button_down() -> void:
-	print("presionado!")
-
-	pass # Replace with function body.
+	var num = int(label_precio.text)
+	print("presionado! el precio es: ", num)
+	await Manageruser.add_coin(num)
+	await emit_signal("task_complete", self.task_content)
+	self.queue_free()	# libero la tarea

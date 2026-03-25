@@ -31,6 +31,10 @@ func _ready() -> void:
 	itemdata.item_sold.connect(board.delete_item_to_grid)
 	itemdata.update_label_coin.connect(resoucesdata._update_label_coin)
 	
+	taskview.task_complete.connect(resoucesdata._update_label_coin)
+	taskview.remove_task_items_to_grid.connect(board.delete_items_to_grid)
+	
+	
 	# REVISAR CUANDO LLAMAR A ACTUALIZAR PARA QUE LAS TAREAS REVISEN SI ESTAN O NO EN LA GRILLA
 	board.grid_updated.connect(taskview._on_grid_updated)
 	itemdata.grid_updated.connect(taskview._on_grid_updated)
@@ -56,6 +60,8 @@ func _spawn_initial_items():
 	var b = preload("res://Resouces/Items/pan2.tres")
 	var c = preload("res://Resouces/ItemsGenerator/generator-cafe.tres")
 	var d = preload("res://Resouces/ItemsGenerator/generator-pan.tres")
+	var e = preload("res://Resouces/PowerUps/item-duplicator1.tres")
+	var f = preload("res://Resouces/ItemsGenerator/generator-duplicator.tres")
 
 	var slot0 = board.gridContainer.get_child(0)
 	var slot1 = board.gridContainer.get_child(1)
@@ -67,6 +73,9 @@ func _spawn_initial_items():
 	board.add_item_to_grid(b, slot2, false, false)
 	board.add_item_to_grid(c, slot8, false, false)
 	board.add_item_to_grid(d, null, false, false)
+	board.add_item_to_grid(e, null, false, false)
+	board.add_item_to_grid(e, null, false, false)
+	board.add_item_to_grid(f, null, false, false)
 
 	Managergrids.request_save()
 

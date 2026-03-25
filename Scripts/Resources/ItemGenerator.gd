@@ -2,7 +2,7 @@ extends ItemBase
 class_name ItemGenerator
 
 @export var items: Dictionary = {}   # { ItemBase : probabilidad }
-@export var uses_max: int
+@export var uses_max: int        # cantidad de veces que se puede generar item antes de entrar en enfriamiento
 @export var cooldown_max: float  # segundos que dura el enfriamiento
 
 var uses_current: int = 0
@@ -56,7 +56,7 @@ func generate_item() -> ItemBase:
 	
 	#print("NOW:", _now())
 	#print("COOLDOWN_MAX:", cooldown_max)
-	#print("SET END:", _now() + cooldown_max)
+	#("SET END:", _now() + cooldown_max)
 
 	if uses_current <= 0:
 		print("No puede generar (cooldown)")

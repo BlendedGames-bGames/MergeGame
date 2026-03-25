@@ -37,6 +37,12 @@ func get_item_by_index(index: int) -> ItemBase:
 		return null
 	return gridItems[index]
 	
+'''Método para traer item según ID'''
+func get_item_by_id(id : String):
+	for item in gridItems:
+		if item != null and item.item_id == id and not item.bloqueado:
+			return item
+	return null
 
 '''Método para añadir un item a la lista'''
 func add_item(item: ItemBase, slot_index: int) -> bool:

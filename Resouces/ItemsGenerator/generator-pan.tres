@@ -13,7 +13,7 @@ ExtResource("2_vhmt8"): 0.6,
 ExtResource("3_b3yuf"): 0.3,
 ExtResource("4_u6oy8"): 0.1
 }
-uses_max = 3
+uses_max = 40
 cooldown_max = 40.0
 nombre = "generador de pan"
 tipo = "generador"
