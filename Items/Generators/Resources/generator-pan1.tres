@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="ItemGenerator" load_steps=3 format=3 uid="uid://de8vs4mfk1bap"]
+
+[ext_resource type="Texture2D" uid="uid://6463qrle31i3" path="res://Assets/ItemGenerator/generador2.png" id="1_bw3im"]
+[ext_resource type="Script" uid="uid://c47selptss5pr" path="res://Items/Generators/ItemGenerator.gd" id="2_jrru2"]
+
+[resource]
+script = ExtResource("2_jrru2")
+items = {
+"pan1": 0.6,
+"pan2": 0.3,
+"pan3": 0.1
+}
+uses_max = 40
+cooldown_max = 40.0
+nombre = "generador de pan"
+tipo = "generador"
+nivel = 1
+descripcion = "genera panes a montones"
+icono = ExtResource("1_bw3im")
+is_fusion = true
+precio = 15.0
+bloqueado = false
+item_id = "generator_pan1"
+metadata/_custom_type_script = "uid://c47selptss5pr"

@@ -8,6 +8,19 @@
 
 config_version=5
 
+[addons]
+
+resources_spreadsheet_view/array_color_tint=100.0
+resources_spreadsheet_view/color_rows=true
+resources_spreadsheet_view/array_min_width=128.0
+resources_spreadsheet_view/resource_preview_size=32.0
+resources_spreadsheet_view/clip_headers=false
+resources_spreadsheet_view/dupe_arrays=true
+resources_spreadsheet_view/context_menu_on_leftclick=false
+resources_spreadsheet_view/fold_docks=true
+resources_spreadsheet_view/resource_cell_label_mode=1
+resources_spreadsheet_view/freeze_first_column=true
+
 [application]
 
 config/name="Merge2"
@@ -17,11 +30,11 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Managergrids="*res://Scripts/Manager/ManagerGrids.gd"
-Managergenerator="*res://Scripts/Manager/ManagerGenerator.gd"
-Manageruser="*res://Scripts/Manager/ManagerUser.gd"
-Manageritem="*res://Scripts/Manager/ManagerItem.gd"
-Systemfusion="*res://Scripts/SystemFusion.gd"
+Managergrids="*res://Core/Manager/ManagerGrids.gd"
+Manageruser="*res://Core/Manager/ManagerUser.gd"
+Systemfusion="*res://Core/Fusion/SystemFusion.gd"
+Taskmanager="*res://UI/Tasks/Data/TaskManager.gd"
+Managerstack="*res://UI/Stack/ManagerStack.gd"
 
 [display]
 
@@ -34,12 +47,12 @@ window/handheld/orientation=1
 
 folder_colors={
 "res://Assets/": "yellow",
+"res://Core/": "gray",
 "res://EXEs/": "gray",
-"res://Resouces/": "red",
-"res://Resouces/GridItems/": "red",
-"res://Resouces/Items/": "red",
-"res://Scenes/": "green",
-"res://Scripts/": "blue"
+"res://Grid/": "blue",
+"res://Items/": "teal",
+"res://UI/": "pink",
+"res://World/": "purple"
 }
 
 [input_devices]

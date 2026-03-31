@@ -1,7 +1,0 @@
-[gd_resource type="Resource" script_class="TaskBase" load_steps=2 format=3 uid="uid://c2tt4fewexl83"]
-
-[ext_resource type="Script" uid="uid://c0qpk38b8ukmd" path="res://Scripts/Resources/TaskBase.gd" id="1_x5jmm"]
-
-[resource]
-script = ExtResource("1_x5jmm")
-metadata/_custom_type_script = "uid://c0qpk38b8ukmd"

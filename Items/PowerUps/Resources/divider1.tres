@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="ItemDivider" load_steps=3 format=3 uid="uid://8p16btpg6p7o"]
+
+[ext_resource type="Script" uid="uid://bnrdtskrhmb16" path="res://Items/PowerUps/ItemDivider.gd" id="1_cvfko"]
+[ext_resource type="Texture2D" uid="uid://5ydtqmwvkgxb" path="res://icon.svg" id="1_q0unx"]
+
+[resource]
+script = ExtResource("1_cvfko")
+pieces = 3
+target_type = "item"
+nombre = "divisor"
+tipo = "divider"
+nivel = 1
+descripcion = "divide un item en tres items de menor item"
+icono = ExtResource("1_q0unx")
+is_fusion = false
+precio = 0.0
+bloqueado = false
+item_id = "divider1"
+metadata/_custom_type_script = "uid://bnrdtskrhmb16"

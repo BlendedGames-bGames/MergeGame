@@ -15,5 +15,6 @@ export_presets.cfg
 
 # Carpeta de builds
 EXEs/
+addons/
 
 
