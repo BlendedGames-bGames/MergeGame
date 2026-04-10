@@ -10,7 +10,8 @@ func apply_to(item: ItemBase):
 	if item.get_item_bloqueado() or item.is_item_generator() or item.get_item_nivel() == 1:
 		return []
 		
-	var lower_item = Systemfusion.get_lower_level(item)
+	var low_nivel = item.get_item_nivel() - 1
+	var lower_item = Systemfusion.get_item_by_type_level(item.get_item_tipo(), low_nivel)
 	
 	var results = []
 	for i in range(pieces):

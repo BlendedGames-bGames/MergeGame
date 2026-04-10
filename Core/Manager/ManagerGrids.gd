@@ -151,6 +151,7 @@ func save_game():
 	
 	save.grid_main_data = get_grid(GridType.MAIN).serialize()
 	save.grid_inventory_data = get_grid(GridType.INVENTORY).serialize()
+	
 	save.task_data = Taskmanager.serialize()
 	save.stack_data = Managerstack.serialize()
 	
@@ -175,7 +176,6 @@ func load_game():
 	get_grid(GridType.INVENTORY).deserialize(save.grid_inventory_data, world_config)
 	Taskmanager.deserialize(save.task_data)
 	Managerstack.deserialize(save.stack_data)
-	
 	
 	# usuario
 	Manageruser.set_level(save.user_level)

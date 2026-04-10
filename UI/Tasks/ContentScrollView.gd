@@ -13,10 +13,14 @@ var TaskScene := preload("res://UI/Tasks/TaskView.tscn")
 # referencias a otros nodos
 @onready var hboxcontainer = $ScrollContainer/HBoxContainer
 @onready var buttonstack : Button = $ScrollContainer/HBoxContainer/ButtonStack
+@onready var bookview : Control = $ScrollContainer/HBoxContainer/Book
 	
 	
 func _ready():
 	buttonstack.pressed.connect(extractTop)
+	
+	#var buttonbook = bookview.get_node("ButtonBook")
+	#buttonbook.pressed.connect(_on_button_book)
 	
 '''Método para agregar una tarea'''
 func add_task() -> void:
@@ -96,8 +100,6 @@ func _on_grid_updated() -> void:
 
 '''Método para extraer el primer item del stack de items acumulados'''
 func extractTop():
-	print("Hola")
-	
 	if not Managerstack.is_stack_empty(): # si no esta vacio
 		var id_item = Managerstack.get_top_stack()
 		if id_item != "":
@@ -107,20 +109,19 @@ func extractTop():
 func change_icon_stack(is_change : bool):
 	if is_change:
 		# elimino el task
-		print("stack antes: ", Managerstack.stack_items)
 		Managerstack.remove_top_stack()
-		print("stack despues: ", Managerstack.stack_items)
 		update_change_icon()
 		
 	
 func update_change_icon():
-	print("Entro a cambiar el icono")
 	if not Managerstack.is_stack_empty(): # si no esta vacio, saco nuevo icono
 		var id_item = Managerstack.get_top_stack()
 		if id_item != "":
 			var item = Managergrids.get_item_from_config(id_item)
 			var icono = item.get_item_icono()
-			print("conseguido icono del item: ", item.nombre)
 			buttonstack.icon = icono
 	else:
 			buttonstack.icon = null
+
+func _on_button_book():
+	print("presionado libro!")

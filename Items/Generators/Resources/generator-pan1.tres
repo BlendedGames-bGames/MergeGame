@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemGenerator" load_steps=3 format=3 uid="uid://de8vs4mfk1bap"]
 
-[ext_resource type="Texture2D" uid="uid://6463qrle31i3" path="res://Assets/ItemGenerator/generador2.png" id="1_bw3im"]
+[ext_resource type="Texture2D" uid="uid://6463qrle31i3" path="res://World/World1/Assets/Items/generador2.png" id="1_bw3im"]
 [ext_resource type="Script" uid="uid://c47selptss5pr" path="res://Items/Generators/ItemGenerator.gd" id="2_jrru2"]
 
 [resource]

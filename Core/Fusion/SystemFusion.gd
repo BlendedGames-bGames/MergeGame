@@ -52,20 +52,24 @@ func is_fusion(item_a: ItemBase, item_b: ItemBase) -> Dictionary:
 	
 	return {}
 	
-'''Método que entrega el nivel inferior'''
-func get_lower_level(item: ItemBase) -> ItemBase:
-	var id_actual = item.get_item_id()  # ej. "cafe3"
-	var tipo = id_actual.strip_edges().substr(0, id_actual.length() - 1) # "cafe"
-	var nivel = int(id_actual.substr(id_actual.length() - 1, 1)) # 3
-	if nivel > 1:
-		var lower_id = tipo + str(nivel - 1) # "cafe2" # se reduce un nivel
-		return Managergrids.world_config.get_item_by_id(lower_id)
-	return null
+
+'''Método que entrega el item de un tipo y nivel'''
+func get_item_by_type_level(tipo: String, nivel: int):
+	var id = tipo + str(nivel) #cafe3
+	var item = Managergrids.world_config.get_item_by_id(id)
+	if item == null:
+		return null
+	else: 
+		return item
 
 
 '''Método para aplicar power up's'''
 func _resolver_power_up(item_a: ItemBase, item_b: ItemBase) -> Array:
 	
+	# no se puede aplicar power ups a otro
+	if 	item_a is ItemModifier and item_b is ItemModifier:
+		return []
+		
 	if item_a is ItemDuplicator:
 		return item_a.apply_to(item_b)
 	
@@ -76,6 +80,18 @@ func _resolver_power_up(item_a: ItemBase, item_b: ItemBase) -> Array:
 		return item_a.apply_to(item_b)
 		
 	if item_b is ItemDivider:
+		return item_b.apply_to(item_a)
+		
+	if item_a is ItemEvolver:
+		return item_a.apply_to(item_b)
+		
+	if item_b is ItemEvolver:
+		return item_b.apply_to(item_a)
+		
+	if item_a is ItemCooldownReducer:
+		return item_a.apply_to(item_b)
+		
+	if item_b is ItemCooldownReducer:
 		return item_b.apply_to(item_a)
 		
 	return []

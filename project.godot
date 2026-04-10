@@ -35,6 +35,9 @@ Manageruser="*res://Core/Manager/ManagerUser.gd"
 Systemfusion="*res://Core/Fusion/SystemFusion.gd"
 Taskmanager="*res://UI/Tasks/Data/TaskManager.gd"
 Managerstack="*res://UI/Stack/ManagerStack.gd"
+DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
+apiClient="*res://Helpers/ApiClient.gd"
+dialogue="*res://Helpers/Dialogue.gd"
 
 [display]
 
@@ -42,6 +45,10 @@ window/size/viewport_width=720
 window/size/viewport_height=1280
 window/stretch/mode="viewport"
 window/handheld/orientation=1
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
 
 [file_customization]
 

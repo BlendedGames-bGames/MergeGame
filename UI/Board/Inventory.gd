@@ -10,6 +10,7 @@ var slots: Array[Slot] = []
 var largo: int
 var ancho:int
 var inv_open : bool = false
+var tipo: ManagerGrids.GridType # tipo de grilla MAIN o INVENTORY
 
 # Referencias a nodos
 @onready var gridContainer : GridContainer = $VBoxContainer/MarginContainer/GridContainer
@@ -28,43 +29,60 @@ func _ready():
 	for child in gridContainer.get_children():
 		if child is Slot:
 			slots.append(child)
-			child.add_to_group("ui_slot_inventory")
-			child.item_to_grid.connect(send_item_to_grid)
 			
 	_init_inventory()
 	
-	
 '''Método para inicializar un inventario'''
 func _init_inventory() -> void:
-	gridInventory = Managergrids.get_grid(ManagerGrids.GridType.INVENTORY)
-	var dims = Managergrids.get_dimensions(ManagerGrids.GridType.INVENTORY)
+	var dims = Managergrids.get_dimensions(tipo)
 	ancho = dims.ancho
 	largo = dims.largo
 	
-	var area : int = ancho * largo
-	if gridInventory.array_items.size() == 0:
-		gridInventory.create_items_array(area)
-		
-	sync_inventory_ui()
+	# conectar señales
+	for slot in slots:
+		if slot is Slot:
+			slot.add_to_group("ui_slot_inventory")
+			slot.item_to_grid.connect(send_item_to_grid)
+	
+	# Asegurar estructura mínima
+	if gridInventory != null:
+		var area = ancho * largo
+		if gridInventory.gridItems.size() == 0:
+			gridInventory.create_items_array(area)
 
+
+'''Método que asigna una lista de items'''
+func set_grid_items(data: GridItems):
+	gridInventory = data
+	
+'''Método que asigna un tipo a la grilla'''
+func set_tipo_grid(data : ManagerGrids.GridType):
+	tipo = data
+	
 '''Método que recibe el item de grid para agregar al inventario'''
 func add_item_to_inventory(item: ItemBase) -> void:
 	if gridInventory.is_full():
 		print("Inventario lleno")
 		return
+		
 	# en inventario solo se encuentra una posición para colocar el item si es que existe, no se elije posición especifica
 	var index = gridInventory.get_empty_index() 
 	if index == -1:
 		return 
-		
+	
 	gridInventory.add_item(item, index)
-	item.slot_index = index
 	sync_inventory_ui()
+	Managergrids.request_save()
+	
 	return
 	
 	
 '''Método para actualizar según índice'''
 func update_slot_inventory_ui(index: int) -> void:
+	if index < 0 or index >= slots.size():
+		print("Índice fuera de rango: %s" % index)
+		return
+		
 	var slot = slots[index]
 	var item = gridInventory.get_item_by_index(index)
 
@@ -76,14 +94,12 @@ func update_slot_inventory_ui(index: int) -> void:
 '''Método para sincronizar datos'''
 func sync_inventory_ui():
 	for i in range(slots.size()):
-		var item = gridInventory.get_item_by_index(i)
-		var slot = slots[i]
 		update_slot_inventory_ui(i)
 				
 '''Método para enviar item a la grilla'''
 func send_item_to_grid(item: ItemBase) -> void:
-	var index_temp = item.slot_index
-	delete_item_to_inventory(item.slot_index)
+	var index_temp = item.get_item_slot_index()
+	delete_item_to_inventory(index_temp)
 	emit_signal("item_to_grid", item, null, false, false)
 	Managergrids.request_save()
 	
@@ -109,7 +125,6 @@ func _open_inventory():
 		area.visible = false
 		
 	inv_open = !inv_open
-
 
 func _on_overlay_clicked(event):
 	if event is InputEventMouseButton and event.pressed:

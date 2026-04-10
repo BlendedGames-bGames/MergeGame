@@ -14,6 +14,11 @@ arreglados en el aspecto visual :v
 @export var grid_main_layout: Array # {"slot": 0, "id": "generador1", "bloqueado": false}
 @export var fusion_config: FusionConfig
 
+
+@export var world_data : WorldData
+@export var current_scene_index := 0 # define la primera escena
+@export var current_dialogue_index := 0 # define el primer dialogo
+
 '''Método para traer un item'''
 func get_item_by_id(id: String) -> ItemBase:
 	return item_db.get(id, null)

@@ -10,15 +10,15 @@ var slots : Array # iconos de los items
 var precio : int
 
 # Referencias a nodos
-@onready var pedido: Control = $Pedido
-@onready var button: Button = $Pedido/Button
+@onready var pedido: PanelContainer = $PanelContainerItems
+@onready var button: Button = $PanelContainerItems/Button
 @onready var label_precio : Label = $PanelContainer/VBoxContainer/LabelPrecio
 
 func _ready():
 	slots = [
-		$Pedido/PanelContainerItems/HBoxContainer/Item1,
-		$Pedido/PanelContainerItems/HBoxContainer/Item2,
-		$Pedido/PanelContainerItems/HBoxContainer/Item3
+		$PanelContainerItems/HBoxContainer/Item1,
+		$PanelContainerItems/HBoxContainer/Item2,
+		$PanelContainerItems/HBoxContainer/Item3
 	]
 	
 	# conectar botón

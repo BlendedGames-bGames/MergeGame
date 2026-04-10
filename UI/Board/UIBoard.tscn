@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://c1cbpg31luq54"]
 
 [ext_resource type="Script" uid="uid://d67oltfwyhr2" path="res://UI/Board/UIBoard.gd" id="1_lobgg"]
-[ext_resource type="Texture2D" uid="uid://b82yell2c0271" path="res://Assets/ItemGenerator/generador1.png" id="3_bja8e"]
+[ext_resource type="Texture2D" uid="uid://b82yell2c0271" path="res://World/World1/Assets/Items/generador1.png" id="3_bja8e"]
 [ext_resource type="PackedScene" uid="uid://dbg7qcc1moyd4" path="res://UI/Tasks/ContentScrollView.tscn" id="3_cp2yj"]
 [ext_resource type="PackedScene" uid="uid://da6i1m00omp67" path="res://Grid/Grid.tscn" id="3_eqnha"]
 [ext_resource type="PackedScene" uid="uid://dkb58r12ar8ut" path="res://UI/Board/ItemData.tscn" id="7_3jw1a"]

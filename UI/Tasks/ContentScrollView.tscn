@@ -8,7 +8,7 @@ custom_minimum_size = Vector2(20, 0)
 layout_mode = 3
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 142.0
+offset_bottom = 141.0
 grow_horizontal = 2
 script = ExtResource("1_khied")
 
@@ -38,10 +38,14 @@ edge_resistance = 0.4
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/separation = 250
+theme_override_constants/separation = 20
+
+[node name="VSeparator" type="VSeparator" parent="ScrollContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
 
 [node name="ButtonStack" type="Button" parent="ScrollContainer/HBoxContainer"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-size_flags_horizontal = 4
+size_flags_horizontal = 0
 size_flags_vertical = 4

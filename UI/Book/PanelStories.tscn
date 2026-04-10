@@ -1,0 +1,68 @@
+[gd_scene load_steps=2 format=3 uid="uid://t5h5mfqoif5k"]
+
+[ext_resource type="Script" uid="uid://dyinw4dytqx4u" path="res://UI/Book/PanelStories.gd" id="1_3df6t"]
+
+[node name="PanelContainerStories" type="PanelContainer"]
+offset_left = 221.0
+offset_top = 246.0
+offset_right = 513.0
+offset_bottom = 498.0
+script = ExtResource("1_3df6t")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="ButtonClosed" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 8
+text = "cerrar"
+alignment = 2
+
+[node name="LabelTask" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "TAREAS"
+horizontal_alignment = 1
+
+[node name="LabelTitle" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "NOMBRE DE LA ESCENA"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelRecompensas" type="Label" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "recompensas"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="slot1" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="slot2" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="slot3" type="PanelContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+
+[node name="ButtonStory" type="Button" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "COMENZAR"

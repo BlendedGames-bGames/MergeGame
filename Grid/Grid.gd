@@ -43,7 +43,6 @@ func _init_grid() -> void:
 	# Asegurar estructura mínima
 	if gridItems != null:
 		var area = ancho * largo
-		
 		if gridItems.gridItems.size() == 0:
 			gridItems.create_items_array(area)
 	
@@ -99,7 +98,6 @@ func stack_add_item(id_item : String):
 	
 	var item = Managergrids.get_item_from_config(id_item)
 	add_item_to_grid(item, null, false, false)
-	print("Se coloco en la grilla")
 	emit_signal("stack_complete", true)
 	
 	
@@ -265,11 +263,8 @@ func add_item_to_inventory(item: ItemBase) -> void:
 		
 '''Método para eliminar un item''' 
 func delete_item_to_grid(slot_index: int) -> void:
-	if slots[slot_index].get_slot_item().is_item_generator(): # no se puede eliminar item generador
-		return
-	else:
-		gridItems.delete_item(slot_index)
-		_update_slot_ui(slot_index)
+	gridItems.delete_item(slot_index)
+	_update_slot_ui(slot_index)
 	
 	emit_signal("grid_updated")
 	Managergrids.request_save()

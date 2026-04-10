@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://jss0es77hi0t" path="res://UI/Board/Inventory.gd" id="1_0vlr5"]
 [ext_resource type="PackedScene" uid="uid://bn3t1g2rx366h" path="res://Grid/Slot.tscn" id="2_tvprw"]
-[ext_resource type="Texture2D" uid="uid://6463qrle31i3" path="res://Assets/ItemGenerator/generador2.png" id="3_tvprw"]
+[ext_resource type="Texture2D" uid="uid://6463qrle31i3" path="res://World/World1/Assets/Items/generador2.png" id="3_tvprw"]
 
 [node name="Storage" type="Node2D"]
 

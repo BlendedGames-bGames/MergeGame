@@ -6,13 +6,15 @@
 [resource]
 script = ExtResource("2_l7soi")
 items = {
-"divider1": 0.5,
-"duplicator1": 0.5
+"cooldown-reducer1": 0.25,
+"divider1": 0.25,
+"duplicator1": 0.25,
+"evolver1": 0.25
 }
 uses_max = 60
 cooldown_max = 10.0
 nombre = "generador de duplicadores"
-tipo = "duplicator"
+tipo = "generator_powerups"
 nivel = 1
 descripcion = "solo entrega duplicadores"
 icono = ExtResource("1_elm11")

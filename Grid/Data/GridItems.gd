@@ -93,13 +93,14 @@ func serialize() -> Array:
 	var data := []
 	
 	for item in array_items:
+		
 		if item == null:
 			data.append(null)
 		else:
 			# se guarda la información de su ID y si esta bloqueado
 			var item_data := {
-				"id": item.item_id,
-				"bloqueado": item.bloqueado
+				"id": item.get_item_id(),
+				"bloqueado": item.get_item_bloqueado()
 			}
 			
 			if item is ItemGenerator:
@@ -109,6 +110,7 @@ func serialize() -> Array:
 				#print("Para item " + item.nombre + "Cooldown_end_time guardado es ", item.cooldown_end_time)
 				
 			data.append(item_data)
+			#print("Se guardo item: ", item.nombre)
 			
 	return data
 	
