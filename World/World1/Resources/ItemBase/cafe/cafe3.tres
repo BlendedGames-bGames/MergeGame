@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3 uid="uid://khh6e4ccpawx"]
+
+[ext_resource type="Texture2D" uid="uid://dslsd2rjtvjb2" path="res://World/World1/Assets/Items/cafe/cafe3.png" id="1_jydkq"]
+[ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://Items/ItemBase.gd" id="2_ibn3f"]
+
+[resource]
+script = ExtResource("2_ibn3f")
+nombre = "vaso de cartón con café +"
+tipo = "cafe"
+nivel = 3
+descripcion = "vaso de cafe con franja"
+icono = ExtResource("1_jydkq")
+is_fusion = true
+precio = 15.0
+bloqueado = false
+item_id = "cafe3"
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"

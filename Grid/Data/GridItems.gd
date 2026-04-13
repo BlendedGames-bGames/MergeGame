@@ -52,11 +52,9 @@ func get_item_by_id(id : String):
 '''Método para asignar un item a una posición de la grilla'''
 func set_item_array(index: int, item : ItemBase):
 	array_items[index] = item
-	
 	if item != null: # asigno al item la posición si no es vacio
 		item.set_item_slot_index(index)
 		
-
 '''Método para añadir un item a la lista, esto solo para posiciones vacias'''
 func add_item(item: ItemBase, slot_index: int) -> bool:
 	if slot_index < 0 or slot_index >= limite:
@@ -69,7 +67,6 @@ func add_item(item: ItemBase, slot_index: int) -> bool:
 		
 	# si se logro asignar bien el item en el array
 	set_item_array(slot_index, item)
-	#print("add_item: item añadido en slot", slot_index)
 	return true
 	
 '''Método para eliminar un item de la lista'''
@@ -81,7 +78,6 @@ func delete_item(slot_index: int) -> bool:
 		return false
 	
 	set_item_array(slot_index, null)
-	#print("delete_item: item eliminado")
 	return true
 
 '''Método para encontrar posición vacia'''
@@ -107,11 +103,11 @@ func serialize() -> Array:
 				# Se guarda los usos que tiene y su tiempo para terminar el enfriamiento
 				item_data["uses_current"] = item.uses_current
 				item_data["cooldown_end_time"] = int(item.cooldown_end_time)
-				#print("Para item " + item.nombre + "Cooldown_end_time guardado es ", item.cooldown_end_time)
 				
-			data.append(item_data)
-			#print("Se guardo item: ", item.nombre)
-			
+			if item is LimitedGenerator:
+				item_data["uses_current"] = item.uses_current
+				
+			data.append(item_data)	
 	return data
 	
 	
@@ -152,6 +148,12 @@ func deserialize(data: Array, world: WorldConfig) -> void:
 			if item_data.has("cooldown_end_time"):
 				new_item.cooldown_end_time = float(item_data["cooldown_end_time"])
 			
+			new_item.initialize_runtime()
+			
+		if new_item is LimitedGenerator:
+			if item_data.has("uses_current"):
+				new_item.uses_current = item_data["uses_current"]
+				
 			new_item.initialize_runtime()
 			
 		set_item_array(i, new_item)

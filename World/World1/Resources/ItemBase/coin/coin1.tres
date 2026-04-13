@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3 uid="uid://dlr5t11tkgfjr"]
+
+[ext_resource type="Texture2D" uid="uid://b3h7n12aiknof" path="res://World/World1/Assets/Items/coin/coin1.png" id="1_goqrt"]
+[ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://Items/ItemBase.gd" id="1_ynrfn"]
+
+[resource]
+script = ExtResource("1_ynrfn")
+nombre = "coin primera parte"
+tipo = "coin"
+nivel = 1
+descripcion = "equivale a tres coins"
+icono = ExtResource("1_goqrt")
+is_fusion = true
+precio = 3.0
+bloqueado = false
+item_id = "coin1"
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"

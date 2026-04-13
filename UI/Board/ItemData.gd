@@ -49,8 +49,8 @@ func _on_timer_timeout() -> void:
 	if last_item_selected == null:
 		return
 
-	if last_item_selected is ItemGenerator:
-		var gen : ItemGenerator = last_item_selected
+	if last_item_selected.is_item_generator():
+		var gen = last_item_selected
 		var remaining = gen.get_remaining_cooldown()
 
 		if remaining > 0:

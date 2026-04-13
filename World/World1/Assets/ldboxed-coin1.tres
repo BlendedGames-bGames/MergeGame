@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="LimitedGenerator" load_steps=3 format=3 uid="uid://bboepygqj758c"]
+
+[ext_resource type="Texture2D" uid="uid://dlxruj3k3d7rn" path="res://World/World1/Assets/Items/generador4.png" id="1_rnqbp"]
+[ext_resource type="Script" uid="uid://bnxnm42g2o125" path="res://Items/Generators/ItemLimitedGenerator.gd" id="2_nhuhp"]
+
+[resource]
+script = ExtResource("2_nhuhp")
+items = {
+"coin1": 0.4,
+"coin2": 0.2,
+"coin3": 0.2,
+"coin4": 0.2
+}
+uses_max = 5
+nombre = "caja de coins"
+tipo = "ldboxed_coin"
+nivel = 1
+descripcion = "caja que da monedas"
+icono = ExtResource("1_rnqbp")
+is_fusion = false
+precio = 0.0
+bloqueado = false
+item_id = "ldboxed_coin1"
+metadata/_custom_type_script = "uid://bnxnm42g2o125"

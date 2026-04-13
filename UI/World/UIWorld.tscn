@@ -22,31 +22,37 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="TextureRectScene" type="TextureRect" parent="UI/CanvasLayerSceneWorld/Control"]
+[node name="TextureRectBackground" type="TextureRect" parent="UI/CanvasLayerSceneWorld/Control"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -582.0
-offset_top = 3.0
-offset_right = 1226.0
-offset_bottom = 407.0
 grow_horizontal = 2
 grow_vertical = 2
-scale = Vector2(0.75, 0.75)
 texture = ExtResource("2_f6u0k")
+
+[node name="TextureRectCharacter" type="TextureRect" parent="UI/CanvasLayerSceneWorld/Control"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 1
+offset_left = 153.0
+offset_top = 502.0
+offset_right = 217.0
+offset_bottom = 566.0
+scale = Vector2(6, 6)
 stretch_mode = 3
 
 [node name="PanelContainer" type="PanelContainer" parent="UI/CanvasLayerSceneWorld/Control"]
-custom_minimum_size = Vector2(600, 300)
+custom_minimum_size = Vector2(600, 150)
 layout_mode = 0
 offset_left = 56.0
-offset_top = 799.0
+offset_top = 886.0
 offset_right = 656.0
-offset_bottom = 1099.0
+offset_bottom = 1036.0
 
 [node name="LabelText" type="Label" parent="UI/CanvasLayerSceneWorld/Control/PanelContainer"]
 layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 22
 
 [node name="CanvasLayer" type="CanvasLayer" parent="UI"]
 

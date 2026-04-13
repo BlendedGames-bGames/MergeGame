@@ -4,6 +4,7 @@ class_name UIBoard
 # Otras variables
 var resourcesdata
 var inv
+var button_inventory
 
 # Referencias a nodos
 @onready var canvaslayer : CanvasLayer = $CanvasLayer
@@ -44,6 +45,7 @@ func _connect_signals():
 func _init_references():
 	resourcesdata = topbar.get_node("ResourcesData")
 	inv = storage.get_node("Inventory")
+	button_inventory = storage.get_node("ButtonInventory")
 	
 '''Método que carga mundo'''
 func _load_world():
@@ -60,6 +62,7 @@ func _setup_grids() -> void:
 	var tipo_inv = ManagerGrids.GridType.INVENTORY
 	var grid_data_inv = Managergrids.get_grid(tipo_inv)
 	
+	board.set_inventory_button(button_inventory)
 	board.set_tipo_grid(tipo)
 	board.set_grid_items(grid_data)
 	
@@ -78,8 +81,6 @@ func _setup_grids() -> void:
 	board.sync_ui()
 	inv.sync_inventory_ui()
 	
-
-
 '''Método que configura las tareas'''
 func _setup_task():
 	await get_tree().process_frame

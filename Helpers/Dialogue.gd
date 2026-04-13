@@ -7,6 +7,8 @@ signal dialogo_terminado
 var nodos: Array = []
 var index_actual: int = 0
 var activo: bool = false
+var background_inicial: String = ""
+var background_final: String = ""
 
 func iniciar(data: Dictionary) -> void:
 	if !data.has("nodos"):
@@ -16,6 +18,10 @@ func iniciar(data: Dictionary) -> void:
 	nodos = data["nodos"]
 	index_actual = 0
 	activo = true
+	
+	# Guardar backgrounds desde el nivel raíz
+	background_inicial = data.get("background_inicial", "")
+	background_final = data.get("background_final", "")
 	
 	_emitir_nodo_actual()
 

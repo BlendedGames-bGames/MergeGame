@@ -9,7 +9,7 @@ Formato clave: "id_a+id_b"
 '''Método para normalizar ids'''
 func _normalize_id(id: String) -> String:
 	return id.strip_edges().to_lower()
-
+	
 '''
 Método que genera una clave única para combinación (A+B)
 '''
@@ -29,7 +29,7 @@ func is_fusion(item_a: ItemBase, item_b: ItemBase) -> Dictionary:
 	print("is_fusion")
 	
 	# Primero se revisan las combinaciones de power up's 
-	var power_results = _resolver_power_up(item_a, item_b)
+	var power_results = _resolver_power_up(item_a, item_b) # item_a es de 'from' y item_b es de 'to'
 	if power_results.size() > 0:
 		return {
 			"type": "power",
@@ -52,7 +52,6 @@ func is_fusion(item_a: ItemBase, item_b: ItemBase) -> Dictionary:
 	
 	return {}
 	
-
 '''Método que entrega el item de un tipo y nivel'''
 func get_item_by_type_level(tipo: String, nivel: int):
 	var id = tipo + str(nivel) #cafe3
@@ -61,8 +60,7 @@ func get_item_by_type_level(tipo: String, nivel: int):
 		return null
 	else: 
 		return item
-
-
+		
 '''Método para aplicar power up's'''
 func _resolver_power_up(item_a: ItemBase, item_b: ItemBase) -> Array:
 	
@@ -72,26 +70,14 @@ func _resolver_power_up(item_a: ItemBase, item_b: ItemBase) -> Array:
 		
 	if item_a is ItemDuplicator:
 		return item_a.apply_to(item_b)
-	
-	if item_b is ItemDuplicator:
-		return item_b.apply_to(item_a)
 		
 	if item_a is ItemDivider:
 		return item_a.apply_to(item_b)
 		
-	if item_b is ItemDivider:
-		return item_b.apply_to(item_a)
-		
 	if item_a is ItemEvolver:
 		return item_a.apply_to(item_b)
 		
-	if item_b is ItemEvolver:
-		return item_b.apply_to(item_a)
-		
 	if item_a is ItemCooldownReducer:
 		return item_a.apply_to(item_b)
-		
-	if item_b is ItemCooldownReducer:
-		return item_b.apply_to(item_a)
 		
 	return []

@@ -6,7 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://da6i1m00omp67" path="res://Grid/Grid.tscn" id="3_eqnha"]
 [ext_resource type="PackedScene" uid="uid://dkb58r12ar8ut" path="res://UI/Board/ItemData.tscn" id="7_3jw1a"]
 [ext_resource type="PackedScene" uid="uid://d0mxmh6lnmxhy" path="res://UI/Board/TopBar.tscn" id="9_aifjm"]
-[ext_resource type="PackedScene" uid="uid://cxsbg8n6na4pp" path="res://UI/Board/Storage.tscn" id="9_ymw51"]
+[ext_resource type="PackedScene" uid="uid://cxsbg8n6na4pp" path="res://UI/Inventory/Storage.tscn" id="9_ymw51"]
 
 [node name="UIBoard" type="Node2D"]
 script = ExtResource("1_lobgg")

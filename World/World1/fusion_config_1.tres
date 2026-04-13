@@ -1,14 +1,18 @@
-[gd_resource type="Resource" script_class="FusionConfig" load_steps=10 format=3 uid="uid://bsn4lps3ipe4y"]
+[gd_resource type="Resource" script_class="FusionConfig" load_steps=14 format=3 uid="uid://bsn4lps3ipe4y"]
 
 [ext_resource type="Script" uid="uid://buvflakvlvfn4" path="res://Core/Fusion/FusionConfig.gd" id="1_d0pvw"]
-[ext_resource type="Resource" uid="uid://c8o0lb73s0uuj" path="res://Items/ItemBase/Resources/pan2.tres" id="1_nwokj"]
-[ext_resource type="Resource" uid="uid://degglugcb318k" path="res://Items/ItemBase/Resources/pan3.tres" id="2_lj6e7"]
-[ext_resource type="Resource" uid="uid://dib1kol24x6tj" path="res://Items/ItemBase/Resources/pan4.tres" id="3_mnpvg"]
-[ext_resource type="Resource" uid="uid://bi4jy7xyd40ch" path="res://Items/ItemBase/Resources/cafe2.tres" id="4_b2lkm"]
-[ext_resource type="Resource" uid="uid://khh6e4ccpawx" path="res://Items/ItemBase/Resources/cafe3.tres" id="5_3f52t"]
-[ext_resource type="Resource" uid="uid://b0srw1ox574ty" path="res://Items/ItemBase/Resources/cafe4.tres" id="6_5yvr5"]
-[ext_resource type="Resource" uid="uid://dj54k8braxw0w" path="res://Items/PowerUps/Resources/duplicator1.tres" id="7_iwanl"]
-[ext_resource type="Resource" uid="uid://8p16btpg6p7o" path="res://Items/PowerUps/Resources/divider1.tres" id="8_lj6e7"]
+[ext_resource type="Resource" uid="uid://c8o0lb73s0uuj" path="res://World/World1/Resources/ItemBase/pan/pan2.tres" id="1_nwokj"]
+[ext_resource type="Resource" uid="uid://degglugcb318k" path="res://World/World1/Resources/ItemBase/pan/pan3.tres" id="2_lj6e7"]
+[ext_resource type="Resource" uid="uid://dib1kol24x6tj" path="res://World/World1/Resources/ItemBase/pan/pan4.tres" id="3_mnpvg"]
+[ext_resource type="Resource" uid="uid://bi4jy7xyd40ch" path="res://World/World1/Resources/ItemBase/cafe/cafe2.tres" id="4_b2lkm"]
+[ext_resource type="Resource" uid="uid://khh6e4ccpawx" path="res://World/World1/Resources/ItemBase/cafe/cafe3.tres" id="5_3f52t"]
+[ext_resource type="Resource" uid="uid://b0srw1ox574ty" path="res://World/World1/Resources/ItemBase/cafe/cafe4.tres" id="6_5yvr5"]
+[ext_resource type="Resource" uid="uid://dj54k8braxw0w" path="res://World/World1/Resources/PowerUps/duplicator1.tres" id="7_iwanl"]
+[ext_resource type="Resource" uid="uid://8p16btpg6p7o" path="res://World/World1/Resources/PowerUps/divider1.tres" id="8_lj6e7"]
+[ext_resource type="Resource" uid="uid://dxr6acips5je6" path="res://World/World1/Resources/ItemBase/coin/coin2.tres" id="9_obarb"]
+[ext_resource type="Resource" uid="uid://171i2dcgqpva" path="res://World/World1/Resources/ItemBase/coin/coin3.tres" id="10_wxqy1"]
+[ext_resource type="Resource" uid="uid://up05ub6bkkxt" path="res://World/World1/Resources/ItemBase/coin/coin4.tres" id="11_ei00y"]
+[ext_resource type="Resource" uid="uid://br8p5fltmcyg6" path="res://World/World1/Resources/ItemBase/coin/coin5.tres" id="12_5mxyg"]
 
 [resource]
 script = ExtResource("1_d0pvw")
@@ -17,6 +21,10 @@ rules_fusion = {
 "cafe1+pan1": ExtResource("8_lj6e7"),
 "cafe2+cafe2": ExtResource("5_3f52t"),
 "cafe3+cafe3": ExtResource("6_5yvr5"),
+"coin1+coin1": ExtResource("9_obarb"),
+"coin2+coin2": ExtResource("10_wxqy1"),
+"coin3+coin3": ExtResource("11_ei00y"),
+"coin4+coin4": ExtResource("12_5mxyg"),
 "pan1+cafe1": ExtResource("7_iwanl"),
 "pan1+pan1": ExtResource("1_nwokj"),
 "pan2+pan2": ExtResource("2_lj6e7"),

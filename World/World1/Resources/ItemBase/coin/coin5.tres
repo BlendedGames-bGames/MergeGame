@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3 uid="uid://br8p5fltmcyg6"]
+
+[ext_resource type="Texture2D" uid="uid://dl0bk2bgt88ss" path="res://World/World1/Assets/Items/coin/coin5.png" id="1_0mnfj"]
+[ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://Items/ItemBase.gd" id="1_voj4a"]
+
+[resource]
+script = ExtResource("1_voj4a")
+nombre = "coin quinta parte"
+tipo = "coin"
+nivel = 5
+descripcion = "Equivale 63 monedas"
+icono = ExtResource("1_0mnfj")
+is_fusion = false
+precio = 63.0
+bloqueado = false
+item_id = "coin5"
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"

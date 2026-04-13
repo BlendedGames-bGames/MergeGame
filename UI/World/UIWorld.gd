@@ -5,12 +5,18 @@ var lsg_open : bool = false
 
 @onready var button_toboard : Button = $UI/CanvasLayer/ButtonToBoard
 @onready var label_text : Label = $UI/CanvasLayerSceneWorld/Control/PanelContainer/LabelText
+@onready var texture_character : TextureRect = $UI/CanvasLayerSceneWorld/Control/TextureRectCharacter
+@onready var texture_background : TextureRect = $UI/CanvasLayerSceneWorld/Control/TextureRectBackground
 
-# NUEVO
 @onready var dialogue: Dialogue = Dialogue.new()
+
+# ruta de png personaje
+var ruta_characters = "res://World/World1/Assets/Characters/"
+var ruta_backgrounds = "res://World/World1/Assets/Background/"
 
 func _ready() -> void:
 	button_toboard.pressed.connect(button_to_board)
+	label_text.autowrap_mode = TextServer.AUTOWRAP_WORD # activa el modo de ajuste de texto
 	
 	# Añadir dialogue como hijo
 	add_child(dialogue)
@@ -34,13 +40,15 @@ func _mostrar_nodo(nodo: Dictionary) -> void:
 	var personaje = nodo.get("personaje", "")
 	var emocion = nodo.get("emocion", "")
 	
+	set_background(dialogue.background_inicial)
+	
 	# Mostrar texto
 	match tipo:
 		"dialogo":
-			label_text.text = "%s: %s" % [personaje, texto]
+			label_text.text = "%s\n %s" % [personaje, texto]
 		
 		"pensamiento":
-			label_text.text = "%s (pensando): %s" % [personaje, texto]
+			label_text.text = "%s\n (%s)" % [personaje, texto]
 		
 		"narracion":
 			label_text.text = texto
@@ -51,9 +59,17 @@ func _mostrar_nodo(nodo: Dictionary) -> void:
 	# 🔊 SONIDO
 	if nodo.get("sonido") != null:
 		print("Reproducir sonido:", nodo["sonido"])
+		
+	# Personajes
+	if personaje != "":
+		var ruta = "%s%s.png" % [ruta_characters, personaje]
+		var tex = load(ruta)
+		if tex is Texture2D:
+			texture_character.texture = tex
+	else:
+		texture_character.texture = null
+		print("No se encontró la textura para:", personaje)
 	
-	# 🖼️ (opcional futuro)
-	# cambiar fondo si agregas campo
 
 
 func _input(event):
@@ -69,7 +85,15 @@ func _input(event):
 
 func _on_dialogo_terminado():
 	print("Diálogo terminado")
+	set_background(dialogue.background_final)
 
+func set_background(nombre: String) -> void:
+	var ruta_bg = "%s%s.png" % [ruta_backgrounds, nombre]
+	if ResourceLoader.exists(ruta_bg):
+		texture_background.texture = load(ruta_bg)
+	else:
+		texture_background.texture = null
+		push_warning("Background no encontrado: " + ruta_bg)
 
 func button_to_board():
 	get_tree().change_scene_to_file("res://UI/Board/UIBoard.tscn")
