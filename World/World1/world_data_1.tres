@@ -1,9 +1,0 @@
-[gd_resource type="Resource" script_class="WorldData" load_steps=3 format=3 uid="uid://dljwa4i70u2vw"]
-
-[ext_resource type="Script" uid="uid://bshpe5ospge3w" path="res://World/WorldData/WorldData.gd" id="1_fvo8b"]
-[ext_resource type="Script" uid="uid://togx271hpnky" path="res://World/WorldData/WorldState/WorldState.gd" id="2_mv48y"]
-
-[resource]
-script = ExtResource("1_fvo8b")
-states = Array[ExtResource("2_mv48y")]([])
-metadata/_custom_type_script = "uid://bshpe5ospge3w"

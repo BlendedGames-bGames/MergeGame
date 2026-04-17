@@ -10,6 +10,9 @@ offset_right = 64.0
 offset_bottom = 64.0
 script = ExtResource("1_vqo0j")
 
+[node name="TextureRectSlot" type="TextureRect" parent="."]
+layout_mode = 2
+
 [node name="ButtonSlot" type="Button" parent="."]
 layout_mode = 2
 

@@ -269,6 +269,7 @@ func _handle_generator(item: ItemBase, is_generated: bool) -> ItemBase:
 			return null
 
 		Manageruser.subtract_energy(1)
+		Manageruser.save_global()
 		item = new_item
 
 	# inicialización SIEMPRE que sea generator

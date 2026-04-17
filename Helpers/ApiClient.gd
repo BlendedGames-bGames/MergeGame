@@ -13,19 +13,21 @@ func _ready() -> void:
 	
 # Función pública para pedir un JSON por nombre de archivo
 func get_json(nombre_archivo: String) -> void:
-	var url = "http://localhost:8000/dialogue/%s" % nombre_archivo
+	var url = config.dialogueBaseUrl % nombre_archivo
 	var error = http_request.request(url)
 	if error != OK:
 		push_error("Error al hacer la petición: %s" % error)
 		
-# Callback cuando la petición termina
+# Callback cuando la petición http termina
 func _on_request_completed(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray) -> void:
-	if response_code == 200:
+	if response_code == 200: # si fue correcto lleva el json
 		var text = body.get_string_from_utf8()
-		var json_result = JSON.parse_string(text)
-		if json_result:
-			# Emitir una señal para notificar a otros nodos
-			emit_signal("json_recibido", json_result)
+		var json = JSON.new()
+		var error = json.parse(text)
+
+		if error == OK:
+			var data = json.data
+			emit_signal("json_recibido", data)
 		else:
 			push_error("Error parseando JSON")
 	else:

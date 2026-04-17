@@ -11,18 +11,8 @@ var world_config: WorldConfig = null
 
 # Definición de grids
 var grids := {
-	GridType.MAIN: {
-		"resource": preload("res://Grid/Data/Resources/main-items.tres"),
-		"ancho": 16,
-		"largo": 4,
-		"instance": null
-	},
-	GridType.INVENTORY: {
-		"resource": preload("res://Grid/Data/Resources/inventory-items.tres"),
-		"ancho": 5,
-		"largo": 4,
-		"instance": null
-	},
+	GridType.MAIN: {"instance": null},
+	GridType.INVENTORY: {"instance": null},
 }
 
 var save_pending := false
@@ -50,19 +40,24 @@ func get_grid(tipo: int) -> GridItems:
 		return null
 		
 	if grids[tipo].instance == null:
-		grids[tipo].instance = grids[tipo].resource.duplicate(true)
+		var dims = get_dimensions(tipo)
+		var area = dims.ancho * dims.largo
+		var grid = GridItems.new()
+		grid.create_items_array(area)
+		grids[tipo].instance = grid
 		
 	return grids[tipo].instance
-
+	
 '''Método para obtener las dimensiones de la grilla'''
 func get_dimensions(tipo: int) -> Dictionary:
-	if not grids.has(tipo):
+	if world_config == null:
 		return {}
-		
-	return {
-		"ancho": grids[tipo].ancho,
-		"largo": grids[tipo].largo
-	}
+	match tipo:
+		GridType.MAIN:
+			return {"ancho": world_config.grid_main_ancho, "largo": world_config.grid_main_largo}
+		GridType.INVENTORY:
+			return {"ancho": world_config.grid_inventory_ancho, "largo": world_config.grid_inventory_largo}
+	return {}
 	
 '''Método para obtener los items de la grilla que si se puedan usar para tareas'''
 func get_item_task(tipo) -> Array:
@@ -72,7 +67,7 @@ func get_item_task(tipo) -> Array:
 	
 	# obtener generadores
 	for item in grid.array_items:
-		if item is ItemGenerator and not item is ItemModifier and not gens.has(item) and item.get_item_bloqueado() == false:
+		if item is ItemGenerator and not item is ItemModifier and not item is LimitedGenerator and not gens.has(item) and item.get_item_bloqueado() == false:
 			gens.append(item)
 			
 	# obtener items de generadores
@@ -93,48 +88,51 @@ func populate_grid_from_config(tipo: int) -> void:
 		
 	var grid = get_grid(tipo)
 	
-	# Asegurar tamaño del array
+	# Asegurar tamaño del array según dimensiones del mundo
 	var dims = get_dimensions(tipo)
-	var area = dims.ancho * dims.largo
+	if dims.is_empty():
+		push_error("Dimensiones no definidas para tipo de grilla: %s" % str(tipo))
+		return
+		
+	var area = dims["ancho"] * dims["largo"]
 	
 	if grid.array_items.size() == 0:
 		grid.create_items_array(area)
-	
-	# No sobreescribir si ya hay datos (save cargado)
+		
+	# No sobreescribir si ya hay datos (ej. save cargado)
 	if not grid._is_grid_empty():
 		return
-	
-	var layout = []
-	
+		
+	# Seleccionar layout según tipo
+	var layout: Array = []
 	match tipo:
 		GridType.MAIN:
 			layout = world_config.grid_main_layout
-			
 		GridType.INVENTORY:
-			if "grid_inventory_layout" in world_config:
-				layout = world_config.grid_inventory_layout
-	
+			layout = world_config.grid_inventory_layout
+			
+	# Poblar slots con items del layout
 	for data in layout:
 		if not data.has("slot") or not data.has("item"):
 			continue
 			
-		var slot = data["slot"]
-		var id = data["item"]
-		var bloqueado = data["bloqueado"]
+		var slot: int = data["slot"]
+		var id: String = data["item"]
+		var bloqueado: bool = data.get("bloqueado", false)
 		
-		var item_res = get_item_from_config(id)
+		var item_res: ItemBase = get_item_from_config(id)
 		if item_res == null:
 			push_error("Item no encontrado en config: " + id)
 			continue
-		
-		var new_item = item_res.duplicate(true)
+			
+		var new_item: ItemBase = item_res.duplicate(true)
 		new_item.slot_index = slot
 		new_item.bloqueado = bloqueado
 		
 		# inicializar generadores
-		if new_item is ItemGenerator:
+		if new_item is ItemGenerator or new_item is LimitedGenerator:
 			new_item.initialize_runtime()
-		
+			
 		grid.add_item(new_item, slot)
 		print("Agregado item ", new_item.nombre, " en slot ", slot)
 
@@ -155,36 +153,34 @@ func save_game():
 	save.task_data = Taskmanager.serialize()
 	save.stack_data = Managerstack.serialize()
 	
-	save.user_level = Manageruser.get_level()
-	save.user_energy = Manageruser.get_energy()
-	save.user_coin = Manageruser.get_coin()
-	save.user_exp = Manageruser.get_exp()
-	save.user_next_energy_time = Manageruser.next_energy_time
+	save.current_scene_index = world_config.current_scene_index
+	save.current_dialogue_index = world_config.current_dialogue_index
 	
-	ResourceSaver.save(save, "user://savegame.tres")
+	var filename = "user://savegame_world_%s.tres" % str(world_config.id_world)
+	ResourceSaver.save(save, filename)
 	print("Juego guardado")
 
 '''Método para cargar progreso de la grilla'''
 func load_game():
-	if not FileAccess.file_exists("user://savegame.tres"):
-		print("NO HAY SAVE")
+	if world_config == null:
+		push_error("No hay world_config asignado")
+		return
+
+	var filename = "user://savegame_world_%s.tres" % str(world_config.id_world)
+	
+	if not FileAccess.file_exists(filename):
+		print("NO HAY SAVE para este mundo:", filename)
 		return
 	
-	var save = load("user://savegame.tres")
+	var save = load(filename)
 	
 	get_grid(GridType.MAIN).deserialize(save.grid_main_data, world_config)
 	get_grid(GridType.INVENTORY).deserialize(save.grid_inventory_data, world_config)
 	Taskmanager.deserialize(save.task_data)
 	Managerstack.deserialize(save.stack_data)
 	
-	# usuario
-	Manageruser.set_level(save.user_level)
-	Manageruser.set_energy(save.user_energy)
-	Manageruser.set_coin(save.user_coin)
-	Manageruser.set_exp(save.user_exp)
-	Manageruser.set_next_energy_time(save.user_next_energy_time)
-
-	Manageruser._update_energy()  # esto está bien
+	world_config.current_scene_index = save.current_scene_index
+	world_config.current_dialogue_index = save.current_dialogue_index
 	
 	# Actualizar generadores
 	for tipo in grids.keys():
@@ -192,7 +188,7 @@ func load_game():
 			if item is ItemGenerator:
 				item.update_state_from_time()
 	
-	print("Juego cargado")
+	print("Juego cargado del mundo: world_%s", world_config.id_world)
 
 
 func request_save():

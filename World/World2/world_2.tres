@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="WorldConfig" load_steps=3 format=3 uid="uid://davflovmh2tqn"]
+
+[ext_resource type="Script" uid="uid://qdj4rkdhgmqj" path="res://World/WorldConfig.gd" id="1_e41tr"]
+[ext_resource type="Texture2D" uid="uid://dedg476ip1t5e" path="res://World/World1/Assets/Items/generador3.png" id="2_0h6hm"]
+
+[resource]
+script = ExtResource("1_e41tr")
+item_db = {}
+grid_main_layout = []
+grid_inventory_layout = []
+grid_main_ancho = 16
+grid_main_largo = 4
+grid_inventory_ancho = 5
+grid_inventory_largo = 4
+id_world = 1
+texture_world = ExtResource("2_0h6hm")
+name_world = "VACIOOOO"
+current_scene_index = 0
+current_dialogue_index = 0
+metadata/_custom_type_script = "uid://qdj4rkdhgmqj"

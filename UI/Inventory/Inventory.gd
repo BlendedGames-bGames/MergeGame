@@ -34,10 +34,6 @@ func _ready():
 	
 '''Método para inicializar un inventario'''
 func _init_inventory() -> void:
-	var dims = Managergrids.get_dimensions(tipo)
-	ancho = dims.ancho
-	largo = dims.largo
-	
 	# conectar señales
 	for slot in slots:
 		if slot is Slot:
@@ -46,7 +42,8 @@ func _init_inventory() -> void:
 	
 	# Asegurar estructura mínima
 	if gridInventory != null:
-		var area = ancho * largo
+		var dims = Managergrids.get_dimensions(tipo)
+		var area = dims["ancho"] * dims["largo"]
 		if gridInventory.gridItems.size() == 0:
 			gridInventory.create_items_array(area)
 

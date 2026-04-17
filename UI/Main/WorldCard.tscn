@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3 uid="uid://bj36ydx48j6bp"]
+
+[ext_resource type="Script" uid="uid://cvkpe81u62qik" path="res://UI/Main/WorldCard.gd" id="1_72st3"]
+[ext_resource type="Texture2D" uid="uid://b82yell2c0271" path="res://World/World1/Assets/Items/generador1.png" id="1_gxfvn"]
+
+[node name="WorldCard" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_72st3")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 0
+offset_right = 369.0
+offset_bottom = 163.0
+
+[node name="TextureRectWorld" type="TextureRect" parent="PanelContainer"]
+custom_minimum_size = Vector2(300, 100)
+layout_mode = 2
+texture = ExtResource("1_gxfvn")
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LabelWorld" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "NOMBRE DEL WORLD"
+horizontal_alignment = 1
+
+[node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="ButtonEntry" type="Button" parent="PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+text = "ENTRAR"

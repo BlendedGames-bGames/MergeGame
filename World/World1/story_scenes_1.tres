@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="StoryScenes" load_steps=6 format=3 uid="uid://cwxckmkajq3af"]
+
+[ext_resource type="Script" uid="uid://dfe6wesdlbkau" path="res://Stories/SceneData.gd" id="1_60v8i"]
+[ext_resource type="Script" uid="uid://41wc37vnptbi" path="res://Stories/StoryScenes.gd" id="2_tg73g"]
+
+[sub_resource type="Resource" id="Resource_8fcvq"]
+script = ExtResource("1_60v8i")
+nombre_archivo = "l3c_escena1"
+recompensas = Array[String](["pan2"])
+experiencia = 10.0
+costo_coin = 10
+metadata/_custom_type_script = "uid://dfe6wesdlbkau"
+
+[sub_resource type="Resource" id="Resource_75hp6"]
+script = ExtResource("1_60v8i")
+nombre_archivo = "l3c_escena2"
+recompensas = Array[String](["cafe2", "cafe2"])
+experiencia = 30.0
+costo_coin = 30
+metadata/_custom_type_script = "uid://dfe6wesdlbkau"
+
+[sub_resource type="Resource" id="Resource_redt5"]
+script = ExtResource("1_60v8i")
+nombre_archivo = "l3c_escena3"
+recompensas = Array[String](["pan3", "pan2", "pan1"])
+experiencia = 50.0
+costo_coin = 50
+metadata/_custom_type_script = "uid://dfe6wesdlbkau"
+
+[resource]
+script = ExtResource("2_tg73g")
+escenas = Array[ExtResource("1_60v8i")]([SubResource("Resource_8fcvq"), SubResource("Resource_75hp6"), SubResource("Resource_redt5")])
+nro_escenas = 3
+metadata/_custom_type_script = "uid://41wc37vnptbi"

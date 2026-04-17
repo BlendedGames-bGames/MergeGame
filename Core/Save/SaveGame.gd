@@ -7,9 +7,6 @@ class_name SaveGame
 @export var task_data : Array = []
 @export var stack_data : Array = []
 
-# Datos del usuario
-@export var user_level : int
-@export var user_energy : float
-@export var user_coin : float
-@export var user_exp : float
-@export var user_next_energy_time : float
+# Datos de la historia de ese world
+@export var current_scene_index: int = 0
+@export var current_dialogue_index: int = 0

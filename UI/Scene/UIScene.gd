@@ -1,39 +1,37 @@
 extends Node2D
-class_name UIWorld
+class_name UIScene
 
 var lsg_open : bool = false
 
 @onready var button_toboard : Button = $UI/CanvasLayer/ButtonToBoard
+@onready var button_tomain : Button = $UI/CanvasLayer/ButtonToMain
+@onready var book_view = $UI/CanvasLayer/BookView
+
+# son los elementos que aparecen en dialogo, cuando se termina solo quedan texture_background
+@onready var panel : PanelContainer = $UI/CanvasLayerSceneWorld/Control/PanelContainer
 @onready var label_text : Label = $UI/CanvasLayerSceneWorld/Control/PanelContainer/LabelText
 @onready var texture_character : TextureRect = $UI/CanvasLayerSceneWorld/Control/TextureRectCharacter
 @onready var texture_background : TextureRect = $UI/CanvasLayerSceneWorld/Control/TextureRectBackground
 
-@onready var dialogue: Dialogue = Dialogue.new()
+# tengo botones que deberian de desaparecer en dialogo
+@onready var canvas_action = $UI/CanvasLayer 
+
+var dialogue
 
 # ruta de png personaje
-var ruta_characters = "res://World/World1/Assets/Characters/"
-var ruta_backgrounds = "res://World/World1/Assets/Background/"
+var ruta_characters = config.current_world_dir + "/Assets/Characters/"
+var ruta_backgrounds = config.current_world_dir + "/Assets/Background/"
 
 func _ready() -> void:
-	button_toboard.pressed.connect(button_to_board)
-	label_text.autowrap_mode = TextServer.AUTOWRAP_WORD # activa el modo de ajuste de texto
+	button_toboard.pressed.connect(_button_to_board)
+	button_tomain.pressed.connect(_button_to_main)
+	label_text.autowrap_mode = TextServer.AUTOWRAP_WORD
 	
-	# Añadir dialogue como hijo
-	add_child(dialogue)
-	
-	# Conectar señales del Dialogue
+	Managernarrative.state_changed.connect(_on_state_changed)
+	dialogue = Managernarrative.dialogue
 	dialogue.nodo_cambiado.connect(_mostrar_nodo)
-	dialogue.dialogo_terminado.connect(_on_dialogo_terminado)
 	
-	# Conectar API
-	apiClient.json_recibido.connect(_on_json_recibido)
-	apiClient.get_json("pruebaES.json")
-
-
-func _on_json_recibido(data: Dictionary) -> void:
-	dialogue.iniciar(data)
-
-
+	
 func _mostrar_nodo(nodo: Dictionary) -> void:
 	var texto = nodo.get("texto", "")
 	var tipo = nodo.get("tipo", "")
@@ -41,6 +39,8 @@ func _mostrar_nodo(nodo: Dictionary) -> void:
 	var emocion = nodo.get("emocion", "")
 	
 	set_background(dialogue.background_inicial)
+	panel.visible = true
+	texture_character.visible = true
 	
 	# Mostrar texto
 	match tipo:
@@ -69,23 +69,17 @@ func _mostrar_nodo(nodo: Dictionary) -> void:
 	else:
 		texture_character.texture = null
 		print("No se encontró la textura para:", personaje)
+		
 	
-
-
 func _input(event):
-	# ENTER / espacio (acción estándar)
-	if event.is_action_pressed("ui_accept"):
-		dialogue.avanzar()
 	
-	# CLICK izquierdo
-	if event is InputEventMouseButton:
-		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+	if dialogue and dialogue.activo:
+		if event.is_action_pressed("ui_accept"):
 			dialogue.avanzar()
-
-
-func _on_dialogo_terminado():
-	print("Diálogo terminado")
-	set_background(dialogue.background_final)
+		elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+			dialogue.avanzar()
+	
+			
 
 func set_background(nombre: String) -> void:
 	var ruta_bg = "%s%s.png" % [ruta_backgrounds, nombre]
@@ -95,5 +89,26 @@ func set_background(nombre: String) -> void:
 		texture_background.texture = null
 		push_warning("Background no encontrado: " + ruta_bg)
 
-func button_to_board():
+func _on_state_changed(state):
+	match state:
+		ManagerNarrative.State.IDLE:
+			canvas_action.visible = true
+			panel.visible = false
+		
+		ManagerNarrative.State.LOADING:
+			canvas_action.visible = false
+		
+		ManagerNarrative.State.DIALOGUE:
+			canvas_action.visible = false
+			panel.visible = true
+			set_background(dialogue.background_inicial)
+		
+		ManagerNarrative.State.REWARD:
+			panel.visible = false
+			canvas_action.visible = true
+
+func _button_to_board():
 	get_tree().change_scene_to_file("res://UI/Board/UIBoard.tscn")
+	
+func _button_to_main():
+	get_tree().change_scene_to_file("res://UI/Main/Main.tscn")

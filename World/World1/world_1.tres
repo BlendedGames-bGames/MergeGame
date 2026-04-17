@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WorldConfig" load_steps=24 format=3 uid="uid://dmgeb23bp4yxn"]
+[gd_resource type="Resource" script_class="WorldConfig" load_steps=27 format=3 uid="uid://dmgeb23bp4yxn"]
 
 [ext_resource type="Resource" uid="uid://bsn4lps3ipe4y" path="res://World/World1/fusion_config_1.tres" id="1_6sex2"]
 [ext_resource type="Resource" uid="uid://c71g6eyk7i537" path="res://World/World1/Resources/Generator/generator-cafe1.tres" id="1_hmbrs"]
@@ -22,7 +22,10 @@
 [ext_resource type="Resource" uid="uid://171i2dcgqpva" path="res://World/World1/Resources/ItemBase/coin/coin3.tres" id="19_fchrk"]
 [ext_resource type="Resource" uid="uid://up05ub6bkkxt" path="res://World/World1/Resources/ItemBase/coin/coin4.tres" id="20_kju8l"]
 [ext_resource type="Resource" uid="uid://br8p5fltmcyg6" path="res://World/World1/Resources/ItemBase/coin/coin5.tres" id="21_sw15a"]
-[ext_resource type="Resource" uid="uid://bboepygqj758c" path="res://World/World1/Assets/ldboxed-coin1.tres" id="22_uv0pp"]
+[ext_resource type="Resource" uid="uid://bboepygqj758c" path="res://World/World1/Resources/Generator/ldboxed-coin1.tres" id="22_uv0pp"]
+[ext_resource type="Texture2D" uid="uid://bda1j4bn01b7" path="res://World/World1/Assets/Items/generador5.png" id="24_c5q0x"]
+[ext_resource type="Texture2D" uid="uid://cvtbfj5te61o" path="res://Assets/slot96x96.png" id="24_fchrk"]
+[ext_resource type="Resource" uid="uid://cwxckmkajq3af" path="res://World/World1/story_scenes_1.tres" id="24_kju8l"]
 
 [resource]
 resource_name = "world_1"
@@ -71,7 +74,17 @@ grid_main_layout = [{
 "item": "ldboxed_coin1",
 "slot": 5
 }]
+grid_inventory_layout = []
 fusion_config = ExtResource("1_6sex2")
+grid_main_ancho = 16
+grid_main_largo = 4
+grid_inventory_ancho = 5
+grid_inventory_largo = 4
+id_world = 1
+texture_world = ExtResource("24_c5q0x")
+name_world = "CAFETERIA!!"
 current_scene_index = 0
 current_dialogue_index = 0
+texture_slot = ExtResource("24_fchrk")
+story_world = ExtResource("24_kju8l")
 metadata/_custom_type_script = "uid://qdj4rkdhgmqj"

@@ -1,14 +1,14 @@
 [gd_scene load_steps=7 format=3 uid="uid://dw5jevrrmsf0r"]
 
-[ext_resource type="Script" uid="uid://dcd8vnpcfj4i5" path="res://UI/World/UIWorld.gd" id="1_grgb0"]
-[ext_resource type="Texture2D" uid="uid://b82yell2c0271" path="res://World/World1/Assets/Items/generador1.png" id="2_31gvo"]
-[ext_resource type="Texture2D" uid="uid://bljdeosxwg7gw" path="res://Assets/Gemini_Generated_Image_ap2ul0ap2ul0ap2u.png" id="2_f6u0k"]
-[ext_resource type="PackedScene" uid="uid://d0mxmh6lnmxhy" path="res://UI/Board/TopBar.tscn" id="2_q0rk8"]
-[ext_resource type="PackedScene" uid="uid://ddpqe2ku2m33g" path="res://UI/Board/LoggerLSG.tscn" id="3_k7s31"]
-[ext_resource type="PackedScene" uid="uid://bjrvy266l7d84" path="res://UI/Book/BookView.tscn" id="6_f6u0k"]
+[ext_resource type="Script" uid="uid://dcd8vnpcfj4i5" path="res://UI/Scene/UIScene.gd" id="1_wdbp7"]
+[ext_resource type="Texture2D" uid="uid://b82yell2c0271" path="res://World/World1/Assets/Items/generador1.png" id="2_eb8q2"]
+[ext_resource type="PackedScene" uid="uid://d0mxmh6lnmxhy" path="res://UI/Board/TopBar.tscn" id="3_prylp"]
+[ext_resource type="PackedScene" uid="uid://bjrvy266l7d84" path="res://UI/Book/BookView.tscn" id="4_7xw2w"]
+[ext_resource type="PackedScene" uid="uid://ddpqe2ku2m33g" path="res://UI/Board/LoggerLSG.tscn" id="5_d3nxr"]
+[ext_resource type="Texture2D" uid="uid://dedg476ip1t5e" path="res://World/World1/Assets/Items/generador3.png" id="6_3746g"]
 
-[node name="UIWorld" type="Node2D"]
-script = ExtResource("1_grgb0")
+[node name="UIScene" type="Node2D"]
+script = ExtResource("1_wdbp7")
 
 [node name="UI" type="Node2D" parent="."]
 
@@ -29,19 +29,18 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_f6u0k")
 
 [node name="TextureRectCharacter" type="TextureRect" parent="UI/CanvasLayerSceneWorld/Control"]
-custom_minimum_size = Vector2(64, 64)
+visible = false
 layout_mode = 1
-offset_left = 153.0
-offset_top = 502.0
-offset_right = 217.0
-offset_bottom = 566.0
-scale = Vector2(6, 6)
+offset_left = 66.0
+offset_top = 233.0
+offset_right = 666.0
+offset_bottom = 1033.0
 stretch_mode = 3
 
 [node name="PanelContainer" type="PanelContainer" parent="UI/CanvasLayerSceneWorld/Control"]
+visible = false
 custom_minimum_size = Vector2(600, 150)
 layout_mode = 0
 offset_left = 56.0
@@ -69,15 +68,15 @@ offset_bottom = -19.0
 grow_horizontal = 0
 grow_vertical = 0
 theme_override_font_sizes/font_size = 32
-icon = ExtResource("2_31gvo")
+icon = ExtResource("2_eb8q2")
 
 [node name="NodeTopBar" type="Node2D" parent="UI/CanvasLayer"]
 
-[node name="ResourcesData" parent="UI/CanvasLayer/NodeTopBar" instance=ExtResource("2_q0rk8")]
+[node name="ResourcesData" parent="UI/CanvasLayer/NodeTopBar" instance=ExtResource("3_prylp")]
 
-[node name="BookView" parent="UI/CanvasLayer" instance=ExtResource("6_f6u0k")]
+[node name="BookView" parent="UI/CanvasLayer" instance=ExtResource("4_7xw2w")]
 
-[node name="LoggerLSG" parent="UI/CanvasLayer" instance=ExtResource("3_k7s31")]
+[node name="LoggerLSG" parent="UI/CanvasLayer" instance=ExtResource("5_d3nxr")]
 visible = false
 anchors_preset = 0
 anchor_right = 0.0
@@ -85,3 +84,18 @@ anchor_bottom = 0.0
 grow_horizontal = 1
 grow_vertical = 1
 size_flags_horizontal = 4
+
+[node name="ButtonToMain" type="Button" parent="UI/CanvasLayer"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -683.0
+offset_top = -95.0
+offset_right = -611.0
+offset_bottom = -23.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 32
+icon = ExtResource("6_3746g")

@@ -144,3 +144,28 @@ func get_level() -> int:
 	
 func set_level(new_level : int):
 	level = new_level
+
+func save_global():
+	var save := SaveGlobal.new()
+	save.user_level = get_level()
+	save.user_energy = get_energy()
+	save.user_coin = get_coin()
+	save.user_exp = get_exp()
+	save.user_next_energy_time = next_energy_time
+	
+	ResourceSaver.save(save, "user://savegame_global.tres")
+	print("Datos globales guardados")
+	
+func load_global():
+	if not FileAccess.file_exists("user://savegame_global.tres"):
+		print("No hay save global")
+		return
+		
+	var save: SaveGlobal = load("user://savegame_global.tres")
+	set_level(save.user_level)
+	set_energy(save.user_energy)
+	set_coin(save.user_coin)
+	set_exp(save.user_exp)
+	set_next_energy_time(save.user_next_energy_time)
+	_update_energy()
+	print("Datos globales cargados")

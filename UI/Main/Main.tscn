@@ -1,0 +1,44 @@
+[gd_scene load_steps=4 format=3 uid="uid://btor0xmsivkte"]
+
+[ext_resource type="PackedScene" uid="uid://d0mxmh6lnmxhy" path="res://UI/Board/TopBar.tscn" id="1_ggmuk"]
+[ext_resource type="Script" uid="uid://68otoy1a2a3m" path="res://UI/Main/Main.gd" id="1_ll3fq"]
+[ext_resource type="Script" uid="uid://ci3gedsjyy1kq" path="res://UI/Main/ScrollContainerV.gd" id="2_hvbcn"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_ll3fq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="TopBar" parent="CanvasLayer" instance=ExtResource("1_ggmuk")]
+
+[node name="ListWorld" type="Node2D" parent="."]
+
+[node name="Control" type="Control" parent="ListWorld"]
+custom_minimum_size = Vector2(30, 30)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 720.0
+offset_bottom = 1280.0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="ListWorld/Control"]
+layout_mode = 2
+offset_left = 180.0
+offset_top = 105.0
+offset_right = 557.0
+offset_bottom = 1212.0
+draw_focus_border = true
+script = ExtResource("2_hvbcn")
+friction = 15.0
+sensitivity = 0.6
+edge_resistance = 0.4
+
+[node name="MarginContainer" type="MarginContainer" parent="ListWorld/Control/ScrollContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ListWorld/Control/ScrollContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 200

@@ -25,9 +25,6 @@ func _ready() -> void:
 	
 	# señales de botón
 	button_world.pressed.connect(button_to_world)
-	
-	
-
 		
 		
 func _connect_signals():
@@ -49,37 +46,42 @@ func _init_references():
 	
 '''Método que carga mundo'''
 func _load_world():
-	Managergrids.load_world("res://World/World1/world_1.tres")
+	Managergrids.load_world(config.current_world_res)
 	Managergrids.load_game()
+	Manageruser.load_global()
 	
 '''Método que configura la grilla de MAIN e INVENTORY'''
 func _setup_grids() -> void:
 	await get_tree().process_frame
 	
-	var tipo = ManagerGrids.GridType.MAIN
-	var grid_data = Managergrids.get_grid(tipo)
+	# MAIN
+	var tipo_main = ManagerGrids.GridType.MAIN
+	var grid_main = Managergrids.get_grid(tipo_main)
 	
+	# INVENTORY
 	var tipo_inv = ManagerGrids.GridType.INVENTORY
-	var grid_data_inv = Managergrids.get_grid(tipo_inv)
+	var grid_inv = Managergrids.get_grid(tipo_inv)
 	
+	# Configurar referencias
 	board.set_inventory_button(button_inventory)
-	board.set_tipo_grid(tipo)
-	board.set_grid_items(grid_data)
+	board.set_tipo_grid(tipo_main)
+	board.set_grid_items(grid_main)
 	
 	inv.set_tipo_grid(tipo_inv)
-	inv.set_grid_items(grid_data_inv)
+	inv.set_grid_items(grid_inv)
 	
-	# señales entre ambas grillas
-	inv.item_to_grid.connect(board.add_item_to_grid) # enviar item de inventario -> board
-	board.item_to_inventory.connect(inv.add_item_to_inventory) # enviar item de board -> inventario 
+	# Conectar señales entre grillas
+	inv.item_to_grid.connect(board.add_item_to_grid)
+	board.item_to_inventory.connect(inv.add_item_to_inventory)
 	
-	# Poblar SOLO si está vacío
-	await Managergrids.populate_grid_from_config(tipo)
+	# Poblar SOLO si están vacías
+	await Managergrids.populate_grid_from_config(tipo_main)
 	await Managergrids.populate_grid_from_config(tipo_inv)
 	
-	# Sincronizando lo visual
+	# Sincronizar lo visual
 	board.sync_ui()
 	inv.sync_inventory_ui()
+
 	
 '''Método que configura las tareas'''
 func _setup_task():
@@ -115,5 +117,5 @@ func _setup_stack():
 	
 '''Método para ir a world'''
 func button_to_world():
-	get_tree().change_scene_to_file("res://UI/World/UIWorld.tscn")
+	get_tree().change_scene_to_file("res://UI/Scene/UIScene.tscn")
 	

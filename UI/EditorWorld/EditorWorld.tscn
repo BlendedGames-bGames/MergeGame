@@ -1,5 +1,0 @@
-[gd_scene format=3 uid="uid://ddgp5vjqck22g"]
-
-[node name="EditorWorld" type="Control"]
-layout_mode = 3
-anchors_preset = 0

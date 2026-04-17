@@ -1,7 +1,0 @@
-[gd_resource type="Resource" script_class="GridItems" load_steps=2 format=3 uid="uid://chytehgl6fpo3"]
-
-[ext_resource type="Script" uid="uid://d0jh3w8pgt7tk" path="res://Grid/Data/GridItems.gd" id="1_ah4rn"]
-
-[resource]
-script = ExtResource("1_ah4rn")
-metadata/_custom_type_script = "uid://d0jh3w8pgt7tk"
