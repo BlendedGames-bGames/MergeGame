@@ -23,4 +23,4 @@ var list_worlds : Array = [
 ]
 
 # URL de donde se obtiene el dialogo
-var dialogueBaseUrl = "http://localhost:8000/dialogue/%s"
+var dialogueBaseUrl = "http://localhost:8000/scenes/%s"

@@ -48,6 +48,7 @@ func _setup_panelstories():
 	var escena = world.get_story_scene(nro_escena)
 	
 	if escena != null:
+		print("vacio o no: ", escena.nombre_archivo)
 		emit_signal("open_panel", escena)
 		
 	else:

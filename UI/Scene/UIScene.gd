@@ -33,10 +33,9 @@ func _ready() -> void:
 	
 	
 func _mostrar_nodo(nodo: Dictionary) -> void:
-	var texto = nodo.get("texto", "")
-	var tipo = nodo.get("tipo", "")
-	var personaje = nodo.get("personaje", "")
-	var emocion = nodo.get("emocion", "")
+	var texto = nodo.get("text", "")
+	var tipo = nodo.get("type", "")
+	var personaje = nodo.get("character", "")
 	
 	set_background(dialogue.background_inicial)
 	panel.visible = true
@@ -53,11 +52,8 @@ func _mostrar_nodo(nodo: Dictionary) -> void:
 		"narracion":
 			label_text.text = texto
 	
-	# 🎭 EMOCIONES (placeholder)
-	print("Emoción:", emocion)
-	
-	# 🔊 SONIDO
-	if nodo.get("sonido") != null:
+	# SONIDO
+	if nodo.get("sfx") != null:
 		print("Reproducir sonido:", nodo["sonido"])
 		
 	# Personajes
@@ -80,7 +76,6 @@ func _input(event):
 			dialogue.avanzar()
 	
 			
-
 func set_background(nombre: String) -> void:
 	var ruta_bg = "%s%s.png" % [ruta_backgrounds, nombre]
 	if ResourceLoader.exists(ruta_bg):
@@ -90,6 +85,7 @@ func set_background(nombre: String) -> void:
 		push_warning("Background no encontrado: " + ruta_bg)
 
 func _on_state_changed(state):
+	print("STATE: ", state)
 	match state:
 		ManagerNarrative.State.IDLE:
 			canvas_action.visible = true
@@ -101,7 +97,7 @@ func _on_state_changed(state):
 		ManagerNarrative.State.DIALOGUE:
 			canvas_action.visible = false
 			panel.visible = true
-			set_background(dialogue.background_inicial)
+			
 		
 		ManagerNarrative.State.REWARD:
 			panel.visible = false

@@ -12,8 +12,9 @@ func _ready() -> void:
 	http_request.request_completed.connect(self._on_request_completed)
 	
 # Función pública para pedir un JSON por nombre de archivo
-func get_json(nombre_archivo: String) -> void:
-	var url = config.dialogueBaseUrl % nombre_archivo
+func get_json(id_escena: String) -> void:
+	var url = config.dialogueBaseUrl % id_escena
+	print("URL: ", url)
 	var error = http_request.request(url)
 	if error != OK:
 		push_error("Error al hacer la petición: %s" % error)
@@ -24,9 +25,10 @@ func _on_request_completed(result: int, response_code: int, headers: PackedStrin
 		var text = body.get_string_from_utf8()
 		var json = JSON.new()
 		var error = json.parse(text)
-
+		print("Se termina")
 		if error == OK:
 			var data = json.data
+			print("DATA", data)
 			emit_signal("json_recibido", data)
 		else:
 			push_error("Error parseando JSON")

@@ -11,16 +11,22 @@ var background_inicial: String = ""
 var background_final: String = ""
 
 func iniciar(data: Dictionary, start_index: int = 0) -> void:
-	if !data.has("nodos"):
-		push_error("El JSON no contiene nodos")
+	if !data.has("generated_dialogue"):
+		push_error("No existe generated_dialogue")
 		return
-		
-	nodos = data["nodos"]
+	
+	var gd = data["generated_dialogue"]
+	
+	if !gd.has("nodes"):
+		push_error("No existe nodes dentro de generated_dialogue")
+		return
+	
+	nodos = gd["nodes"]
 	index_actual = clamp(start_index, 0, nodos.size() - 1)
 	activo = true
 	
-	background_inicial = data.get("background_inicial", "")
-	background_final = data.get("background_final", "")
+	background_inicial = gd.get("initial_background", "")
+	background_final = gd.get("final_background", "")
 	
 	_emitir_nodo_actual()
 

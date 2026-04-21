@@ -18,14 +18,11 @@ var current_scene_data
 var dialogue_data
 
 # nodos externos (inyectados o buscados)
-@onready var api = apiClient
 @onready var dialogue = Dialogue.new()
-
-
 
 func _ready():
 	add_child(dialogue)
-	api.json_recibido.connect(_on_json_recibido)
+	apiClient.json_recibido.connect(_on_json_recibido)
 	dialogue.dialogo_terminado.connect(_on_dialogue_finished)
 
 func change_state(new_state: State):
@@ -33,6 +30,7 @@ func change_state(new_state: State):
 	emit_signal("state_changed", new_state)
 
 func start_scene(scene_data):
+	print("entro a start_scene")
 	if Manageruser.get_coin() < scene_data.costo_coin:
 		print("No tienes coins")
 		return
@@ -44,8 +42,8 @@ func start_scene(scene_data):
 	
 	change_state(State.LOADING)
 	
-	var archivo = scene_data.nombre_archivo + ".json"
-	api.get_json(archivo)
+	var archivo = scene_data.nombre_archivo
+	apiClient.get_json(archivo)
 
 
 func _on_dialogue_finished():
@@ -63,6 +61,7 @@ func _on_dialogue_finished():
 	change_state(State.IDLE)
 
 func _on_json_recibido(data: Dictionary):
+	print("JSON RECIBIDO:", data)
 	dialogue_data = data
 	change_state(State.DIALOGUE)
 	dialogue.iniciar(data, 0) # siempre desde 0
