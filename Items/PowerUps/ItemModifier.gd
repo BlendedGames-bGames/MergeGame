@@ -6,4 +6,4 @@ class_name ItemModifier
 
 func apply_to(item: ItemBase):
 	# override en hijos
-	return null
+	return []

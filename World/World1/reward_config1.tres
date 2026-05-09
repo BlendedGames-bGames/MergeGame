@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="RewardConfig" load_steps=5 format=3 uid="uid://d2np6nbuwakdb"]
+
+[ext_resource type="Script" uid="uid://x5kdv05b4et6" path="res://resource/RewardConfigItem.gd" id="1_opffp"]
+[ext_resource type="Script" uid="uid://cies1378ksi1" path="res://resource/RewardConfig.gd" id="1_q5di3"]
+
+[sub_resource type="Resource" id="Resource_mvsg6"]
+script = ExtResource("1_opffp")
+chapter = 1
+scene = 1
+rewards_id = Array[String](["pan1", "cafe1"])
+exp = 120.0
+coins_required = 10.0
+metadata/_custom_type_script = "uid://x5kdv05b4et6"
+
+[sub_resource type="Resource" id="Resource_n0t8k"]
+script = ExtResource("1_opffp")
+chapter = 1
+scene = 2
+rewards_id = Array[String](["pan3", "cafe2"])
+exp = 120.0
+coins_required = 20.0
+metadata/_custom_type_script = "uid://x5kdv05b4et6"
+
+[resource]
+script = ExtResource("1_q5di3")
+rewards = Array[ExtResource("1_opffp")]([SubResource("Resource_mvsg6"), SubResource("Resource_n0t8k")])
+metadata/_custom_type_script = "uid://cies1378ksi1"

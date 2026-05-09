@@ -6,7 +6,7 @@ class_name ItemEvolver
 func apply_to(item: ItemBase):
 	
 	# Si esta bloqueado, es generador no se puede dividir
-	if item.get_item_bloqueado() or item.is_item_generator():
+	if item.get_item_bloqueado() or item.is_item_generator() or item is LimitedGenerator:
 		return []
 	
 	var new_nivel = item.nivel + levels_up

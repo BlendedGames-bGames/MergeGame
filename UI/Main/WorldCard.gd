@@ -24,5 +24,5 @@ func _entry_world():
 	emit_signal("world_selected", world_res)
 	config.current_world_res = world_res
 	config.current_world_dir = world_dir
-	get_tree().change_scene_to_file("res://UI/Board/UIBoard.tscn")
+	get_tree().change_scene_to_file("res://UI/modalStory/StoryHub.tscn")
 	

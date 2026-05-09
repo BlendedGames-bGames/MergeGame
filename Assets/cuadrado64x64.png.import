@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bxjq1vw52jn6j"
-path="res://.godot/imported/cuadrado64x64.png-6cf19c3cfa9f681dc569c19a1df049c9.ctex"
+path="res://.godot/imported/cuadrado64x64.png-1229efea28e6e781f1d65b3c6bf6cd34.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/cuadrado64x64.png"
-dest_files=["res://.godot/imported/cuadrado64x64.png-6cf19c3cfa9f681dc569c19a1df049c9.ctex"]
+source_file="res://assets/cuadrado64x64.png"
+dest_files=["res://.godot/imported/cuadrado64x64.png-1229efea28e6e781f1d65b3c6bf6cd34.ctex"]
 
 [params]
 

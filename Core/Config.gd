@@ -23,4 +23,7 @@ var list_worlds : Array = [
 ]
 
 # URL de donde se obtiene el dialogo
-var dialogueBaseUrl = "http://localhost:8000/scenes/%s"
+var dialogueBaseUrl = "https://modulonarrativa.onrender.com/game"
+
+var rute_auth = "https://lsg.diinf.usach.cl/lsg-auth"
+var rute_core = "https://lsg.diinf.usach.cl/lsg-core-api"

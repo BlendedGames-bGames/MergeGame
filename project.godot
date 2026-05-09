@@ -30,15 +30,15 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Managergrids="*res://Core/Manager/ManagerGrids.gd"
-Manageruser="*res://Core/Manager/ManagerUser.gd"
-Systemfusion="*res://Core/Fusion/SystemFusion.gd"
-Taskmanager="*res://UI/Tasks/Data/TaskManager.gd"
-Managerstack="*res://UI/Stack/ManagerStack.gd"
-apiClient="*res://Helpers/ApiClient.gd"
-dialogue="*res://Helpers/Dialogue.gd"
-config="*res://Core/Config.gd"
-Managernarrative="*res://Core/Manager/ManagerNarrative.gd"
+Managergrids="*res://core/Manager/ManagerGrids.gd"
+Manageruser="*res://core/Manager/ManagerUser.gd"
+Systemfusion="*res://core/Fusion/SystemFusion.gd"
+Managerstack="*res://core/Manager/ManagerStack.gd"
+apiClient="*res://System/Helpers/ApiClient.gd"
+dialogue="*res://System/Helpers/Dialogue.gd"
+config="*res://core/Config.gd"
+Managernarrative="*res://core/Manager/ManagerNarrative.gd"
+Managerorder="*res://core/Manager/ManagerOrder.gd"
 
 [display]
 
@@ -50,16 +50,21 @@ window/handheld/orientation=1
 [file_customization]
 
 folder_colors={
-"res://Assets/": "yellow",
-"res://Core/": "gray",
 "res://EXEs/": "gray",
-"res://Grid/": "blue",
-"res://Helpers/": "gray",
 "res://Items/": "teal",
-"res://Stories/": "orange",
+"res://Items/Stories/": "orange",
+"res://System/": "blue",
+"res://System/Helpers/": "blue",
 "res://UI/": "pink",
-"res://World/": "purple"
+"res://UI/board/Grid/": "pink",
+"res://World/": "purple",
+"res://assets/": "yellow",
+"res://core/": "gray"
 }
+
+[gui]
+
+theme/custom="uid://dx0p3536exi6y"
 
 [input_devices]
 

@@ -2,8 +2,9 @@ extends Node
 class_name SystemFusion;
 
 '''
-Reglas de fusión (combinación de items o items iguales)
+Reglas de fusión (combinación de dos items diferentes o items iguales)
 Formato clave: "id_a+id_b"
+Los ID de un item es la combinación del tipo y nivel.
 '''
 
 '''Método para normalizar ids'''
@@ -26,8 +27,6 @@ func _get_fusion_key(item_a: ItemBase, item_b: ItemBase) -> String:
 
 '''Método que verifica si se pueden fusionar dos item's'''
 func is_fusion(item_a: ItemBase, item_b: ItemBase) -> Dictionary:
-	print("is_fusion")
-	
 	# Primero se revisan las combinaciones de power up's 
 	var power_results = _resolver_power_up(item_a, item_b) # item_a es de 'from' y item_b es de 'to'
 	if power_results.size() > 0:
@@ -36,7 +35,7 @@ func is_fusion(item_a: ItemBase, item_b: ItemBase) -> Dictionary:
 			"items": power_results
 		}
 	
-	# Validación base
+	# Validación base de si se puede fusionar
 	if not item_a.get_item_is_fusion() or not item_b.get_item_is_fusion():
 		return {}
 	
@@ -44,7 +43,7 @@ func is_fusion(item_a: ItemBase, item_b: ItemBase) -> Dictionary:
 	var key = _get_fusion_key(item_a, item_b)
 	var fusion_rules = Managergrids.world_config.get_fusion_rules()
 	if fusion_rules.has(key):
-		print("FUSIÓN AVANZADA")
+		print("FUSIÓN")
 		return {
 			"type": "fusion",
 			"items": [fusion_rules[key]] 
@@ -64,20 +63,21 @@ func get_item_by_type_level(tipo: String, nivel: int):
 '''Método para aplicar power up's'''
 func _resolver_power_up(item_a: ItemBase, item_b: ItemBase) -> Array:
 	
-	# no se puede aplicar power ups a otro
+	# no se puede aplicar power ups sobre otro
 	if 	item_a is ItemModifier and item_b is ItemModifier:
 		return []
 		
-	if item_a is ItemDuplicator:
+	# para el caso de reducir enfriamiento solo se puede aplicar sobre generadores
+	if item_a is ItemCooldownReducer and item_b.is_item_generator():
+		return item_a.apply_to(item_b)
+		
+	if item_a is ItemDuplicator: # los item_a se splican sobre item_b
 		return item_a.apply_to(item_b)
 		
 	if item_a is ItemDivider:
 		return item_a.apply_to(item_b)
 		
 	if item_a is ItemEvolver:
-		return item_a.apply_to(item_b)
-		
-	if item_a is ItemCooldownReducer:
 		return item_a.apply_to(item_b)
 		
 	return []

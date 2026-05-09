@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemDivider" load_steps=3 format=3 uid="uid://8p16btpg6p7o"]
 
-[ext_resource type="Texture2D" uid="uid://d3nk10u0qse84" path="res://Assets/powerup1.png" id="1_0fg68"]
+[ext_resource type="Texture2D" uid="uid://d3nk10u0qse84" path="res://assets/powerup1.png" id="1_0fg68"]
 [ext_resource type="Script" uid="uid://bnrdtskrhmb16" path="res://Items/PowerUps/ItemDivider.gd" id="1_cvfko"]
 
 [resource]

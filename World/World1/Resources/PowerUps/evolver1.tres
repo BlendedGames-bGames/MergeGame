@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="ItemEvolver" load_steps=3 format=3 uid="uid://mhoetheh4ecd"]
 
-[ext_resource type="Texture2D" uid="uid://b5mwk2cmqcnt5" path="res://Assets/iconoLSG64x64.png" id="1_c63jr"]
+[ext_resource type="Texture2D" uid="uid://b5mwk2cmqcnt5" path="res://assets/images/iconoLSG64x64.png" id="1_c63jr"]
 [ext_resource type="Script" uid="uid://c2841ei0n8rjh" path="res://Items/PowerUps/ItemEvolver.gd" id="1_nievm"]
 
 [resource]

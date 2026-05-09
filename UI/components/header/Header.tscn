@@ -1,0 +1,101 @@
+[gd_scene load_steps=7 format=3 uid="uid://dx8ksmai4k02t"]
+
+[ext_resource type="Texture2D" uid="uid://ienffmfbhy88" path="res://assets/images/perfil.png" id="1_da6qg"]
+[ext_resource type="Script" uid="uid://dojk3hjt33dmc" path="res://UI/components/header/Header.gd" id="1_mq06g"]
+[ext_resource type="Texture2D" uid="uid://b7y5tgiqtmv06" path="res://assets/images/icon--energy.png" id="2_6fymo"]
+[ext_resource type="Texture2D" uid="uid://c8wngqgpvl8q1" path="res://assets/images/icon--coin.png" id="3_v4wr8"]
+[ext_resource type="Texture2D" uid="uid://b5mwk2cmqcnt5" path="res://assets/images/iconoLSG64x64.png" id="4_i1phh"]
+
+[sub_resource type="Theme" id="Theme_udv74"]
+
+[node name="Header" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_mq06g")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 1
+offset_right = 720.0
+offset_bottom = 103.0
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
+layout_mode = 2
+theme = SubResource("Theme_udv74")
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 60
+alignment = 1
+
+[node name="TextureLevel" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+texture = ExtResource("1_da6qg")
+expand_mode = 2
+
+[node name="LabelLevel" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/TextureLevel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.0
+offset_top = -30.0
+offset_right = 49.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 24
+text = "LV 1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainerEnergy" type="HBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="TextureEnergy" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/HBoxContainerEnergy"]
+layout_mode = 2
+texture = ExtResource("2_6fymo")
+expand_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer/HBoxContainerEnergy"]
+layout_mode = 2
+theme_override_constants/separation = -5
+
+[node name="LabelEnergy" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/HBoxContainerEnergy/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LabelEnergyTime" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/HBoxContainerEnergy/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "00:00"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainerCoin" type="HBoxContainer" parent="PanelContainer/MarginContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="TextureCoin" type="TextureRect" parent="PanelContainer/MarginContainer/HBoxContainer/HBoxContainerCoin"]
+layout_mode = 2
+texture = ExtResource("3_v4wr8")
+expand_mode = 2
+
+[node name="LabelCoin" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/HBoxContainerCoin"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+
+[node name="ButtonProfileLSG" type="Button" parent="PanelContainer/MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+icon = ExtResource("4_i1phh")

@@ -1,4 +1,4 @@
-[gd_resource type="Resource" script_class="WorldConfig" load_steps=27 format=3 uid="uid://dmgeb23bp4yxn"]
+[gd_resource type="Resource" script_class="WorldConfig" load_steps=32 format=3 uid="uid://dmgeb23bp4yxn"]
 
 [ext_resource type="Resource" uid="uid://bsn4lps3ipe4y" path="res://World/World1/fusion_config_1.tres" id="1_6sex2"]
 [ext_resource type="Resource" uid="uid://c71g6eyk7i537" path="res://World/World1/Resources/Generator/generator-cafe1.tres" id="1_hmbrs"]
@@ -23,9 +23,28 @@
 [ext_resource type="Resource" uid="uid://up05ub6bkkxt" path="res://World/World1/Resources/ItemBase/coin/coin4.tres" id="20_kju8l"]
 [ext_resource type="Resource" uid="uid://br8p5fltmcyg6" path="res://World/World1/Resources/ItemBase/coin/coin5.tres" id="21_sw15a"]
 [ext_resource type="Resource" uid="uid://bboepygqj758c" path="res://World/World1/Resources/Generator/ldboxed-coin1.tres" id="22_uv0pp"]
+[ext_resource type="Script" uid="uid://dtbhwvt0gwqox" path="res://resource/CharacterData.gd" id="23_sw15a"]
 [ext_resource type="Texture2D" uid="uid://bda1j4bn01b7" path="res://World/World1/Assets/Items/generador5.png" id="24_c5q0x"]
-[ext_resource type="Texture2D" uid="uid://cvtbfj5te61o" path="res://Assets/slot96x96.png" id="24_fchrk"]
-[ext_resource type="Resource" uid="uid://cwxckmkajq3af" path="res://World/World1/story_scenes_1.tres" id="24_kju8l"]
+[ext_resource type="Texture2D" uid="uid://cvtbfj5te61o" path="res://assets/slot96x96.png" id="24_fchrk"]
+[ext_resource type="Texture2D" uid="uid://bpraj7st4ixcl" path="res://World/World1/Assets/Characters/Protagonista.png" id="24_uv0pp"]
+[ext_resource type="Texture2D" uid="uid://dwd8s1h4rmqpq" path="res://World/World1/Assets/Characters/p1.png" id="25_uv0pp"]
+[ext_resource type="Resource" uid="uid://d2np6nbuwakdb" path="res://World/World1/reward_config1.tres" id="26_qgsl6"]
+
+[sub_resource type="Resource" id="Resource_qgsl6"]
+script = ExtResource("23_sw15a")
+character_id = "lsg"
+name = "lsg"
+portrait = ExtResource("24_uv0pp")
+rarity = 1
+metadata/_custom_type_script = "uid://dtbhwvt0gwqox"
+
+[sub_resource type="Resource" id="Resource_p8b6g"]
+script = ExtResource("23_sw15a")
+character_id = "elfa"
+name = "elfa"
+portrait = ExtResource("25_uv0pp")
+rarity = 1
+metadata/_custom_type_script = "uid://dtbhwvt0gwqox"
 
 [resource]
 resource_name = "world_1"
@@ -83,8 +102,8 @@ grid_inventory_largo = 4
 id_world = 1
 texture_world = ExtResource("24_c5q0x")
 name_world = "CAFETERIA!!"
-current_scene_index = 0
-current_dialogue_index = 0
 texture_slot = ExtResource("24_fchrk")
-story_world = ExtResource("24_kju8l")
+list_characters = Array[ExtResource("23_sw15a")]([SubResource("Resource_qgsl6"), SubResource("Resource_p8b6g")])
+story_id = 2
+reward_config = ExtResource("26_qgsl6")
 metadata/_custom_type_script = "uid://qdj4rkdhgmqj"

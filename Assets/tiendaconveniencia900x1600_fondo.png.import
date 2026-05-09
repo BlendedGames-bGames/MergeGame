@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c46vgg2houq15"
-path="res://.godot/imported/tiendaconveniencia900x1600_fondo.png-8fb377804c57490c9c58b6bbf126a31d.ctex"
+path="res://.godot/imported/tiendaconveniencia900x1600_fondo.png-dc6de7f7dc5d5562bb9a565b890da4dc.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/tiendaconveniencia900x1600_fondo.png"
-dest_files=["res://.godot/imported/tiendaconveniencia900x1600_fondo.png-8fb377804c57490c9c58b6bbf126a31d.ctex"]
+source_file="res://assets/tiendaconveniencia900x1600_fondo.png"
+dest_files=["res://.godot/imported/tiendaconveniencia900x1600_fondo.png-dc6de7f7dc5d5562bb9a565b890da4dc.ctex"]
 
 [params]
 

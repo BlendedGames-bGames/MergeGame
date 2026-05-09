@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="FusionConfig" load_steps=14 format=3 uid="uid://bsn4lps3ipe4y"]
 
-[ext_resource type="Script" uid="uid://buvflakvlvfn4" path="res://Core/Fusion/FusionConfig.gd" id="1_d0pvw"]
+[ext_resource type="Script" uid="uid://buvflakvlvfn4" path="res://core/Fusion/FusionConfig.gd" id="1_d0pvw"]
 [ext_resource type="Resource" uid="uid://c8o0lb73s0uuj" path="res://World/World1/Resources/ItemBase/pan/pan2.tres" id="1_nwokj"]
 [ext_resource type="Resource" uid="uid://degglugcb318k" path="res://World/World1/Resources/ItemBase/pan/pan3.tres" id="2_lj6e7"]
 [ext_resource type="Resource" uid="uid://dib1kol24x6tj" path="res://World/World1/Resources/ItemBase/pan/pan4.tres" id="3_mnpvg"]

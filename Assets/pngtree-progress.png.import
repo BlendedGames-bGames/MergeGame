@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b55smnsamn5pe"
-path="res://.godot/imported/pngtree-progress.png-238501989c33a3e9dcd3dcaceccea88c.ctex"
+path="res://.godot/imported/pngtree-progress.png-5645e9289d80a188f28990581ebdb4b4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/pngtree-progress.png"
-dest_files=["res://.godot/imported/pngtree-progress.png-238501989c33a3e9dcd3dcaceccea88c.ctex"]
+source_file="res://assets/pngtree-progress.png"
+dest_files=["res://.godot/imported/pngtree-progress.png-5645e9289d80a188f28990581ebdb4b4.ctex"]
 
 [params]
 

@@ -1,0 +1,103 @@
+[gd_scene load_steps=7 format=3 uid="uid://bjrvy266l7d84"]
+
+[ext_resource type="Script" uid="uid://bda3lfoaxv1c4" path="res://UI/modalStory/StoryHub.gd" id="1_bwh6h"]
+[ext_resource type="PackedScene" uid="uid://dx8ksmai4k02t" path="res://UI/components/header/Header.tscn" id="2_1qxn1"]
+[ext_resource type="Texture2D" uid="uid://dylc0mkxa5clb" path="res://assets/circulo96x97.png" id="2_427i8"]
+[ext_resource type="PackedScene" uid="uid://t5h5mfqoif5k" path="res://UI/modalStory/ModalStory.tscn" id="2_bwh6h"]
+[ext_resource type="Texture2D" uid="uid://6463qrle31i3" path="res://World/World1/Assets/Items/generador2.png" id="5_1k6n1"]
+[ext_resource type="Texture2D" uid="uid://b82yell2c0271" path="res://World/World1/Assets/Items/generador1.png" id="6_smu3u"]
+
+[node name="StoryHub" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_bwh6h")
+
+[node name="Area" type="ColorRect" parent="."]
+visible = false
+layout_mode = 0
+offset_right = 719.0
+offset_bottom = 1278.0
+color = Color(0.427493, 0.427493, 0.427493, 0.270588)
+
+[node name="Header" parent="." instance=ExtResource("2_1qxn1")]
+
+[node name="Control" type="Control" parent="."]
+custom_minimum_size = Vector2(200, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 261.0
+offset_top = 989.0
+offset_right = 461.0
+offset_bottom = 1189.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonStartModal" type="Button" parent="Control"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -81.0
+offset_top = -52.0
+offset_right = 81.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 56
+text = "LISTO"
+icon = ExtResource("2_427i8")
+icon_alignment = 1
+
+[node name="PanelModalStory" parent="." instance=ExtResource("2_bwh6h")]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 193.0
+offset_top = 419.0
+offset_right = 518.0
+offset_bottom = 810.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ButtonToBoard" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 613.0
+offset_top = 1173.0
+offset_right = 685.0
+offset_bottom = 1245.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "TO BOARD"
+icon = ExtResource("5_1k6n1")
+
+[node name="ButtonToMain" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 54.0
+offset_top = 1175.0
+offset_right = 199.0
+offset_bottom = 1247.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "TO MAIN"
+icon = ExtResource("6_smu3u")

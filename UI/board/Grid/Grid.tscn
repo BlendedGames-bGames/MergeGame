@@ -1,0 +1,216 @@
+[gd_scene load_steps=4 format=3 uid="uid://da6i1m00omp67"]
+
+[ext_resource type="Script" uid="uid://0uuabtn0b4aw" path="res://UI/board/Grid/Grid.gd" id="1_0nhro"]
+[ext_resource type="Theme" uid="uid://d0gm6xl68s7sg" path="res://assets/resources/grid_theme.tres" id="1_5lqr0"]
+[ext_resource type="PackedScene" uid="uid://bn3t1g2rx366h" path="res://UI/board/Grid/Slot.tscn" id="2_p1wbd"]
+
+[node name="Grid" type="PanelContainer" node_paths=PackedStringArray("gridContainer")]
+offset_right = 465.0
+offset_bottom = 609.0
+theme = ExtResource("1_5lqr0")
+script = ExtResource("1_0nhro")
+gridContainer = NodePath("MarginContainer/GridContainer")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="GridContainer" type="GridContainer" parent="MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+columns = 7
+
+[node name="UISlot" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot2" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot3" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot4" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot5" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot6" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot7" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot8" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot9" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot10" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot11" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot12" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot13" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot14" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot15" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot16" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot17" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot18" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot19" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot20" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot21" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot22" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot23" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot24" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot25" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot26" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot27" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot28" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot29" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot30" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot31" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot32" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot33" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot34" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot35" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot36" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot37" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot38" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot39" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot40" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot41" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot42" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot43" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot44" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot45" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot46" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot47" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot48" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot49" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot50" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot51" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot52" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot53" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot54" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot55" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot56" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot57" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot58" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot59" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot60" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot61" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot62" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2
+
+[node name="UISlot63" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
+layout_mode = 2

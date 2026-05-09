@@ -1,6 +1,6 @@
 [gd_scene load_steps=3 format=3 uid="uid://bj36ydx48j6bp"]
 
-[ext_resource type="Script" uid="uid://cvkpe81u62qik" path="res://UI/Main/WorldCard.gd" id="1_72st3"]
+[ext_resource type="Script" uid="uid://cvkpe81u62qik" path="res://UI/main/WorldCard.gd" id="1_72st3"]
 [ext_resource type="Texture2D" uid="uid://b82yell2c0271" path="res://World/World1/Assets/Items/generador1.png" id="1_gxfvn"]
 
 [node name="WorldCard" type="Control"]

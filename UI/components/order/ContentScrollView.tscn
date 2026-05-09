@@ -1,0 +1,54 @@
+[gd_scene load_steps=3 format=3 uid="uid://dbg7qcc1moyd4"]
+
+[ext_resource type="Script" uid="uid://bm71gpxnsv72x" path="res://UI/components/order/ScrollContainerH.gd" id="1_jg72t"]
+[ext_resource type="Script" uid="uid://bh36j4e1sno24" path="res://UI/components/order/ContentScrollView.gd" id="1_khied"]
+
+[node name="ContentScrollView" type="Control"]
+layout_mode = 3
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = -2.0
+offset_right = 283.0
+offset_bottom = 201.0
+grow_horizontal = 2
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_khied")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.748271, 0.943454, 0.974447, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer"]
+layout_mode = 2
+draw_focus_border = true
+script = ExtResource("1_jg72t")
+friction = 15.0
+sensitivity = 0.6
+edge_resistance = 0.4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 6
+theme_override_constants/separation = 20
+
+[node name="ButtonStack" type="Button" parent="MarginContainer/ScrollContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4

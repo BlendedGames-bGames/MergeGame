@@ -10,10 +10,10 @@ var button_inventory
 @onready var canvaslayer : CanvasLayer = $CanvasLayer
 @onready var board: Grid = $CanvasLayer/Grid
 @onready var itemdata : ItemData = $CanvasLayer/BottomBar/ItemData
-@onready var topbar  = $CanvasLayer/TopBar
 @onready var contentscrollview : ContentScrollView = $CanvasLayer/ContentScrollView
 @onready var storage = $CanvasLayer/BottomBar/Storage
 @onready var button_world : Button = $CanvasLayer/BottomBar/World
+
 
 func _ready() -> void:
 	_init_references()
@@ -31,7 +31,6 @@ func _connect_signals():
 	# Señales de board con item data
 	board.item_selected.connect(itemdata.show_item)
 	itemdata.item_sold.connect(board.delete_item_to_grid)
-	itemdata.update_label_coin.connect(resourcesdata._update_label_coin)
 	
 	# Señales de grid e itemdata para contentscrollview
 	board.grid_updated.connect(contentscrollview._on_grid_updated)
@@ -40,7 +39,6 @@ func _connect_signals():
 	
 '''Método que busca referencias'''
 func _init_references():
-	resourcesdata = topbar.get_node("ResourcesData")
 	inv = storage.get_node("Inventory")
 	button_inventory = storage.get_node("ButtonInventory")
 	
@@ -49,6 +47,7 @@ func _load_world():
 	Managergrids.load_world(config.current_world_res)
 	Managergrids.load_game()
 	Manageruser.load_global()
+	Managernarrative.load_story()
 	
 '''Método que configura la grilla de MAIN e INVENTORY'''
 func _setup_grids() -> void:
@@ -85,18 +84,10 @@ func _setup_grids() -> void:
 	
 '''Método que configura las tareas'''
 func _setup_task():
-	await get_tree().process_frame
-	contentscrollview.load_task()
-	
-	# ENERGY NO SE ACTUALIZA BIEN
-	resourcesdata._update_energy_label()
-	resourcesdata._update_label_coin() 
-	resourcesdata._update_label_level()
-	
-	# Señales de task desde contentscrollview
-	contentscrollview.task_complete.connect(resourcesdata._update_label_coin)
-	contentscrollview.remove_task_items_to_grid.connect(board.delete_item_to_grid)
+	contentscrollview.remove_element_to_grid.connect(board.delete_item_to_grid)
+	var tipo_main = ManagerGrids.GridType.MAIN
 	contentscrollview._on_grid_updated()
+	Managerorder.create_order(tipo_main)
 	
 '''Método que configura el stack'''
 func _setup_stack():
@@ -117,5 +108,5 @@ func _setup_stack():
 	
 '''Método para ir a world'''
 func button_to_world():
-	get_tree().change_scene_to_file("res://UI/Scene/UIScene.tscn")
+	get_tree().change_scene_to_file("res://UI/modalStory/StoryHub.tscn")
 	

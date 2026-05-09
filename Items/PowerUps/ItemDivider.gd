@@ -7,7 +7,7 @@ class_name ItemDivider
 func apply_to(item: ItemBase):
 	
 	# Si esta bloqueado, es generador o tiene nivel 1 (el más bajo) no se puede dividir
-	if item.get_item_bloqueado() or item.is_item_generator() or item.get_item_nivel() == 1:
+	if item.get_item_bloqueado() or item.is_item_generator() or item is LimitedGenerator or item.get_item_nivel() == 1:
 		return []
 		
 	var low_nivel = item.get_item_nivel() - 1

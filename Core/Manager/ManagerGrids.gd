@@ -41,6 +41,7 @@ func get_grid(tipo: int) -> GridItems:
 		
 	if grids[tipo].instance == null:
 		var dims = get_dimensions(tipo)
+		print(dims)
 		var area = dims.ancho * dims.largo
 		var grid = GridItems.new()
 		grid.create_items_array(area)
@@ -60,25 +61,65 @@ func get_dimensions(tipo: int) -> Dictionary:
 	return {}
 	
 '''Método para obtener los items de la grilla que si se puedan usar para tareas'''
-func get_item_task(tipo) -> Array:
+func get_item_order(tipo) -> Array[ItemBase]:
 	var grid = get_grid(tipo)
-	var gens = []
-	var items = []
+	if not grid: return []
 	
-	# obtener generadores
+	var items : Array[ItemBase] = []
+	var ids_procesados : Dictionary = {} # Filtro de unicidad
+	
+	# Obtener generadores únicos y válidos
+	var gens : Array[ItemGenerator] = []
 	for item in grid.array_items:
-		if item is ItemGenerator and not item is ItemModifier and not item is LimitedGenerator and not gens.has(item) and item.get_item_bloqueado() == false:
-			gens.append(item)
+		if item is ItemGenerator and not (item is ItemModifier or item is LimitedGenerator):
+			if not item.get_item_bloqueado() and not item in gens:
+				gens.append(item)
 			
-	# obtener items de generadores
+	# Obtener items de generadores sin repetir
 	for g in gens:
 		for id in g.items.keys():
+			# Si ya procesamos este ID, nos lo saltamos
+			if ids_procesados.has(id): 
+				continue
+				
 			var base_item = get_item_from_config(id)
 			
-			if base_item != null and not items.has(base_item) and not base_item is ItemGenerator and not base_item is ItemModifier:
-				items.append(base_item)
-			
+			# Validaciones de tipo (Filtramos modificadores, generadores, etc.)
+			if base_item and not (base_item is ItemGenerator or base_item is ItemModifier or base_item is LimitedGenerator):
+				# Verificamos que no esté ya en la lista
+				if not items.has(base_item):
+					items.append(base_item)
+					ids_procesados[id] = true # Marcamos como ya obtenido
 	return items
+	
+'''Método para ver si se puede eliminar un item'''
+func get_index_by_item(tipo: GridType, item_id: String):
+	var grid = get_grid(tipo)
+	if not grid: return false
+
+	# Buscamos el ítem
+	var item =  grid. get_item_by_id(item_id)
+	if item != null:
+		return item.slot_index
+	
+	
+'''Método para revisar si se cumple una orden'''
+func has_required_items(required_ids: Array[String]) -> bool:
+	var grid = get_grid(GridType.MAIN)
+	if not grid: return false
+
+	# Creamos un Set (o array rápido) de lo que hay en el tablero
+	var ids_en_tablero = []
+	for item in grid.array_items:
+		if item and not item.get_item_bloqueado():
+			ids_en_tablero.append(item.get_item_id())
+
+	# Verificamos si CADA requisito está en esa lista
+	for id_necesitado in required_ids:
+		if not ids_en_tablero.has(id_necesitado):
+			return false # En cuanto falte uno, la orden no se puede entregar
+			
+	return true
 	
 '''Método para poblar datos desde config'''
 func populate_grid_from_config(tipo: int) -> void:
@@ -150,11 +191,7 @@ func save_game():
 	save.grid_main_data = get_grid(GridType.MAIN).serialize()
 	save.grid_inventory_data = get_grid(GridType.INVENTORY).serialize()
 	
-	save.task_data = Taskmanager.serialize()
 	save.stack_data = Managerstack.serialize()
-	
-	save.current_scene_index = world_config.current_scene_index
-	save.current_dialogue_index = world_config.current_dialogue_index
 	
 	var filename = "user://savegame_world_%s.tres" % str(world_config.id_world)
 	ResourceSaver.save(save, filename)
@@ -176,11 +213,7 @@ func load_game():
 	
 	get_grid(GridType.MAIN).deserialize(save.grid_main_data, world_config)
 	get_grid(GridType.INVENTORY).deserialize(save.grid_inventory_data, world_config)
-	Taskmanager.deserialize(save.task_data)
 	Managerstack.deserialize(save.stack_data)
-	
-	world_config.current_scene_index = save.current_scene_index
-	world_config.current_dialogue_index = save.current_dialogue_index
 	
 	# Actualizar generadores
 	for tipo in grids.keys():

@@ -8,8 +8,6 @@ class_name Main
 func _ready() -> void:
 	_create_world_cards()
 
-
-
 func _create_world_cards():
 	var world_card_scene = preload("res://UI/Main/WorldCard.tscn")
 	var list_worlds = config.list_worlds
@@ -31,7 +29,6 @@ func _create_world_cards():
 		card.world_selected.connect(_on_world_selected)
 		
 		vboxcontainer.add_child(card)
-	
 
 
 func _on_world_selected(world_path: String):

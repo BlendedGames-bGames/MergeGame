@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://duikfh82rq3ex"
-path="res://.godot/imported/circulo96x96.png-c6043a190871bc6c05eca52d546616bf.ctex"
+path="res://.godot/imported/circulo96x96.png-f9f149fc55c5dc734068a6b46e35f1de.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/circulo96x96.png"
-dest_files=["res://.godot/imported/circulo96x96.png-c6043a190871bc6c05eca52d546616bf.ctex"]
+source_file="res://assets/circulo96x96.png"
+dest_files=["res://.godot/imported/circulo96x96.png-f9f149fc55c5dc734068a6b46e35f1de.ctex"]
 
 [params]
 
