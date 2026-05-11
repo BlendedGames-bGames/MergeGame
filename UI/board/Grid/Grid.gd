@@ -211,7 +211,6 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 			print("CASO INTERCAMBIO")
 			gridItems.set_item_array(from_idx, to_item)
 			gridItems.set_item_array(to_idx, from_item)
-
 			
 			_commit([from_idx, to_idx])
 			to_slot.on_slot_clicked()
@@ -246,41 +245,29 @@ func add_item_to_grid(item: ItemBase, slot: Slot, bloqueo: bool, is_generated: b
 	_commit([slot_index])
 	
 func _can_generate(item: ItemBase, slot: Slot, is_generated: bool) -> bool:
-	if not (item.is_item_generator() and is_generated):
-		return true
-		
-	if selected_slot == null:
-		return false
-		
-	if selected_slot != slot:
-		return false
-		
-	if not item.can_generate():
-		return false
-		
+	if not (item.is_item_generator() and is_generated): return true
+	if selected_slot == null: return false
+	if selected_slot != slot: return false
+	if not item.can_generate(): return false
 	return true
 	
 '''Método que maneja la lógica de los items generados por generadores'''
 func _handle_generator(item: ItemBase, is_generated: bool) -> ItemBase:
 	if not (item.is_item_generator() or item is LimitedGenerator):
 		return item
-
 	if is_generated and gridItems.is_full() != true:
 		var new_item = item.generate_item()
 		if new_item == null:
-			
-			if item is LimitedGenerator:
-				delete_item_to_grid(item.get_item_slot_index())
 			return null
-
+		if item is LimitedGenerator:
+			if not item.can_generate():
+				delete_item_to_grid(item.get_item_slot_index())
 		Manageruser.subtract_energy(1)
 		Manageruser.save_global()
 		item = new_item
-
 	# inicialización SIEMPRE que sea generator
 	if item is ItemGenerator or item is LimitedGenerator:
 		item.initialize_runtime()
-
 	return item
 	
 '''Mpetodo que busca el indice para colocar el item'''
@@ -295,17 +282,20 @@ func _resolve_slot(slot: Slot, is_generated: bool) -> int:
 '''Método que recibe un click de un item, la información del item se envia a UIBarInfoItem'''	
 func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:
 	# Caso: ya estaba seleccionado y se vuelve a hacer click
-	if selected_slot == slot and item.is_item_generator() or item is LimitedGenerator:
-		# intentar generar directamente
-		add_item_to_grid(item, slot, false, true)
-		return
+	if selected_slot == slot:
+		if item.is_item_generator() or item is LimitedGenerator:
+			# intentar generar directamente
+			add_item_to_grid(item, slot, false, true)
+			return
+	else:
+		# Caso normal: cambiar selección, se limpia referencia anterior para colocar la nueva
+		if selected_slot != null:
+			selected_slot.set_selected(false)
+			
+		selected_slot = slot
+		selected_slot.set_selected(true)
+		selected_slot.play_select_feedback()
 		
-	# Caso normal: cambiar selección, se limpia referencia anterior para colocar la nueva
-	if selected_slot != null:
-		selected_slot.set_selected(false)
-	
-	selected_slot = slot
-	selected_slot.set_selected(true)
 	
 	# emitir señal con el item
 	if item != null:

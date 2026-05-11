@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://l5mdsh77girp"
-path="res://.godot/imported/Gemini_Generated_Image_s458qps458qps458.png-39e72aa962da8b2ceb279ad8a3ec4554.ctex"
+uid="uid://cpf6klwhq2sh4"
+path="res://.godot/imported/powerup2.png-5296037c238092a3adbfece7bc46fdfb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/Gemini_Generated_Image_s458qps458qps458.png"
-dest_files=["res://.godot/imported/Gemini_Generated_Image_s458qps458qps458.png-39e72aa962da8b2ceb279ad8a3ec4554.ctex"]
+source_file="res://World/World1/Assets/Items/powerup/powerup2.png"
+dest_files=["res://.godot/imported/powerup2.png-5296037c238092a3adbfece7bc46fdfb.ctex"]
 
 [params]
 

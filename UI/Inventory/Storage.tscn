@@ -7,7 +7,6 @@
 [node name="Storage" type="Node2D"]
 
 [node name="Area" type="ColorRect" parent="."]
-visible = false
 custom_minimum_size = Vector2(20, 20)
 offset_right = 722.0
 offset_bottom = 1282.0

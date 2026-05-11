@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bxjq1vw52jn6j"
-path="res://.godot/imported/cuadrado64x64.png-1229efea28e6e781f1d65b3c6bf6cd34.ctex"
+uid="uid://dx6ojx7xikida"
+path="res://.godot/imported/slot96x96.png-2ed104af59533492649bb246f881e707.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/cuadrado64x64.png"
-dest_files=["res://.godot/imported/cuadrado64x64.png-1229efea28e6e781f1d65b3c6bf6cd34.ctex"]
+source_file="res://World/World1/Assets/other/slot96x96.png"
+dest_files=["res://.godot/imported/slot96x96.png-2ed104af59533492649bb246f881e707.ctex"]
 
 [params]
 

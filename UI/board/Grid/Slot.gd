@@ -11,12 +11,12 @@ var slot_item : ItemBase; # item del slot
 
 # arrastrar y soltar
 var dragging : bool = false # indica si actualmente se está arrastrando un ítem.
-var drag_offset : Vector2 = Vector2.ZERO # guarda la diferencia entre la posición del ícono y la posición del mouse en el momento de iniciar el arrastre
 var original_icon_pos : Vector2 # posición original del ícono antes de empezar a arrastrarlo.
 
 # click
 var click_start_pos : Vector2 = Vector2.ZERO
-var drag_threshold : int = 10  # umbral de arrastre, para diferenciar entre click y arrastres
+var drag_threshold : int = 24  # umbral de arrastre, para diferenciar entre click y arrastres
+
 var is_click : bool = true
 
 # Referencias a nodos
@@ -32,61 +32,55 @@ func _ready() -> void:
 	button.button_up.connect(_on_button_up)
 	button.pressed.connect(on_slot_clicked)
 	cooldown_bar.radial_initial_angle = -90.0
+	icono_item.pivot_offset = icono_item.size / 2
 	
 func _process(_delta):
 	if dragging:
-		
-		# Calcula la distancia entre el punto donde se inició el clic
 		var dist = click_start_pos.distance_to(get_global_mouse_position())
-		
-		# Si es un arrastre
+		# Detecta cuando deja de ser click y pasa a drag
 		if is_click:
-			dist = click_start_pos.distance_to(get_global_mouse_position())
 			if dist > drag_threshold:
 				is_click = false
-			
-		# Actualiza la posición global del ícono para que siga al puntero
-		icono_item.global_position = icono_item.global_position.lerp( 
-			get_global_mouse_position() + drag_offset, 0.35)
-		
-	# actualiza el temporizador visual de los generadores
+		# SOLO mover el item si ya es drag real
+		if !is_click:
+			var target_pos = get_global_mouse_position() - (icono_item.size / 2)
+			icono_item.global_position = icono_item.global_position.lerp(
+				target_pos,
+				0.35
+			)
 	if slot_item is ItemGenerator:
 		if dragging:
 			cooldown_bar.visible = false
 		else:
 			update_cooldown_visual()
-
 		
 		
 '''Método que se dispara cuando se presiona'''
 func _on_button_down() -> void:
-	# Si no hay item en slot o hay bloqueo no se hace nada
 	if is_slot_empty() or get_slot_bloqueo() != null:
 		return
-	
-	on_slot_clicked()
 				
-	click_start_pos = get_global_mouse_position() # determina la posición del puntero incial
+	click_start_pos = get_global_mouse_position()
 	is_click = true
 	dragging = true
-	original_icon_pos = icono_item.global_position
-	drag_offset = icono_item.global_position - get_global_mouse_position()
-	icono_item.z_index = 100 # el icono está sobre z de la grid
 	
-
+	original_icon_pos = icono_item.global_position
+	icono_item.z_index = 100
+	
 	
 '''Método que se dispara al soltar el ratón'''
 func _on_button_up() -> void:
 	if !dragging:
 		return
-	
+
 	dragging = false
 	icono_item.z_index = 0
 	
-	# Se envia item a grid para que decida que hacer con el item
-	emit_signal("item_drop_attempt", self, get_global_mouse_position())
-	_cancel_drop()
-	
+	# Si realmente fue drag
+	if !is_click:
+		# Se envia item a grid para que decida que hacer con el item
+		emit_signal("item_drop_attempt", self, get_global_mouse_position())
+		_cancel_drop()
 	
 '''Método para cancelar un arrastre. Restaura la posición original del ícono'''
 func _cancel_drop() -> void:
@@ -161,3 +155,22 @@ func set_selected(active: bool) -> void:
 		self.modulate = Color(0.669, 0.945, 0.93, 1.0) # celeste claro
 	else:
 		self.modulate = Color(1, 1, 1) # normal
+
+'''Método para hacer animación para cuando se selecciona un slot'''
+func play_select_feedback() -> void:
+	var tween = create_tween()
+	icono_item.scale = Vector2.ONE
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_OUT)
+	tween.tween_property(
+		icono_item,
+		"scale",
+		Vector2(1.04, 1.04),
+		0.10
+	)
+	tween.tween_property(
+		icono_item,
+		"scale",
+		Vector2.ONE,
+		0.14
+	)

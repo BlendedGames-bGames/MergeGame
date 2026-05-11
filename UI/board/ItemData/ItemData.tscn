@@ -23,13 +23,22 @@ theme_override_constants/margin_bottom = 5
 
 [node name="VBoxContainer" type="HBoxContainer" parent="PanelContainerItem/MarginContainer"]
 layout_mode = 2
+size_flags_horizontal = 4
 
-[node name="LabelDescripcion" type="Label" parent="PanelContainerItem/MarginContainer/VBoxContainer"]
+[node name="LabelDescriptionItemData" type="Label" parent="PanelContainerItem/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
 text = "Selecciona un item para obtener información"
 
-[node name="ButtonVender" type="Button" parent="PanelContainerItem/MarginContainer/VBoxContainer"]
+[node name="LabelTimeGeneratorItemData" type="Label" parent="PanelContainerItem/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "00:00"
+
+[node name="ButtonSoldItemData" type="Button" parent="PanelContainerItem/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 10
 theme_override_font_sizes/font_size = 18
@@ -42,21 +51,13 @@ offset_top = -21.0
 offset_right = 315.0
 offset_bottom = 13.0
 
-[node name="LabelItem" type="Label" parent="PanelContainerNameItem"]
+[node name="LabelItemNameItemData" type="Label" parent="PanelContainerNameItem"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
-
-[node name="LabelTimeGenerator" type="Label" parent="."]
-layout_mode = 0
-offset_left = 376.0
-offset_top = 30.0
-offset_right = 435.0
-offset_bottom = 60.0
-theme_override_font_sizes/font_size = 24
-text = "00:00"
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 0.8
 autostart = true
 
-[connection signal="button_down" from="PanelContainerItem/MarginContainer/VBoxContainer/ButtonVender" to="." method="_on_vender_button_down"]
+[connection signal="button_down" from="PanelContainerItem/MarginContainer/VBoxContainer/ButtonSoldItemData" to="." method="_on_vender_button_down"]

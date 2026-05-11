@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bd46csbuv4x74"
-path="res://.godot/imported/chico96x96_24_03_26.png-249e6ee52b388d2be33065e6a6014da3.ctex"
+uid="uid://darkhfm5ewyhs"
+path="res://.godot/imported/caja_bloqueo.png-4344abfe619ea78c314c4b1985b3cf29.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/chico96x96_24_03_26.png"
-dest_files=["res://.godot/imported/chico96x96_24_03_26.png-249e6ee52b388d2be33065e6a6014da3.ctex"]
+source_file="res://assets/images/caja_bloqueo.png"
+dest_files=["res://.godot/imported/caja_bloqueo.png-4344abfe619ea78c314c4b1985b3cf29.ctex"]
 
 [params]
 

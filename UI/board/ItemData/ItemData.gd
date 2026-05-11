@@ -11,10 +11,10 @@ var last_item_selected : ItemBase
 var last_slot_selected : Slot
 
 # Referencias de nodos
-@onready var item_data_label : Label = $PanelContainerNameItem/LabelItem
-@onready var descripcion_label : Label = $PanelContainerItem/MarginContainer/VBoxContainer/LabelDescripcion
-@onready var button_vender : Button = $PanelContainerItem/MarginContainer/VBoxContainer/ButtonVender
-@onready var time_generator_label : Label = $LabelTimeGenerator
+@onready var label_item_name : Label = %LabelItemNameItemData
+@onready var label_description : Label = %LabelDescriptionItemData
+@onready var btn_sold : Button = %ButtonSoldItemData
+@onready var label_time_item : Label = %LabelTimeGeneratorItemData
 @onready var timer : Timer = $Timer
 
 func _ready():
@@ -27,14 +27,14 @@ func show_item(item: ItemBase, slot: Slot) -> void:
 	
 	last_item_selected = item
 	last_slot_selected = slot
-	item_data_label.text = item.nombre + " (LV" + str(item.nivel) + ")"
-	time_generator_label.text = ""
+	label_item_name.text = item.nombre + " (LV" + str(item.nivel) + ")"
+	label_time_item.text = ""
 	
 	# descripciones según si se puede seguir fusionando
 	if last_item_selected.get_item_is_fusion():
-		descripcion_label.text = "FUSIONA este item para obtener uno de mayor nivel"
+		label_description.text = "FUSIONA este item para obtener uno de mayor nivel"
 	else:
-		descripcion_label.text = "Se ha alcanzado el nivel máximo de fusión"
+		label_description.text = "Se ha alcanzado el nivel máximo de fusión"
 
 
 '''Método para trasformar segundos a texto'''
@@ -54,11 +54,11 @@ func _on_timer_timeout() -> void:
 		var remaining = gen.get_remaining_cooldown()
 
 		if remaining > 0:
-			time_generator_label.text = format_time(remaining)
-			time_generator_label.visible = true
+			label_time_item.text = format_time(remaining)
+			label_time_item.visible = true
 		else:
-			time_generator_label.text = ""
-			time_generator_label.visible = false
+			label_time_item.text = ""
+			label_time_item.visible = false
 
 '''Método para vender'''
 func _on_vender_button_down() -> void:
@@ -66,13 +66,14 @@ func _on_vender_button_down() -> void:
 		return
 	
 	# no se venden items generadores o que estén bloqueados
-	if last_item_selected is ItemGenerator:
+	if last_item_selected.is_item_generator() or last_item_selected is LimitedGenerator or last_item_selected is ItemModifier:
 		return
 	
 	if last_item_selected.bloqueado != false:
 		return
 		
 	Manageruser.add_coin(last_item_selected.get_item_precio())
+	Manageruser.save_global()
 	last_slot_selected.empty_slot()
 	
 	emit_signal("item_sold", last_item_selected.get_item_slot_index())

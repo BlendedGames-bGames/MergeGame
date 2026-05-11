@@ -23,27 +23,17 @@ func generate_item() -> ItemBase:
 	var rng := RandomNumberGenerator.new()
 	rng.randomize()
 	var rand_value = rng.randf()
-	
 	var cumulative := 0.0
-	for id in items.keys():  # Al igual que el generador se elije por probabilidad
+	for id in items.keys():
 		cumulative += items[id]
-		
 		if rand_value <= cumulative:
-			uses_current -= 1
-			
-			if uses_current <= 0:
-				return null
-				
 			var item = Managergrids.world_config.get_item_by_id(id)
-			
 			if item == null:
 				print("generate_item: id no encontrado en world_config: " + id)
 				return null
-			
 			var new_item = item.duplicate(true)
-			
 			if new_item is ItemGenerator:
 				new_item.initialize_runtime()
-				
+			uses_current -= 1
 			return new_item
 	return null

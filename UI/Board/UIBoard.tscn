@@ -33,17 +33,17 @@ offset_bottom = 336.0
 [node name="BottomBar" type="Node2D" parent="CanvasLayer"]
 
 [node name="ItemData" parent="CanvasLayer/BottomBar" instance=ExtResource("7_3jw1a")]
-offset_left = 84.0
-offset_top = 1201.0
-offset_right = 84.0
-offset_bottom = 1201.0
+offset_left = 82.0
+offset_top = 1197.0
+offset_right = 82.0
+offset_bottom = 1269.0
 size_flags_horizontal = 3
 
 [node name="World" type="Button" parent="CanvasLayer/BottomBar"]
-offset_left = 644.0
-offset_top = 1202.0
-offset_right = 716.0
-offset_bottom = 1274.0
+offset_left = 638.0
+offset_top = 1201.0
+offset_right = 710.0
+offset_bottom = 1273.0
 theme_override_font_sizes/font_size = 32
 icon = ExtResource("3_bja8e")
 icon_alignment = 1

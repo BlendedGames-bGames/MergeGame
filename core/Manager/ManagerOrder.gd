@@ -20,25 +20,20 @@ func create_order(_tipo) -> void:
 		return
 
 	# Construir la orden
-	var num_items = randi_range(1, 3)
+	var num_items = min(randi_range(1, 3), possible_items.size())
 	var selected_ids : Array[String] = []
 	var total_price = 0
-	
-	# Mezclamos la lista para no elegir siempre los mismos si el num_items es bajo
+	# Mezclar lista
 	possible_items.shuffle()
-
+	# Tomar items únicos
 	for i in range(num_items):
-		var item_data = possible_items.pick_random()
-		
-		# Guardamos el ID para el Resource y sumamos el precio
+		var item_data = possible_items[i]
 		selected_ids.append(item_data.get_item_id())
 		total_price += item_data.get_item_precio()
-
 	# Crear el Resource OrderData
 	var new_order = OrderData.new()
 	new_order.items_required = selected_ids
 	new_order.reward_coins = total_price
-	
 	# Asignar textura de personaje aleatorio
 	if not Managergrids.world_config.list_characters.is_empty():
 		var random_character : CharacterData = Managergrids.world_config.list_characters.pick_random()

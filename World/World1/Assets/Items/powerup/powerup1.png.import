@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://darkhfm5ewyhs"
-path="res://.godot/imported/caja_bloqueo_64x64.png-5bb5b7d8f6a26f779ead5594a155b1d0.ctex"
+uid="uid://b85kerb8il70t"
+path="res://.godot/imported/powerup1.png-acbc20c2e3a9c1f988eed3a96bdb7c79.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/caja_bloqueo_64x64.png"
-dest_files=["res://.godot/imported/caja_bloqueo_64x64.png-5bb5b7d8f6a26f779ead5594a155b1d0.ctex"]
+source_file="res://World/World1/Assets/Items/powerup/powerup1.png"
+dest_files=["res://.godot/imported/powerup1.png-acbc20c2e3a9c1f988eed3a96bdb7c79.ctex"]
 
 [params]
 

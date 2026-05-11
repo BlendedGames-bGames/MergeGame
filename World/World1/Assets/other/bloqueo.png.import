@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bsrnt758juff1"
-path="res://.godot/imported/book.png-f86e32782bc333ef26cee29508714a05.ctex"
+uid="uid://bdd5ea5457q2a"
+path="res://.godot/imported/bloqueo.png-313573079026f67381e2bf64208add6a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/book.png"
-dest_files=["res://.godot/imported/book.png-f86e32782bc333ef26cee29508714a05.ctex"]
+source_file="res://World/World1/Assets/other/bloqueo.png"
+dest_files=["res://.godot/imported/bloqueo.png-313573079026f67381e2bf64208add6a.ctex"]
 
 [params]
 
