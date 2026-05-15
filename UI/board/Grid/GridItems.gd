@@ -96,7 +96,8 @@ func serialize() -> Array:
 			# se guarda la información de su ID y si esta bloqueado
 			var item_data := {
 				"id": item.get_item_id(),
-				"bloqueado": item.get_item_bloqueado()
+				"bloqueado": item.get_item_bloqueado(),
+				"bloqueado_completo": item.bloqueado_completo
 			}
 			
 			if item is ItemGenerator:

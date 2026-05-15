@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bieiw0pwbqxk6"
-path="res://.godot/imported/Dax Mercer.png-3a77f6dfe333971ce24b445031d9ed23.ctex"
+path="res://.godot/imported/Dax Mercer.png-2758b4137f1c9d2df06440955c6561ff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World1/Assets/Characters/Dax Mercer.png"
-dest_files=["res://.godot/imported/Dax Mercer.png-3a77f6dfe333971ce24b445031d9ed23.ctex"]
+source_file="res://World/World1/assets/characters/Dax Mercer.png"
+dest_files=["res://.godot/imported/Dax Mercer.png-2758b4137f1c9d2df06440955c6561ff.ctex"]
 
 [params]
 

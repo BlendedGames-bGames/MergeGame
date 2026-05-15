@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://j0k63k0xehrt"
-path="res://.godot/imported/puerto_espacial.png-638f6cddc3031f0caeb143af276c1211.ctex"
+path="res://.godot/imported/puerto_espacial.png-86cb86336aad5678deffc344f489e545.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World1/Assets/Background/puerto_espacial.png"
-dest_files=["res://.godot/imported/puerto_espacial.png-638f6cddc3031f0caeb143af276c1211.ctex"]
+source_file="res://World/World1/assets/background/puerto_espacial.png"
+dest_files=["res://.godot/imported/puerto_espacial.png-86cb86336aad5678deffc344f489e545.ctex"]
 
 [params]
 

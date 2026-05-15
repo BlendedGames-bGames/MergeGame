@@ -41,7 +41,7 @@ func is_fusion(item_a: ItemBase, item_b: ItemBase) -> Dictionary:
 	
 	# Revisar sistema de fusión
 	var key = _get_fusion_key(item_a, item_b)
-	var fusion_rules = Managergrids.world_config.get_fusion_rules()
+	var fusion_rules = ManagerConfig.world_config.get_fusion_rules()
 	if fusion_rules.has(key):
 		print("FUSIÓN")
 		return {
@@ -54,7 +54,7 @@ func is_fusion(item_a: ItemBase, item_b: ItemBase) -> Dictionary:
 '''Método que entrega el item de un tipo y nivel'''
 func get_item_by_type_level(tipo: String, nivel: int):
 	var id = tipo + str(nivel) #cafe3
-	var item = Managergrids.world_config.get_item_by_id(id)
+	var item = ManagerConfig.world_config.get_item_by_id(id)
 	if item == null:
 		return null
 	else: 

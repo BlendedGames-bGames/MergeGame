@@ -12,6 +12,7 @@ var apiStory : ApiStory
 @onready var btn_to_board : Button = $ButtonToBoard
 @onready var btn_to_main : Button = $ButtonToMain
 @onready var btn_start : Button
+@onready var label_status: Label = %LabelStatusServer
 
 func _ready() -> void:
 	btn_start_modal.pressed.connect(_open_panelstories)
@@ -22,8 +23,18 @@ func _ready() -> void:
 	apiStory = ApiStory.new()
 	add_child(apiStory)
 	apiStory.scene_data_loaded.connect(_on_scene_data)
-	
+	apiStory.status_server.connect(check_status)	
 	update_modal.connect(modal_story.setup_modal)
+	
+	# llamar para ver el estado
+	apiStory.get_status_server()
+
+
+func check_status(ok: bool):
+	if ok:
+		label_status.text = "ESTADO: ACTIVO"
+	else:
+		label_status.text = "ESTADO: INACTIVO"
 
 func _closed_panelstories():
 	modal_story.visible = false
@@ -46,10 +57,10 @@ func _on_overlay_clicked(event):
 		_closed_panelstories()
 		
 func _to_go_board():
-		get_tree().change_scene_to_file("res://UI/board/UIBoard.tscn")
+		get_tree().change_scene_to_file("res://ui/board/UIBoard.tscn")
 		
 func _to_go_main():
-	get_tree().change_scene_to_file("res://UI/main/Main.tscn")
+	get_tree().change_scene_to_file("res://ui/main/Main.tscn")
 
 '''Método para colocar la información de al escena'''
 func _setup_panelstories():
@@ -73,7 +84,7 @@ func _update_modal(scene_info: Dictionary):
 		return
 	
 	var save : SaveStory = Managernarrative.save_story_data
-	var world : WorldConfig = Managergrids.world_config
+	var world : WorldConfig = ManagerConfig.world_config
 	var reward_item : RewardConfigItem = world.reward_config.get_reward(
 		scene_info["chapter_number"], 
 		scene_info["scene_number"]

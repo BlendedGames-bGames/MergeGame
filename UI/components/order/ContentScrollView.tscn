@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://dbg7qcc1moyd4"]
 
-[ext_resource type="Script" uid="uid://bm71gpxnsv72x" path="res://UI/components/order/ScrollContainerH.gd" id="1_jg72t"]
-[ext_resource type="Script" uid="uid://bh36j4e1sno24" path="res://UI/components/order/ContentScrollView.gd" id="1_khied"]
+[ext_resource type="Script" uid="uid://bm71gpxnsv72x" path="res://ui/components/order/ScrollContainerH.gd" id="1_jg72t"]
+[ext_resource type="Script" uid="uid://bh36j4e1sno24" path="res://ui/components/order/ContentScrollView.gd" id="1_khied"]
 
 [node name="ContentScrollView" type="Control"]
 layout_mode = 3
@@ -30,7 +30,8 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 30
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_right = 50
 
 [node name="ScrollContainer" type="ScrollContainer" parent="MarginContainer"]
 layout_mode = 2

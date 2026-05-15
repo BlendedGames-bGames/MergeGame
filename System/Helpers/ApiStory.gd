@@ -5,8 +5,14 @@ class_name ApiStory
 
 signal scene_data_loaded(data: Dictionary, ok: bool) # traer metadata de la escena
 signal scene_dialogue_loaded(data: Dictionary, ok: bool) # traer la escena con el dialogo
+signal status_server(ok: bool)
 
 var current_mode: String = "info" # "info" o "dialogue"
+
+func get_status_server():
+	current_mode = "health"
+	var url = "%s/health" % [config.baseUrl]
+	http_request.request(url)
 
 func get_start_info(story_id: int):
 	current_mode = "info"
@@ -52,11 +58,18 @@ func _on_request_completed(result, response_code, headers, body):
 			emit_signal("scene_data_loaded", data, true)
 		else:
 			emit_signal("scene_data_loaded", data, false) # No llego una respuesta válida
-	else:
+	elif current_mode == "dialogue":
 		if data.has("dialogue"):
 			emit_signal("scene_dialogue_loaded", data, true)
 		else:
 			emit_signal("scene_dialogue_loaded", data, false)
+	else:
+		if data.has("status"):
+			var status_ok: bool = data["status"] == "ok"
+			emit_signal("status_server", status_ok)
+		else:
+			emit_signal("status_server", false)
+			
 
 func _emit_error(msg: String):
 	if current_mode == "info":

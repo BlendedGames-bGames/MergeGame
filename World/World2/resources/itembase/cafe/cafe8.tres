@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3 uid="uid://dodah7aw3e2t0"]
+
+[ext_resource type="Texture2D" uid="uid://hantabgb5wvo" path="res://World/World2/assets/items/cafe/cafe8.png" id="1_d3d6y"]
+[ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://items/ItemBase.gd" id="2_5kmj1"]
+
+[resource]
+script = ExtResource("2_5kmj1")
+nombre = "Servicio de Café"
+tipo = "cafe"
+nivel = 8
+descripcion = "Sírvame una taza y deje la cafetera"
+icono = ExtResource("1_d3d6y")
+is_fusion = false
+precio = 16.0
+bloqueado = false
+bloqueado_completo = false
+item_id = "cafe8"
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"

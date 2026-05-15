@@ -1,8 +1,8 @@
 [gd_scene load_steps=4 format=3 uid="uid://btor0xmsivkte"]
 
-[ext_resource type="Script" uid="uid://68otoy1a2a3m" path="res://UI/main/Main.gd" id="1_ll3fq"]
-[ext_resource type="PackedScene" uid="uid://dx8ksmai4k02t" path="res://UI/components/header/Header.tscn" id="2_fxkcq"]
-[ext_resource type="Script" uid="uid://ci3gedsjyy1kq" path="res://UI/main/ScrollContainerV.gd" id="2_hvbcn"]
+[ext_resource type="Script" uid="uid://68otoy1a2a3m" path="res://ui/main/Main.gd" id="1_ll3fq"]
+[ext_resource type="PackedScene" uid="uid://dx8ksmai4k02t" path="res://ui/components/header/Header.tscn" id="2_fxkcq"]
+[ext_resource type="Script" uid="uid://ci3gedsjyy1kq" path="res://ui/main/ScrollContainerV.gd" id="2_hvbcn"]
 
 [node name="Main" type="Node2D"]
 script = ExtResource("1_ll3fq")

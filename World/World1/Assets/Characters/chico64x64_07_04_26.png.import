@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1qdv7m0m7c6x"
-path="res://.godot/imported/chico64x64_07_04_26.png-44f4c6daa6a3819c46d65914380f17fc.ctex"
+path="res://.godot/imported/chico64x64_07_04_26.png-81f0c3db835363909563aa2803a67729.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World1/Assets/Characters/chico64x64_07_04_26.png"
-dest_files=["res://.godot/imported/chico64x64_07_04_26.png-44f4c6daa6a3819c46d65914380f17fc.ctex"]
+source_file="res://World/World1/assets/characters/chico64x64_07_04_26.png"
+dest_files=["res://.godot/imported/chico64x64_07_04_26.png-81f0c3db835363909563aa2803a67729.ctex"]
 
 [params]
 

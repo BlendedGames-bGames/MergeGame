@@ -11,3 +11,4 @@ class_name SaveGame
 
 @export var task_data : Array = []
 @export var stack_data : Array = []
+@export var orders_data : Array = []

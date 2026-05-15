@@ -1,20 +1,67 @@
-[gd_resource type="Resource" script_class="WorldConfig" load_steps=3 format=3 uid="uid://davflovmh2tqn"]
+[gd_resource type="Resource" script_class="WorldConfig" load_steps=27 format=3 uid="uid://davflovmh2tqn"]
 
+[ext_resource type="Script" uid="uid://dpjfhqpjc3pst" path="res://resource/grid/GridSlotConfig.gd" id="1_bav8w"]
 [ext_resource type="Script" uid="uid://qdj4rkdhgmqj" path="res://World/WorldConfig.gd" id="1_e41tr"]
-[ext_resource type="Texture2D" uid="uid://dedg476ip1t5e" path="res://World/World1/Assets/Items/generador3.png" id="2_0h6hm"]
+[ext_resource type="Texture2D" uid="uid://c1toikngvyxsx" path="res://World/World2/assets/other/caja_bloqueo.png" id="1_l37gr"]
+[ext_resource type="Script" uid="uid://bfp8a5ngpgua8" path="res://resource/grid/GridConfig.gd" id="2_le1cw"]
+[ext_resource type="Texture2D" uid="uid://wwfby6kfq6le" path="res://World/World2/assets/other/bloqueo.png" id="2_usq2r"]
+[ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://items/ItemBase.gd" id="3_bci1y"]
+[ext_resource type="Resource" uid="uid://cfywu4twtl4wt" path="res://World/World2/fusion_config2.tres" id="3_l37gr"]
+[ext_resource type="Resource" uid="uid://udgp2kfdjydw" path="res://World/World2/grid_config2.tres" id="3_ltin4"]
+[ext_resource type="Script" uid="uid://dtbhwvt0gwqox" path="res://resource/CharacterData.gd" id="4_oceef"]
+[ext_resource type="Resource" uid="uid://c12hko7t6kuxb" path="res://World/World2/resources/itembase/cafe/cafe1.tres" id="4_t2ulp"]
+[ext_resource type="Resource" uid="uid://ch4fubfu2cn5g" path="res://World/World2/resources/itembase/cafe/cafe2.tres" id="5_ltin4"]
+[ext_resource type="Resource" uid="uid://8ymi5xskwakc" path="res://World/World2/resources/itembase/cafe/cafe3.tres" id="6_45h0t"]
+[ext_resource type="Resource" uid="uid://8bqa1jytf05s" path="res://World/World2/resources/itembase/cafe/cafe4.tres" id="7_bcu3v"]
+[ext_resource type="Resource" uid="uid://luu4fdmfdmvc" path="res://World/World2/resources/itembase/cafe/cafe5.tres" id="8_xj4mc"]
+[ext_resource type="Resource" uid="uid://dawbxp4b8m4i" path="res://World/World2/resources/itembase/cafe/cafe6.tres" id="9_8gcii"]
+[ext_resource type="Resource" uid="uid://0b34o34vy0x0" path="res://World/World2/resources/itembase/cafe/cafe7.tres" id="10_g18j3"]
+[ext_resource type="Resource" uid="uid://dodah7aw3e2t0" path="res://World/World2/resources/itembase/cafe/cafe8.tres" id="11_l37gr"]
+[ext_resource type="Resource" uid="uid://bipuav5n07bwi" path="res://World/World2/resources/generator/generator-cafe1.tres" id="12_t2ulp"]
+[ext_resource type="Texture2D" uid="uid://dedg476ip1t5e" path="res://World/World1/assets/items/generador3.png" id="14_usq2r"]
+[ext_resource type="Texture2D" uid="uid://dme24dth5yue8" path="res://World/World2/assets/characters/chico01.png" id="18_cafwo"]
+[ext_resource type="Texture2D" uid="uid://1xrhjybbmwi4" path="res://World/World2/assets/characters/chico02.png" id="19_k4kpy"]
+[ext_resource type="Resource" uid="uid://bky5qf38uswgh" path="res://World/World2/reward_config2.tres" id="20_usq2r"]
+[ext_resource type="Texture2D" uid="uid://cyhy44li470l2" path="res://World/World2/assets/other/slot96x96.png" id="21_4utsb"]
+
+[sub_resource type="Resource" id="Resource_45h0t"]
+script = ExtResource("2_le1cw")
+grid_config = Array[ExtResource("1_bav8w")]([])
+metadata/_custom_type_script = "uid://bfp8a5ngpgua8"
+
+[sub_resource type="Resource" id="Resource_pso7s"]
+script = ExtResource("4_oceef")
+character_id = "ch01"
+name = "Oliver"
+portrait = ExtResource("18_cafwo")
+rarity = 1
+metadata/_custom_type_script = "uid://dtbhwvt0gwqox"
+
+[sub_resource type="Resource" id="Resource_xnktq"]
+script = ExtResource("4_oceef")
+character_id = "ch02"
+name = "Maestro Arlo"
+portrait = ExtResource("19_k4kpy")
+rarity = 1
+metadata/_custom_type_script = "uid://dtbhwvt0gwqox"
 
 [resource]
 script = ExtResource("1_e41tr")
-item_db = {}
-grid_main_layout = []
-grid_inventory_layout = []
+item_db = Array[ExtResource("3_bci1y")]([ExtResource("4_t2ulp"), ExtResource("5_ltin4"), ExtResource("6_45h0t"), ExtResource("7_bcu3v"), ExtResource("8_xj4mc"), ExtResource("9_8gcii"), ExtResource("10_g18j3"), ExtResource("11_l37gr"), ExtResource("12_t2ulp")])
+grid_main_layout = ExtResource("3_ltin4")
+grid_inventory_layout = SubResource("Resource_45h0t")
+fusion_config = ExtResource("3_l37gr")
 grid_main_ancho = 16
 grid_main_largo = 4
 grid_inventory_ancho = 5
 grid_inventory_largo = 4
-id_world = 1
-texture_world = ExtResource("2_0h6hm")
+id_world = 2
+texture_world = ExtResource("14_usq2r")
 name_world = "MUNDO 2"
-current_scene_index = 0
-current_dialogue_index = 0
+texture_slot = ExtResource("21_4utsb")
+bloqueo_parcial = ExtResource("2_usq2r")
+bloqueo_completo = ExtResource("1_l37gr")
+list_characters = Array[ExtResource("4_oceef")]([SubResource("Resource_pso7s"), SubResource("Resource_xnktq")])
+story_id = 5
+reward_config = ExtResource("20_usq2r")
 metadata/_custom_type_script = "uid://qdj4rkdhgmqj"

@@ -1,11 +1,11 @@
 [gd_scene load_steps=9 format=3 uid="uid://vwhhulh6rkfj"]
 
-[ext_resource type="Script" uid="uid://bs8jlha5ri636" path="res://UI/components/order/OrderCard.gd" id="1_32phw"]
+[ext_resource type="Script" uid="uid://bs8jlha5ri636" path="res://ui/components/order/OrderCard.gd" id="1_32phw"]
 [ext_resource type="Theme" uid="uid://d0gm6xl68s7sg" path="res://assets/resources/grid_theme.tres" id="1_g380m"]
-[ext_resource type="Texture2D" uid="uid://bda1j4bn01b7" path="res://World/World1/Assets/Items/generador5.png" id="1_qbnv8"]
-[ext_resource type="Texture2D" uid="uid://b3h7n12aiknof" path="res://World/World1/Assets/Items/coin/coin1.png" id="2_32phw"]
-[ext_resource type="Texture2D" uid="uid://dke5uxst8be05" path="res://World/World1/Assets/Items/coin/coin2.png" id="3_g380m"]
-[ext_resource type="Texture2D" uid="uid://cmma6hudqqcl" path="res://World/World1/Assets/Items/coin/coin3.png" id="4_c6rq5"]
+[ext_resource type="Texture2D" uid="uid://bda1j4bn01b7" path="res://World/World1/assets/items/generador5.png" id="1_qbnv8"]
+[ext_resource type="Texture2D" uid="uid://b3h7n12aiknof" path="res://World/World1/assets/items/coin/coin1.png" id="2_32phw"]
+[ext_resource type="Texture2D" uid="uid://dke5uxst8be05" path="res://World/World1/assets/items/coin/coin2.png" id="3_g380m"]
+[ext_resource type="Texture2D" uid="uid://cmma6hudqqcl" path="res://World/World1/assets/items/coin/coin3.png" id="4_c6rq5"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_qbnv8"]
 
@@ -92,4 +92,5 @@ visible = false
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
+theme_override_font_sizes/font_size = 36
 text = "ENVIAR"

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cvga3d3vbf7is"
-path="res://.godot/imported/Lyra Venn.png-ed08b1f46cc3e6a772361fc9b906a147.ctex"
+path="res://.godot/imported/Lyra Venn.png-87c7b2f9e3ad1d5c4910c97553972d9f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World1/Assets/Characters/Lyra Venn.png"
-dest_files=["res://.godot/imported/Lyra Venn.png-ed08b1f46cc3e6a772361fc9b906a147.ctex"]
+source_file="res://World/World1/assets/characters/Lyra Venn.png"
+dest_files=["res://.godot/imported/Lyra Venn.png-87c7b2f9e3ad1d5c4910c97553972d9f.ctex"]
 
 [params]
 

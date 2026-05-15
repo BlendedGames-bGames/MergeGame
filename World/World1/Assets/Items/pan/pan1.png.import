@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bano3hkgmb0pf"
-path="res://.godot/imported/pan1.png-06e77e934be9082d06da5edc934f21b1.ctex"
+path="res://.godot/imported/pan1.png-86b19995a94405dfa111c33e70404266.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World1/Assets/Items/pan/pan1.png"
-dest_files=["res://.godot/imported/pan1.png-06e77e934be9082d06da5edc934f21b1.ctex"]
+source_file="res://World/World1/assets/items/pan/pan1.png"
+dest_files=["res://.godot/imported/pan1.png-86b19995a94405dfa111c33e70404266.ctex"]
 
 [params]
 

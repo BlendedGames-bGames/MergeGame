@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bdd5ea5457q2a"
-path="res://.godot/imported/bloqueo.png-313573079026f67381e2bf64208add6a.ctex"
+path="res://.godot/imported/bloqueo.png-6e38f7b3bc753374e7e4f5c7ef403129.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World1/Assets/other/bloqueo.png"
-dest_files=["res://.godot/imported/bloqueo.png-313573079026f67381e2bf64208add6a.ctex"]
+source_file="res://World/World1/assets/other/bloqueo.png"
+dest_files=["res://.godot/imported/bloqueo.png-6e38f7b3bc753374e7e4f5c7ef403129.ctex"]
 
 [params]
 

@@ -60,7 +60,7 @@ func setup_modal(data: Dictionary):
 	print("setear modal")
 	
 func _fill_slot(index: int, item_id: String) -> void:
-	var item_base = Managergrids.world_config.item_db.get(item_id)
+	var item_base = ManagerConfig.world_config.get_item_by_id(item_id)
 	if item_base:
 		slots[index].texture = item_base.get_item_icono()
 		slots[index].visible = true
@@ -84,7 +84,7 @@ func _on_story():
 func _on_scene_dialogue(data: Dictionary, ok: bool):
 	if ok:
 		Managernarrative.current_dialogue = data
-		get_tree().change_scene_to_file("res://UI/scene/UIScene.tscn")
+		get_tree().change_scene_to_file("res://ui/scene/UIScene.tscn")
 		
 		
 	else:

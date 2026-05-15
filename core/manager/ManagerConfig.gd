@@ -1,0 +1,26 @@
+extends Node
+# ManagerConfig
+
+signal world_loaded()
+
+# CONFIGURACIÓN DINÁMICA DE MUNDO, lo que deberia de cambiarse si se quiere otro tipo de items y generadores
+var world_config: WorldConfig = null
+
+'''Método para cargar los datos de config'''
+func load_world(path: String) -> void:
+	world_config = load(path)
+	if world_config == null:
+		push_error("No se pudo cargar WorldConfig: " + path)
+		return
+	ManagerGrids.reset_grids()
+	emit_signal("world_loaded")
+
+func get_items():
+	return world_config.item_db
+
+func is_world_empty():
+	return world_config == null
+	
+func get_id_world():
+	return world_config.id_world
+	

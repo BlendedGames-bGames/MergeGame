@@ -24,21 +24,20 @@ resources_spreadsheet_view/freeze_first_column=true
 [application]
 
 config/name="Merge2"
-run/main_scene="uid://c1cbpg31luq54"
+run/main_scene="uid://btor0xmsivkte"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="res://icon.svg"
 
 [autoload]
 
-Managergrids="*res://core/Manager/ManagerGrids.gd"
-Manageruser="*res://core/Manager/ManagerUser.gd"
+Manageruser="*res://core/manager/ManagerUser.gd"
 Systemfusion="*res://core/Fusion/SystemFusion.gd"
-Managerstack="*res://core/Manager/ManagerStack.gd"
-apiClient="*res://System/Helpers/ApiClient.gd"
-dialogue="*res://System/Helpers/Dialogue.gd"
 config="*res://core/Config.gd"
-Managernarrative="*res://core/Manager/ManagerNarrative.gd"
-Managerorder="*res://core/Manager/ManagerOrder.gd"
+Managernarrative="*res://core/manager/ManagerNarrative.gd"
+Managerorder="*res://core/manager/ManagerOrder.gd"
+ManagerConfig="*res://core/manager/ManagerConfig.gd"
+ManagerGrids="*res://core/manager/ManagerGrids.gd"
+ManagerStack="*res://core/manager/ManagerStack.gd"
 
 [display]
 
@@ -51,15 +50,16 @@ window/handheld/orientation=1
 
 folder_colors={
 "res://EXEs/": "gray",
-"res://Items/": "teal",
-"res://Items/Stories/": "orange",
-"res://System/": "blue",
-"res://System/Helpers/": "blue",
-"res://UI/": "pink",
-"res://UI/board/Grid/": "pink",
 "res://World/": "purple",
 "res://assets/": "yellow",
-"res://core/": "gray"
+"res://core/": "gray",
+"res://items/": "teal",
+"res://resource/": "orange",
+"res://resource/stories/": "orange",
+"res://system/": "blue",
+"res://system/Helpers/": "blue",
+"res://ui/": "pink",
+"res://ui/board/Grid/": "pink"
 }
 
 [gui]

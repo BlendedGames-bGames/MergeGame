@@ -24,7 +24,7 @@ var is_click : bool = true
 @onready var bloqueo_item : TextureRect = $ButtonSlot/BloqueoItem 
 @onready var button : Button = $ButtonSlot
 @onready var cooldown_bar : TextureProgressBar = $ButtonSlot/CooldownBar
-var icono_bloqueo = ResourceLoader.load("res://Assets/bloqueo.png") as Texture2D
+var icono_bloqueo : Texture2D
 @onready var texture_slot : TextureRect = $TextureRectSlot
 
 func _ready() -> void:

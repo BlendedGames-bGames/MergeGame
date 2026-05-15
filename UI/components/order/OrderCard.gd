@@ -7,6 +7,7 @@ var current_data: OrderData
 
 # Referencias a los nodos según la jerarquía que armamos
 @onready var character_portrait : TextureRect = %TextureOrderCharacter
+var character_id : String = ""
 @onready var label_reward : Label = %LabelRewardCoin
 @onready var btn_deliver : Button = %ButtonCompleteOrder
 @onready var slots : Array[TextureRect]
@@ -22,17 +23,14 @@ func _ready():
 
 func load_order(data: OrderData) -> void:
 	current_data = data
-	
 	if current_data.customer_texture:
 		character_portrait.texture = current_data.customer_texture
-	
+		character_id = current_data.customer_id
 	label_reward.text = str(current_data.reward_coins)
-	
 	# limpiar slots
 	for slot in slots:
 		slot.texture = null
 		slot.visible = false # Ocultamos por defecto
-	
 	# rellenar iconos
 	for i in range(current_data.items_required.size()):
 		if i < slots.size():
@@ -41,21 +39,18 @@ func load_order(data: OrderData) -> void:
 	check_availability()
 
 func _fill_slot(index: int, item_id: String) -> void:
-	var item_base = Managergrids.world_config.item_db.get(item_id)
+	var item_base = ManagerGrids.get_item_from_config(item_id)
 	if item_base:
 		slots[index].texture = item_base.get_item_icono()
 		slots[index].visible = true
 
 func check_availability() -> void:
 	if not current_data: return
-	
 	# Llamamos a la función del ManagerGrids que creamos antes
-	var can_deliver = Managergrids.has_required_items(current_data.items_required)
-	
+	var can_deliver = ManagerGrids.has_required_items(current_data.items_required)
 	# Feedback visual
 	btn_deliver.visible = can_deliver
 	btn_deliver.disabled = !can_deliver
-	
 	# Si no se puede entregar, oscurecemos un poco la tarjeta
 	modulate = Color.WHITE if can_deliver else Color(0.7, 0.7, 0.7)
 

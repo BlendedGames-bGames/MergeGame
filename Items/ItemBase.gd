@@ -23,6 +23,7 @@ slot_index: posición del item ne Grid
 @export var is_fusion: bool
 @export var precio: float
 @export var bloqueado: bool = false
+@export var bloqueado_completo : bool = false
 @export var item_id : String
 var slot_index : int = -1
 

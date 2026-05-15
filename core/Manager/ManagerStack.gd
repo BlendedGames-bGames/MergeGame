@@ -1,7 +1,9 @@
 extends Node
-class_name ManagerStack
+# Autoload es ManagerStack
 
-var stack_items : Array = []
+signal update_icon_stack()
+
+var stack_items : Array = [] # id de items
 
 '''Método que verifica si hay algún elemento en el stack'''
 func is_stack_empty():

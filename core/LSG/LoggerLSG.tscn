@@ -102,6 +102,7 @@ theme_override_font_sizes/font_size = 22
 text = "Iniciar sesión"
 
 [node name="PanelContainerProfile" type="PanelContainer" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 81.0
 offset_top = 204.0

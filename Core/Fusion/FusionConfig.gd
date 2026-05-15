@@ -1,4 +1,4 @@
 extends Resource
 class_name FusionConfig
 
-@export var rules_fusion: Dictionary
+@export var fusion_items : Array[FusionItem] = []

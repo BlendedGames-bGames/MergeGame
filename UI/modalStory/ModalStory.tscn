@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://t5h5mfqoif5k"]
 
-[ext_resource type="Script" uid="uid://dyinw4dytqx4u" path="res://UI/modalStory/ModalStory.gd" id="1_ksad2"]
+[ext_resource type="Script" uid="uid://dyinw4dytqx4u" path="res://ui/modalStory/ModalStory.gd" id="1_ksad2"]
 
 [node name="PanelModalStory" type="PanelContainer"]
 offset_right = 325.0

@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://dkb58r12ar8ut"]
 
-[ext_resource type="Script" uid="uid://c0unodppgpvp1" path="res://UI/board/ItemData/ItemData.gd" id="1_wrqni"]
+[ext_resource type="Script" uid="uid://c0unodppgpvp1" path="res://ui/board/ItemData/ItemData.gd" id="1_wrqni"]
 
 [node name="ItemData" type="Control"]
 layout_mode = 3

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b85kerb8il70t"
-path="res://.godot/imported/powerup1.png-acbc20c2e3a9c1f988eed3a96bdb7c79.ctex"
+path="res://.godot/imported/powerup1.png-03cb3422a66887e215faeb74e38a81ac.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World1/Assets/Items/powerup/powerup1.png"
-dest_files=["res://.godot/imported/powerup1.png-acbc20c2e3a9c1f988eed3a96bdb7c79.ctex"]
+source_file="res://World/World1/assets/items/powerup/powerup1.png"
+dest_files=["res://.godot/imported/powerup1.png-03cb3422a66887e215faeb74e38a81ac.ctex"]
 
 [params]
 

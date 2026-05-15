@@ -7,8 +7,8 @@ class_name UIScene
 @onready var btn_next : Button = %ButtonNextDialogue
 @onready var anim_player: AnimationPlayer = $UI/AnimationPlayer
 
-var ruta_characters = config.current_world_dir + "/Assets/Characters/"
-var ruta_backgrounds = config.current_world_dir + "/Assets/Background/"
+var ruta_characters = config.current_world_dir + "/assets/characters/"
+var ruta_backgrounds = config.current_world_dir + "/assets/background/"
 
 enum DialogueState {
 	START,        # Preparando escena (background inicial, etc.)
@@ -83,10 +83,11 @@ func _finish_scene():
 	Manageruser.add_exp(save.pending_exp)
 	
 	for reward_id in save.pending_rewards_id:
-		var item = Managergrids.world_config.item_db.get(reward_id)
+		var item = ManagerConfig.world_config.get_item_by_id(reward_id)
 		if item:
-			pass
-			# enviar item al stack
+			print("recompensa: ", item.nombre)
+			ManagerStack.add_item_stack(item.item_id)
+	ManagerStack.emit_signal("update_icon_stack")
 	
 	# Actualizar progreso
 	save.current_scene_id = save.pending_scene_id
@@ -102,9 +103,10 @@ func _finish_scene():
 	
 	Managernarrative.save_story()
 	Manageruser.save_global()
+	ManagerGrids.save_game()
 	
 	# Volver a StoryHub
-	get_tree().change_scene_to_file("res://UI/modalStory/StoryHub.tscn")
+	get_tree().change_scene_to_file("res://ui/modalStory/StoryHub.tscn")
 
 func _set_character(name: String):
 	if name == "" or name == null:

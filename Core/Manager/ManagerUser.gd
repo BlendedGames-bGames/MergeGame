@@ -1,5 +1,5 @@
 extends Node
-# Nota: esta como 'Manageruser'
+# Nota: esta como 'ManagerUser'
 
 # SEÑALES para que la UI se entere de los cambios sin preguntar 
 signal energy_changed(new_energy)
@@ -10,7 +10,7 @@ signal exp_changed(new_exp)
 # VARIABLES con Setters para automatizar señales y límites
 @export var max_energy : float = 100.0
 @export var ENERGY_RECOVERY : float = 1.0
-@export var ENERGY_RECOVERY_TIME : int = 5 
+@export var ENERGY_RECOVERY_TIME : int = 120 
 
 var next_energy_time : float = 0.0 
 var initialized := false

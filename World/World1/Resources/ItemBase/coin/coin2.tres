@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3 uid="uid://dxr6acips5je6"]
 
-[ext_resource type="Texture2D" uid="uid://dke5uxst8be05" path="res://World/World1/Assets/Items/coin/coin2.png" id="1_dvvyg"]
-[ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://Items/ItemBase.gd" id="1_qj2i6"]
+[ext_resource type="Texture2D" uid="uid://dke5uxst8be05" path="res://World/World1/assets/items/coin/coin2.png" id="1_dvvyg"]
+[ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://items/ItemBase.gd" id="1_qj2i6"]
 
 [resource]
 script = ExtResource("1_qj2i6")

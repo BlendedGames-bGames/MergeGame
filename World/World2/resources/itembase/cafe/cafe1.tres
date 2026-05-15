@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3 uid="uid://c12hko7t6kuxb"]
+
+[ext_resource type="Texture2D" uid="uid://ca1bkfuwx7k6o" path="res://World/World2/assets/items/cafe/cafe1.png" id="1_2gjir"]
+[ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://items/ItemBase.gd" id="1_kn0g1"]
+
+[resource]
+script = ExtResource("1_kn0g1")
+nombre = "grano de café"
+tipo = "cafe"
+nivel = 1
+descripcion = "un grano de café, simple y honesto."
+icono = ExtResource("1_2gjir")
+is_fusion = true
+precio = 2.0
+bloqueado = false
+bloqueado_completo = false
+item_id = "cafe1"
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"

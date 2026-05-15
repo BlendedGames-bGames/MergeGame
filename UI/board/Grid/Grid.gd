@@ -6,7 +6,6 @@ signal grid_updated # para avisar a TaskView que revise los items de la grills
 signal item_selected(item: ItemBase, slot: Slot) # señal para el item seleccionado enviarlo a UIBarInfoItem
 signal item_to_inventory(item: ItemBase) # señal para enviar el item al inventario
 signal stack_complete(bandera :bool) # verdadero si se logro, falso si no
-signal update_icon_stack()
 
 # Otras variables
 var gridItems : GridItems # contenedor para la lista de items
@@ -35,7 +34,7 @@ func _init_grid() -> void:
 	
 	# Asegurar estructura mínima en caso de fallo
 	if gridItems != null:
-		var dims = Managergrids.get_dimensions(tipo)
+		var dims = ManagerGrids.get_dimensions(tipo)
 		var area = dims.ancho * dims.largo
 		if gridItems.gridItems.size() == 0:
 			gridItems.create_items_array(area)
@@ -54,18 +53,17 @@ func _update_slot_ui(index: int) -> void:
 	if index < 0 or index >= slots.size():
 		print("Índice fuera de rango: %s" % index)
 		return
-	
 	var slot = slots[index]
 	var item = gridItems.get_item_by_index(index)
 	if item != null:
 		slot.set_slot(item)
-		
-		if item.get_item_bloqueado(): # si esta bloqueado
+		if item.get_item_bloqueado():
 			slot.set_slot_bloqueo()
 		else:
 			slot.empty_slot_bloqueo()
 	else:
 		slot.empty_slot()
+		slot.empty_slot_bloqueo()
 	
 '''Método para sincronizar UI y guardar'''
 func _commit(indices: Array):
@@ -76,7 +74,7 @@ func _commit(indices: Array):
 			_update_slot_ui(i.get_index())
 
 	emit_signal("grid_updated")
-	Managergrids.request_save()
+	ManagerGrids.request_save()
 	
 '''Método para sincronizar datos de todos los slots al comenzar'''
 func sync_ui() -> void:
@@ -104,7 +102,7 @@ func stack_add_item(id_item : String):
 		emit_signal("stack_complete", false)
 		return
 	
-	var item = Managergrids.get_item_from_config(id_item)
+	var item = ManagerGrids.get_item_from_config(id_item)
 	add_item_to_grid(item, null, false, false)
 	emit_signal("stack_complete", true)
 	
@@ -141,7 +139,7 @@ func _is_mouse_over_inventory(mouse_pos: Vector2) -> bool:
 func add_item_to_inventory(item: ItemBase) -> void:
 	delete_item_to_grid(item.get_item_slot_index()) 
 	emit_signal("item_to_inventory", item)
-	Managergrids.request_save()
+	ManagerGrids.request_save()
 		
 '''Método para eliminar un item de la grilla''' 
 func delete_item_to_grid(slot_index: int) -> void:
@@ -164,64 +162,57 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 	)
 
 	match action["type"]:
-
 		"none":
 			return
-
+			
 		"move":
 			print("CASO VACIO")
 			gridItems.delete_item(from_idx)
 			gridItems.add_item(from_item, to_idx)
 			_commit([from_idx, to_idx])
 			to_slot.on_slot_clicked()
-
+			
 		"fusion":
 			print("CASO FUSION")
 			var new_item = action["items"][0]
-
 			gridItems.delete_item(from_idx)
 			gridItems.delete_item(to_idx)
 			gridItems.add_item(new_item, to_idx)
-
 			_commit([from_idx, to_idx])
 			to_slot.on_slot_clicked()
-
+			
 		"power":
 			print("CASO POWER")
 			var items = action["items"]
 
 			gridItems.delete_item(from_idx)
 			gridItems.delete_item(to_idx)
-
 			_commit([from_idx, to_idx])
-
 			add_item_to_grid(items[0], to_slot, false, false) # el primer item va en el slot de destino
 			to_slot.on_slot_clicked()
-
 			for i in range(1, items.size()):
 				add_item_to_grid(items[i], null, false, false) 
-
 			emit_signal("grid_updated")
-			Managergrids.request_save()
-
+			ManagerGrids.request_save()
+			
 		"blocked":
 			print("HAY BLOQUEO")
-
+			
 		"swap":
 			print("CASO INTERCAMBIO")
 			gridItems.set_item_array(from_idx, to_item)
 			gridItems.set_item_array(to_idx, from_item)
-			
 			_commit([from_idx, to_idx])
 			to_slot.on_slot_clicked()
 	
-	
 '''Método para añadir un item'''
 func add_item_to_grid(item: ItemBase, slot: Slot, bloqueo: bool, is_generated: bool) -> void:
+	if gridItems.is_full():
+		pass
 
 	if gridItems.is_full() and not is_generated:
-		Managerstack.add_item_stack(item.get_item_id()) # el item es de stack
-		emit_signal("update_icon_stack")
+		ManagerStack.add_item_stack(item.get_item_id()) # el item es de stack
+		ManagerStack.emit_signal("update_icon_stack")
 		return
 		
 	# Validaciones de generador

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3 uid="uid://dawbxp4b8m4i"]
+
+[ext_resource type="Texture2D" uid="uid://cbhkcf4wntnes" path="res://World/World2/assets/items/cafe/cafe6.png" id="1_gkllh"]
+[ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://items/ItemBase.gd" id="2_t5ah4"]
+
+[resource]
+script = ExtResource("2_t5ah4")
+nombre = "café solo"
+tipo = "cafe"
+nivel = 6
+descripcion = "Nada como una buena taza de cafe para despertar."
+icono = ExtResource("1_gkllh")
+is_fusion = true
+precio = 14.0
+bloqueado = false
+bloqueado_completo = false
+item_id = "cafe6"
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"

@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://768rw757xchw"
-path="res://.godot/imported/caja_bloqueo.png-ed7fd05f04f75eb2de66c070ca8edd9a.ctex"
+path="res://.godot/imported/caja_bloqueo.png-240d67a5864bbd1399ff120f63baa533.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World1/Assets/other/caja_bloqueo.png"
-dest_files=["res://.godot/imported/caja_bloqueo.png-ed7fd05f04f75eb2de66c070ca8edd9a.ctex"]
+source_file="res://World/World1/assets/other/caja_bloqueo.png"
+dest_files=["res://.godot/imported/caja_bloqueo.png-240d67a5864bbd1399ff120f63baa533.ctex"]
 
 [params]
 

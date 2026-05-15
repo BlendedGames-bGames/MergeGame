@@ -7,9 +7,9 @@ Nota: se podría cambiar aquí también configuraciones como que narrativa usar 
 arreglados en el aspecto visual :v
 '''
 # MAIN
-@export var item_db: Dictionary # id -> ItemBase
-@export var grid_main_layout: Array # {"slot": 0, "id": "generador1", "bloqueado": false}
-@export var grid_inventory_layout: Array = [] # por si acaso, pero en realidad empiezan vacios
+@export var item_db: Array[ItemBase] = [] 
+@export var grid_main_layout: GridConfig
+@export var grid_inventory_layout: GridConfig
 @export var fusion_config: FusionConfig
 
 # dimensiones
@@ -37,8 +37,20 @@ arreglados en el aspecto visual :v
 
 '''Método para traer un item'''
 func get_item_by_id(id: String) -> ItemBase:
-	return item_db.get(id, null)
+	for item in item_db:
+		if item.item_id == id:
+			return item
+	return null
 
 '''Método para traer la regla de fusión'''
 func get_fusion_rules() -> Dictionary:
-	return fusion_config.rules_fusion
+	var rules := {}
+	for fusion_item in fusion_config.fusion_items:
+		rules[fusion_item.combination] = fusion_item.result
+	return rules
+
+func get_character_by_id(id: String) -> CharacterData:
+	for c in list_characters:
+		if c.character_id == id:
+			return c
+	return null

@@ -3,13 +3,11 @@ class_name Main
 
 @onready var vboxcontainer : VBoxContainer = $ListWorld/Control/ScrollContainer/MarginContainer/VBoxContainer
 
-
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	_create_world_cards()
 
 func _create_world_cards():
-	var world_card_scene = preload("res://UI/Main/WorldCard.tscn")
+	var world_card_scene = preload("res://ui/main/WorldCard.tscn")
 	var list_worlds = config.list_worlds
 	
 	for world_data in config.list_worlds:
@@ -33,4 +31,10 @@ func _create_world_cards():
 
 func _on_world_selected(world_path: String):
 	print("Seleccionado mundo:", world_path)
-	# Aquí puedes cambiar current_world_res y cargar la escena correspondiente
+	for world_data in config.list_worlds:
+		if world_data["res"] == world_path:
+			config.current_world_res = world_data["res"]
+			config.current_world_dir = world_data["dir"]
+			ManagerConfig.load_world(config.current_world_res)
+			break
+	get_tree().change_scene_to_file("res://ui/modalStory/StoryHub.tscn")

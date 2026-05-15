@@ -42,7 +42,7 @@ func _init_inventory() -> void:
 	
 	# Asegurar estructura mínima
 	if gridInventory != null:
-		var dims = Managergrids.get_dimensions(tipo)
+		var dims = ManagerGrids.get_dimensions(tipo)
 		var area = dims["ancho"] * dims["largo"]
 		if gridInventory.gridItems.size() == 0:
 			gridInventory.create_items_array(area)
@@ -69,7 +69,7 @@ func add_item_to_inventory(item: ItemBase) -> void:
 	
 	gridInventory.add_item(item, index)
 	sync_inventory_ui()
-	Managergrids.request_save()
+	ManagerGrids.request_save()
 	
 	return
 	
@@ -98,13 +98,13 @@ func send_item_to_grid(item: ItemBase) -> void:
 	var index_temp = item.get_item_slot_index()
 	delete_item_to_inventory(index_temp)
 	emit_signal("item_to_grid", item, null, false, false)
-	Managergrids.request_save()
+	ManagerGrids.request_save()
 	
 '''Método para eliminar un item'''
 func delete_item_to_inventory(slot_index: int) -> void:
 	gridInventory.delete_item(slot_index)
 	update_slot_inventory_ui(slot_index)
-	Managergrids.request_save()
+	ManagerGrids.request_save()
 
 '''Método para cerrar inventario'''
 func _closed_inventory():

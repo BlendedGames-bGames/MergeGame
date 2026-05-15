@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3 uid="uid://8bqa1jytf05s"]
+
+[ext_resource type="Texture2D" uid="uid://q3h8m4d5oi6f" path="res://World/World2/assets/items/cafe/cafe4.png" id="1_l8eqr"]
+[ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://items/ItemBase.gd" id="2_ykdk7"]
+
+[resource]
+script = ExtResource("2_ykdk7")
+nombre = "vaso de cartón"
+tipo = "cafe"
+nivel = 4
+descripcion = "Un vaso de cartón vacio pero preparado."
+icono = ExtResource("1_l8eqr")
+is_fusion = true
+precio = 10.0
+bloqueado = false
+bloqueado_completo = false
+item_id = "cafe4"
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"

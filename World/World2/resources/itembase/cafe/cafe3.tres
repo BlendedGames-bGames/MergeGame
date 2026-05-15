@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3 uid="uid://8ymi5xskwakc"]
+
+[ext_resource type="Texture2D" uid="uid://bv2x4yrp7e6xp" path="res://World/World2/assets/items/cafe/cafe3.png" id="1_voab3"]
+[ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://items/ItemBase.gd" id="2_byqij"]
+
+[resource]
+script = ExtResource("2_byqij")
+nombre = "filtro de papel"
+tipo = "cafe"
+nivel = 3
+descripcion = "Utiles para filtrar las impurezas de los granos de cafe"
+icono = ExtResource("1_voab3")
+is_fusion = true
+precio = 6.0
+bloqueado = false
+bloqueado_completo = false
+item_id = "cafe3"
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"

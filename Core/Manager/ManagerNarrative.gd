@@ -5,7 +5,7 @@ var save_story_data : SaveStory = null
 var current_dialogue : Dictionary
 
 func load_story():
-	var world : WorldConfig = Managergrids.world_config
+	var world : WorldConfig = ManagerConfig.world_config
 	var filename = "user://savestory_world_%s.tres" % str(world.id_world)
 	
 	if FileAccess.file_exists(filename):
@@ -23,7 +23,7 @@ func save_story():
 	if save_story_data == null:
 		push_error("No hay datos de historia para guardar")
 		return
-	var world : WorldConfig = Managergrids.world_config
+	var world : WorldConfig = ManagerConfig.world_config
 	var filename = "user://savestory_world_%s.tres" % str(world.id_world)
 	ResourceSaver.save(save_story_data, filename)
 	print("Historia guardada:", filename)

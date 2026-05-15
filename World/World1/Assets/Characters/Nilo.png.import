@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dkwgse7ho36is"
-path="res://.godot/imported/Nilo.png-f43f3b3eb527bda61a6d2f83878f56a4.ctex"
+path="res://.godot/imported/Nilo.png-790c7c5f213c47bab4e5282a66ab5a09.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World1/Assets/Characters/Nilo.png"
-dest_files=["res://.godot/imported/Nilo.png-f43f3b3eb527bda61a6d2f83878f56a4.ctex"]
+source_file="res://World/World1/assets/characters/Nilo.png"
+dest_files=["res://.godot/imported/Nilo.png-790c7c5f213c47bab4e5282a66ab5a09.ctex"]
 
 [params]
 

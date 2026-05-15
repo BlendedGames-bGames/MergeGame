@@ -2,7 +2,6 @@ extends Node2D
 class_name UIBoard
 
 # Otras variables
-var resourcesdata
 var inv
 var button_inventory
 
@@ -14,16 +13,10 @@ var button_inventory
 @onready var storage = $CanvasLayer/BottomBar/Storage
 @onready var button_world : Button = $CanvasLayer/BottomBar/World
 
-
 func _ready() -> void:
 	_init_references()
 	_load_world()
-	_setup_grids()
-	_setup_task()
-	_setup_stack()
 	_connect_signals()
-	
-	# señales de botón
 	button_world.pressed.connect(button_to_world)
 		
 		
@@ -36,7 +29,6 @@ func _connect_signals():
 	board.grid_updated.connect(contentscrollview._on_grid_updated)
 	itemdata.grid_updated.connect(contentscrollview._on_grid_updated)
 	
-	
 '''Método que busca referencias'''
 func _init_references():
 	inv = storage.get_node("Inventory")
@@ -44,22 +36,36 @@ func _init_references():
 	
 '''Método que carga mundo'''
 func _load_world():
-	Managergrids.load_world(config.current_world_res)
-	Managergrids.load_game()
+	ManagerConfig.world_loaded.connect(_on_world_loaded)
+	ManagerConfig.load_world(config.current_world_res) # se carga mundo
+	
+func _on_world_loaded():
 	Manageruser.load_global()
 	Managernarrative.load_story()
+	# Crear estructura visual/lógica
+	_setup_grids()
+	_setup_task()
+	_setup_stack()
+	# Cargar datos
+	ManagerGrids.load_game()
+	if Managerorder.list_order.is_empty():
+		Managerorder.refill_orders()
+	await get_tree().process_frame
+	# reconstruir ordenes
+	contentscrollview.rebuild_orders()
+	# sincronizar ui
+	board.sync_ui()
+	inv.sync_inventory_ui()
 	
 '''Método que configura la grilla de MAIN e INVENTORY'''
 func _setup_grids() -> void:
-	await get_tree().process_frame
-	
 	# MAIN
 	var tipo_main = ManagerGrids.GridType.MAIN
-	var grid_main = Managergrids.get_grid(tipo_main)
+	var grid_main = ManagerGrids.get_grid(tipo_main)
 	
 	# INVENTORY
 	var tipo_inv = ManagerGrids.GridType.INVENTORY
-	var grid_inv = Managergrids.get_grid(tipo_inv)
+	var grid_inv = ManagerGrids.get_grid(tipo_inv)
 	
 	# Configurar referencias
 	board.set_inventory_button(button_inventory)
@@ -73,9 +79,13 @@ func _setup_grids() -> void:
 	inv.item_to_grid.connect(board.add_item_to_grid)
 	board.item_to_inventory.connect(inv.add_item_to_inventory)
 	
+	for slot in board.slots:
+		if ManagerConfig.world_config and ManagerConfig.world_config.bloqueo_parcial:
+			slot.icono_bloqueo = ManagerConfig.world_config.bloqueo_parcial
+	
 	# Poblar SOLO si están vacías
-	await Managergrids.populate_grid_from_config(tipo_main)
-	await Managergrids.populate_grid_from_config(tipo_inv)
+	await ManagerGrids.populate_grid_from_config(tipo_main)
+	await ManagerGrids.populate_grid_from_config(tipo_inv)
 	
 	# Sincronizar lo visual
 	board.sync_ui()
@@ -85,28 +95,17 @@ func _setup_grids() -> void:
 '''Método que configura las tareas'''
 func _setup_task():
 	contentscrollview.remove_element_to_grid.connect(board.delete_item_to_grid)
-	var tipo_main = ManagerGrids.GridType.MAIN
 	contentscrollview._on_grid_updated()
-	Managerorder.create_order(tipo_main)
+	contentscrollview.update_change_icon()
+
 	
 '''Método que configura el stack'''
 func _setup_stack():
-	print("stack antes: ", Managerstack.stack_items)
-	
-	if not Managerstack.is_stack_empty():
-		contentscrollview.update_change_icon()
-	else:
-		Managerstack.add_item_stack("pan3") # esto es de prueba
-		Managerstack.add_item_stack("cafe2")
-		Managerstack.add_item_stack("cafe1")
-		contentscrollview.update_change_icon()
-		
 	# Señales de grid a stack y de stack a contentscrollview
 	board.stack_complete.connect(contentscrollview.change_icon_stack)
 	contentscrollview.add_element_to_grid.connect(board.stack_add_item)
-	board.update_icon_stack.connect(contentscrollview.update_change_icon)
 	
 '''Método para ir a world'''
 func button_to_world():
-	get_tree().change_scene_to_file("res://UI/modalStory/StoryHub.tscn")
+	get_tree().change_scene_to_file("res://ui/modalStory/StoryHub.tscn")
 	

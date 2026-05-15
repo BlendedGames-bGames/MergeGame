@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="GridConfig" load_steps=9 format=3 uid="uid://ovlyj2ooim4m"]
+
+[ext_resource type="Script" uid="uid://dpjfhqpjc3pst" path="res://resource/grid/GridSlotConfig.gd" id="1_i3nrq"]
+[ext_resource type="Script" uid="uid://bfp8a5ngpgua8" path="res://resource/grid/GridConfig.gd" id="2_63ark"]
+
+[sub_resource type="Resource" id="Resource_i3nrq"]
+script = ExtResource("1_i3nrq")
+slot = 1
+id = "generator_pan1"
+bloqueado = false
+bloqueado_completo = false
+metadata/_custom_type_script = "uid://dpjfhqpjc3pst"
+
+[sub_resource type="Resource" id="Resource_63ark"]
+script = ExtResource("1_i3nrq")
+slot = 2
+id = "generator_cafe1"
+bloqueado = false
+bloqueado_completo = false
+metadata/_custom_type_script = "uid://dpjfhqpjc3pst"
+
+[sub_resource type="Resource" id="Resource_yfq3b"]
+script = ExtResource("1_i3nrq")
+slot = 5
+id = "generator_powerups1"
+bloqueado = false
+bloqueado_completo = false
+metadata/_custom_type_script = "uid://dpjfhqpjc3pst"
+
+[sub_resource type="Resource" id="Resource_ih543"]
+script = ExtResource("1_i3nrq")
+slot = 7
+id = "ldboxed_coin1"
+bloqueado = false
+bloqueado_completo = false
+metadata/_custom_type_script = "uid://dpjfhqpjc3pst"
+
+[sub_resource type="Resource" id="Resource_6dkba"]
+script = ExtResource("1_i3nrq")
+slot = 10
+id = "pan3"
+bloqueado = false
+bloqueado_completo = false
+metadata/_custom_type_script = "uid://dpjfhqpjc3pst"
+
+[sub_resource type="Resource" id="Resource_x8827"]
+script = ExtResource("1_i3nrq")
+slot = 13
+id = "pan1"
+bloqueado = true
+bloqueado_completo = false
+metadata/_custom_type_script = "uid://dpjfhqpjc3pst"
+
+[resource]
+script = ExtResource("2_63ark")
+grid_config = Array[ExtResource("1_i3nrq")]([SubResource("Resource_i3nrq"), SubResource("Resource_63ark"), SubResource("Resource_yfq3b"), SubResource("Resource_ih543"), SubResource("Resource_6dkba"), SubResource("Resource_x8827")])
+metadata/_custom_type_script = "uid://bfp8a5ngpgua8"
