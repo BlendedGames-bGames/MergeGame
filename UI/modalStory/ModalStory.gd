@@ -10,7 +10,6 @@ signal closed_modal()
 @onready var label_coin : Label = %LabelCoinScene
 @onready var slots: Array
 
-var apiStory : ApiStory
 var name_escena : String
 var recompensas : Array[String]
 var exp : float
@@ -18,46 +17,37 @@ var coin : float
 var story_id : int
 var scene_id : int
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
 	btn_start_story.pressed.connect(_on_story)
 	btn_closed_modal.pressed.connect(_closed_modal)
-	
 	slots = [
 		$MarginContainer/VBoxContainer/HBoxContainer/slot1,
 		$MarginContainer/VBoxContainer/HBoxContainer/slot2,
 		$MarginContainer/VBoxContainer/HBoxContainer/slot3
 	]
-	
-	apiStory = ApiStory.new()
-	add_child(apiStory)
-	apiStory.scene_dialogue_loaded.connect(_on_scene_dialogue)
+	ManagerApi.api_story.scene_dialogue_loaded.connect(_on_scene_dialogue)
 
 '''Método que recibe la información desde StoryHub'''
 func setup_modal(data: Dictionary):
+	print("rellenar la información del modal")
 	name_escena = data["scene_name"]
 	exp = data["exp"]
 	coin = data["coins_required"]
 	recompensas = data["rewards_id"]
 	story_id = int(data["story_id"])
 	scene_id = int(data["scene_id"])
-	
 	label_name_escena.text = name_escena
 	label_exp.text = str(exp)
 	label_coin.text = str(coin)
-	
 	# limpiar slots
 	for slot in slots:
 		slot.texture = null
 		slot.visible = false # Ocultamos por defecto
-	
 	# rellenar iconos
 	for i in range(recompensas.size()):
 		if i < slots.size():
 			_fill_slot(i, recompensas[i])
-	
-	print("setear modal")
+	btn_start_story.disabled = false
 	
 func _fill_slot(index: int, item_id: String) -> void:
 	var item_base = ManagerConfig.world_config.get_item_by_id(item_id)
@@ -73,19 +63,45 @@ func _on_story():
 		print("No cumples condiciones")
 	else:
 		if scene_id == -1:
-			print("buscar dialogo con story")
 			# Primera vez: pedir inicio con story_id
-			apiStory.get_start(story_id)
+			ManagerApi.api_story.get_start(story_id)
 		else:
-			print("buscar dialogo con scene")
 			# Continuar: pedir siguiente escena con scene_id
-			apiStory.get_next(scene_id)
+			ManagerApi.api_story.get_next(scene_id)
 
 func _on_scene_dialogue(data: Dictionary, ok: bool):
 	if ok:
 		Managernarrative.current_dialogue = data
 		get_tree().change_scene_to_file("res://ui/scene/UIScene.tscn")
-		
-		
 	else:
 		print("No hay datos de escena:", data)
+
+func show_loading():
+	# Mostrar un mensaje genérico de carga
+	label_name_escena.text = "Cargando..."
+	label_exp.text = ""
+	label_coin.text = ""
+	# Limpiar y ocultar slots de recompensas
+	for slot in slots:
+		slot.texture = null
+		slot.visible = false
+	# Deshabilitar el botón de inicio para evitar interacción
+	btn_start_story.disabled = true
+	
+func show_error():
+	label_name_escena.text = "Error al cargar la escena"
+	label_exp.text = ""
+	label_coin.text = ""
+	# Limpiar y ocultar slots de recompensas
+	for slot in slots:
+		slot.texture = null
+		slot.visible = false
+	# Deshabilitar el botón de inicio para evitar interacción
+	btn_start_story.disabled = true
+
+func hide_loading():
+	# Restaurar el estado normal del modal
+	btn_start_story.disabled = false
+	label_name_escena.text = ""
+	label_exp.text = ""
+	label_coin.text = ""

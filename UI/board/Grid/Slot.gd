@@ -54,7 +54,6 @@ func _process(_delta):
 		else:
 			update_cooldown_visual()
 		
-		
 '''Método que se dispara cuando se presiona'''
 func _on_button_down() -> void:
 	if is_slot_empty() or get_slot_bloqueo() != null:
@@ -66,7 +65,6 @@ func _on_button_down() -> void:
 	
 	original_icon_pos = icono_item.global_position
 	icono_item.z_index = 100
-	
 	
 '''Método que se dispara al soltar el ratón'''
 func _on_button_up() -> void:
@@ -100,7 +98,6 @@ func on_slot_clicked() -> void:
 	# en caso contrario se envia a la grilla
 	emit_signal("item_clicked", slot_item, self)
 			
-	
 '''Método para actualizar el dibujo de tiempo de los generadores'''
 func update_cooldown_visual() -> void:
 	#print(cooldown_bar.value)

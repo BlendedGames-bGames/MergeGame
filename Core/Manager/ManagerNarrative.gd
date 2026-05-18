@@ -7,7 +7,6 @@ var current_dialogue : Dictionary
 func load_story():
 	var world : WorldConfig = ManagerConfig.world_config
 	var filename = "user://savestory_world_%s.tres" % str(world.id_world)
-	
 	if FileAccess.file_exists(filename):
 		save_story_data = ResourceLoader.load(filename) as SaveStory
 		if save_story_data:

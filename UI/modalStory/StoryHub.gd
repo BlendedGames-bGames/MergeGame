@@ -4,7 +4,8 @@ class_name StoryHub
 signal update_modal(data: Dictionary)
 
 var panelstories_open : bool = false
-var apiStory : ApiStory
+var loading_story := false
+var cached_scene_info : Dictionary = {}
 
 @onready var area : ColorRect = $Area
 @onready var modal_story : PanelContainer = $PanelModalStory
@@ -20,64 +21,11 @@ func _ready() -> void:
 	btn_to_board.pressed.connect(_to_go_board)
 	btn_to_main.pressed.connect(_to_go_main)
 	modal_story.closed_modal.connect(_closed_panelstories)
-	apiStory = ApiStory.new()
-	add_child(apiStory)
-	apiStory.scene_data_loaded.connect(_on_scene_data)
-	apiStory.status_server.connect(check_status)	
+	
+	ManagerApi.api_story.scene_data_loaded.connect(_on_scene_data)
+	ManagerApi.api_story.status_server.connect(check_status)
 	update_modal.connect(modal_story.setup_modal)
-	
-	# llamar para ver el estado
-	apiStory.get_status_server()
-
-
-func check_status(ok: bool):
-	if ok:
-		label_status.text = "ESTADO: ACTIVO"
-	else:
-		label_status.text = "ESTADO: INACTIVO"
-
-func _closed_panelstories():
-	modal_story.visible = false
-	panelstories_open = false
-	area.visible = false
-
-func _open_panelstories():
-	if not panelstories_open:
-		modal_story.visible = true
-		area.visible = true
-		_setup_panelstories()
-	else:
-		modal_story.visible = false
-		area.visible = false
-		
-	panelstories_open = !panelstories_open
-	
-func _on_overlay_clicked(event):
-	if event is InputEventMouseButton and event.pressed:
-		_closed_panelstories()
-		
-func _to_go_board():
-		get_tree().change_scene_to_file("res://ui/board/UIBoard.tscn")
-		
-func _to_go_main():
-	get_tree().change_scene_to_file("res://ui/main/Main.tscn")
-
-'''Método para colocar la información de al escena'''
-func _setup_panelstories():
-	var save : SaveStory = Managernarrative.load_story()
-	if save.current_scene_id == -1:
-		# Primera vez: pedir inicio con story_id
-		apiStory.get_start_info(save.story_id)
-	else:
-		# Continuar: pedir siguiente escena con scene_id
-		apiStory.get_next_info(save.current_scene_id)
-	
-func _on_scene_data(data: Dictionary, ok: bool):
-	if ok:
-		_update_modal(data)
-	else:
-		print("No hay datos de escena:", data)
-		# Aquí hay que pasar un mensaje en el modal: "Fin de la historia" o "Historia no encontrada"
+	ManagerApi.api_story.get_status_server()
 	
 func _update_modal(scene_info: Dictionary):
 	if scene_info.is_empty():
@@ -106,4 +54,61 @@ func _update_modal(scene_info: Dictionary):
 		"scene_id": save.current_scene_id
 	}
 	emit_signal("update_modal", payload)
-	# recién guardo la histoeia cuando termine de obtener la recompensas
+	# recién guardo la histoia cuando termine de obtener la recompensas
+
+func check_status(ok: bool):
+	if ok:
+		label_status.text = "ESTADO: ACTIVO"
+	else:
+		label_status.text = "ESTADO: INACTIVO"
+
+func _on_scene_data(data: Dictionary, ok: bool):
+	loading_story = false
+	if not ok:
+		modal_story.show_error()
+		return
+	_update_modal(data)
+	cached_scene_info = data
+	_show_panel()
+
+func _open_panelstories():
+	if panelstories_open:
+		_closed_panelstories()
+		return
+	if not cached_scene_info.is_empty(): # Si ya hay información se muestra
+		_update_modal(cached_scene_info)
+		_show_panel()
+		return
+	if loading_story:
+		return
+	loading_story = true
+	modal_story.show_loading() # se muestra el modal con información nula
+	_show_panel()
+	var save = Managernarrative.load_story()
+	if save.current_scene_id == -1:
+		ManagerApi.api_story.get_start_info(save.story_id)
+	else:
+		ManagerApi.api_story.get_next_info(save.current_scene_id)
+
+func _closed_panelstories():
+	_hide_panel()
+	
+func _on_overlay_clicked(event):
+	if event is InputEventMouseButton and event.pressed:
+		_closed_panelstories()
+		
+func _to_go_board():
+		get_tree().change_scene_to_file("res://ui/board/UIBoard.tscn")
+		
+func _to_go_main():
+	get_tree().change_scene_to_file("res://ui/main/Main.tscn")
+	
+func _show_panel():
+	modal_story.visible = true
+	area.visible = true
+	panelstories_open = true
+
+func _hide_panel():
+	modal_story.visible = false
+	area.visible = false
+	panelstories_open = false

@@ -19,8 +19,8 @@
 [ext_resource type="Resource" uid="uid://dodah7aw3e2t0" path="res://World/World2/resources/itembase/cafe/cafe8.tres" id="11_l37gr"]
 [ext_resource type="Resource" uid="uid://bipuav5n07bwi" path="res://World/World2/resources/generator/generator-cafe1.tres" id="12_t2ulp"]
 [ext_resource type="Texture2D" uid="uid://dedg476ip1t5e" path="res://World/World1/assets/items/generador3.png" id="14_usq2r"]
-[ext_resource type="Texture2D" uid="uid://dme24dth5yue8" path="res://World/World2/assets/characters/chico01.png" id="18_cafwo"]
-[ext_resource type="Texture2D" uid="uid://1xrhjybbmwi4" path="res://World/World2/assets/characters/chico02.png" id="19_k4kpy"]
+[ext_resource type="Texture2D" uid="uid://dme24dth5yue8" path="res://World/World2/assets/characters/Oliver.png" id="18_cafwo"]
+[ext_resource type="Texture2D" uid="uid://1xrhjybbmwi4" path="res://World/World2/assets/characters/Maestro Arlo.png" id="19_k4kpy"]
 [ext_resource type="Resource" uid="uid://bky5qf38uswgh" path="res://World/World2/reward_config2.tres" id="20_usq2r"]
 [ext_resource type="Texture2D" uid="uid://cyhy44li470l2" path="res://World/World2/assets/other/slot96x96.png" id="21_4utsb"]
 
@@ -62,6 +62,6 @@ texture_slot = ExtResource("21_4utsb")
 bloqueo_parcial = ExtResource("2_usq2r")
 bloqueo_completo = ExtResource("1_l37gr")
 list_characters = Array[ExtResource("4_oceef")]([SubResource("Resource_pso7s"), SubResource("Resource_xnktq")])
-story_id = 5
+story_id = 1
 reward_config = ExtResource("20_usq2r")
 metadata/_custom_type_script = "uid://qdj4rkdhgmqj"

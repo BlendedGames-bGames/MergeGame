@@ -37,6 +37,7 @@ texture = ExtResource("1_da6qg")
 expand_mode = 2
 
 [node name="LabelLevel" type="Label" parent="PanelContainer/MarginContainer/HBoxContainer/TextureLevel"]
+unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -99,3 +100,24 @@ text = "0"
 unique_name_in_owner = true
 layout_mode = 2
 icon = ExtResource("4_i1phh")
+
+[node name="LabelAvisoExp" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 323.0
+offset_top = 160.0
+offset_right = 404.0
+offset_bottom = 201.0
+theme_override_font_sizes/font_size = 28
+horizontal_alignment = 1
+
+[node name="LabelAvisoLevel" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 0
+offset_left = 218.0
+offset_top = 116.0
+offset_right = 509.0
+offset_bottom = 157.0
+horizontal_alignment = 1

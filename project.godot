@@ -38,6 +38,7 @@ Managerorder="*res://core/manager/ManagerOrder.gd"
 ManagerConfig="*res://core/manager/ManagerConfig.gd"
 ManagerGrids="*res://core/manager/ManagerGrids.gd"
 ManagerStack="*res://core/manager/ManagerStack.gd"
+ManagerApi="*res://core/manager/ManagerApi.gd"
 
 [display]
 
@@ -65,6 +66,13 @@ folder_colors={
 [gui]
 
 theme/custom="uid://dx0p3536exi6y"
+
+[input]
+
+inpu={
+"deadzone": 0.2,
+"events": []
+}
 
 [input_devices]
 

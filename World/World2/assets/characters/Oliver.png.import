@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://1xrhjybbmwi4"
-path="res://.godot/imported/chico02.png-46043b74d383e3dfc2a0a9fe09572355.ctex"
+uid="uid://dme24dth5yue8"
+path="res://.godot/imported/Oliver.png-e822310d87dd344ad5d739af29213e79.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World2/assets/characters/chico02.png"
-dest_files=["res://.godot/imported/chico02.png-46043b74d383e3dfc2a0a9fe09572355.ctex"]
+source_file="res://World/World2/assets/characters/Oliver.png"
+dest_files=["res://.godot/imported/Oliver.png-e822310d87dd344ad5d739af29213e79.ctex"]
 
 [params]
 

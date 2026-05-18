@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dme24dth5yue8"
-path="res://.godot/imported/chico01.png-97caff90dee06a458ea925a8ba1d8404.ctex"
+uid="uid://1xrhjybbmwi4"
+path="res://.godot/imported/Maestro Arlo.png-9ed97d8558e7ba63aa12516b5da61aea.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World2/assets/characters/chico01.png"
-dest_files=["res://.godot/imported/chico01.png-97caff90dee06a458ea925a8ba1d8404.ctex"]
+source_file="res://World/World2/assets/characters/Maestro Arlo.png"
+dest_files=["res://.godot/imported/Maestro Arlo.png-9ed97d8558e7ba63aa12516b5da61aea.ctex"]
 
 [params]
 

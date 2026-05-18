@@ -27,16 +27,19 @@ var coin : float = 0.0:
 
 var exp : float = 0.0:
 	set(value):
+		var delta = value - exp # experiencia que subio
 		exp = value
-		exp_changed.emit(exp)
+		exp_changed.emit(delta)
 
 var level : int = 1:
 	set(value):
-		level = value
-		level_up.emit(level)
+		if value != level: # solo si cambia
+			level = value
+			level_up.emit(level)
+		else:
+			level = value
 
 func _ready():
-	# En Autoloads, _ready se ejecuta al arrancar el juego
 	load_global()
 	initialize()
 
@@ -98,7 +101,7 @@ func _check_level_up():
 		required = _exp_required_for_next_level()
 
 func _exp_required_for_next_level() -> float:
-	return 100.0 + (level - 1) * 50.0
+	return 100.0 + (level - 1) * 50.0 
 
 # --- HELPERS DE TIEMPO PARA UI ---
 

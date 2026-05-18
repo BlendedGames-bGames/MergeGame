@@ -16,6 +16,7 @@ var gridLogic := GridLogic.new()
 
 # Referencias a otros nodos
 @export var gridContainer : GridContainer # contenedor de Slot's de UI
+@onready var label_aviso: Label = %LabelAviso
 var inventory_button: Control
 
 func _ready() -> void: 
@@ -99,6 +100,7 @@ func get_item_to_grid(id : String):
 '''Método para enviar un item de la pila stack a grid'''
 func stack_add_item(id_item : String):
 	if gridItems.is_full():
+		_show_grid_full_message()
 		emit_signal("stack_complete", false)
 		return
 	
@@ -208,7 +210,7 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 '''Método para añadir un item'''
 func add_item_to_grid(item: ItemBase, slot: Slot, bloqueo: bool, is_generated: bool) -> void:
 	if gridItems.is_full():
-		pass
+		_show_grid_full_message()
 
 	if gridItems.is_full() and not is_generated:
 		ManagerStack.add_item_stack(item.get_item_id()) # el item es de stack
@@ -282,15 +284,32 @@ func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:
 		# Caso normal: cambiar selección, se limpia referencia anterior para colocar la nueva
 		if selected_slot != null:
 			selected_slot.set_selected(false)
-			
+	
 		selected_slot = slot
 		selected_slot.set_selected(true)
 		selected_slot.play_select_feedback()
 		
-	
 	# emitir señal con el item
 	if item != null:
 		emit_signal("item_selected", item, slot)
 	else:
 		emit_signal("item_selected", null, null)
 		
+func _show_grid_full_message():
+	label_aviso.text = "¡La grilla está llena!"
+	label_aviso.visible = true
+	label_aviso.modulate.a = 1.0
+	label_aviso.position.y = 200  # posición inicial
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_OUT)
+	# Animación de salto hacia arriba
+	tween.tween_property(label_aviso, "position:y", 160, 0.4)
+	# Espera un poco arriba
+	tween.tween_interval(0.8)
+	# Fade out mientras baja un poco
+	tween.tween_property(label_aviso, "modulate:a", 0.0, 0.6)
+	tween.tween_property(label_aviso, "position:y", 180, 0.6)
+	tween.finished.connect(func():
+		label_aviso.visible = false
+	)

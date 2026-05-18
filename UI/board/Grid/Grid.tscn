@@ -214,3 +214,12 @@ layout_mode = 2
 
 [node name="UISlot63" parent="MarginContainer/GridContainer" instance=ExtResource("2_p1wbd")]
 layout_mode = 2
+
+[node name="LabelAviso" type="Label" parent="."]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.933326, 4.81308e-06, 9.62615e-07, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 48
