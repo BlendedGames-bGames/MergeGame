@@ -56,7 +56,6 @@ folder_colors={
 "res://core/": "gray",
 "res://items/": "teal",
 "res://resource/": "orange",
-"res://resource/stories/": "orange",
 "res://system/": "blue",
 "res://system/Helpers/": "blue",
 "res://ui/": "pink",

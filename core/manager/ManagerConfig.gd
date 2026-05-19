@@ -8,10 +8,16 @@ var world_config: WorldConfig = null
 
 '''Método para cargar los datos de config'''
 func load_world(path: String) -> void:
-	world_config = load(path)
+	if path.ends_with(".json"):
+		var loader = WorldConfigLoader.new()
+		world_config = loader.load_world(path)
+	else:
+		world_config = load(path)
+		
 	if world_config == null:
 		push_error("No se pudo cargar WorldConfig: " + path)
 		return
+		
 	ManagerGrids.reset_grids()
 	emit_signal("world_loaded")
 

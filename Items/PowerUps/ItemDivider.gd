@@ -2,7 +2,7 @@
 extends ItemModifier
 class_name ItemDivider
 
-@export var pieces: int = 3
+@export var pieces: int = 3 # piezas de menor nivel que se dividen
 
 func apply_to(item: ItemBase):
 	

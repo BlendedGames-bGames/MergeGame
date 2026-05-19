@@ -1,26 +1,55 @@
 extends Node
 class_name Config
 
-# Carpetas de mundos
-var world_1_dir: String = "res://World/World1/"
-var world_2_dir: String = "res://World/World2/"
+var list_worlds: Array = []
+var current_world_res: String = ""
+var current_world_dir: String = ""
+var current_characters_dir: String = ""
+var current_backgrounds_dir: String = ""
 
-# Recursos de mundos (.tres)
-var world_1_res: String = world_1_dir + "world_1.tres"
-var world_2_res: String = world_2_dir + "world_2.tres"
+func _ready():
+	_scan_worlds()
 
-# Save global
-var save_global: String = "user://savegame_global.tres"
+func _scan_worlds():
+	var root_path = "res://World/"
+	var dir = DirAccess.open(root_path)
+	if dir == null:
+		push_error("No se pudo abrir carpeta de mundos")
+		return
 
-# Mundo actual cargado
-var current_world_res: String = world_1_res
-var current_world_dir: String = world_1_dir
+	dir.list_dir_begin()
+	var folder_name = dir.get_next()
+	while folder_name != "":
+		print("folder_name: ", folder_name)
+		if dir.current_is_dir() and not folder_name.begins_with("."):
+			var world_dir = root_path + folder_name + "/"
+			var world_entry: Dictionary = {"dir": world_dir}
+			# Buscar archivo RAÍX .tres o .json
+			var tres_path = world_dir + folder_name.to_lower() + ".tres"
+			var json_path = world_dir + folder_name.to_lower() + ".json"
+			if FileAccess.file_exists(tres_path):
+				print("existe .tres: ", tres_path )
+				world_entry["res"] = tres_path
+			elif FileAccess.file_exists(json_path):
+				print("existe .json: ", json_path)
+				world_entry["json"] = json_path
+				world_entry["type"] = "json"
+				
+			# Rutas de assets
+			world_entry["characters"] = world_dir + "assets/characters/"
+			world_entry["backgrounds"] = world_dir + "assets/background/"
 
-# Lista de mundos
-var list_worlds : Array = [
-	{"dir": world_1_dir, "res": world_1_res},
-	{"dir": world_2_dir, "res": world_2_res}
-]
+			list_worlds.append(world_entry)
+		folder_name = dir.get_next()
+	dir.list_dir_end()
+
+	# Elegir el primero como mundo actual por defecto
+	if list_worlds.size() > 0:
+		var first = list_worlds[0]
+		current_world_res = first.get("res", first.get("json", ""))
+		current_world_dir = first["dir"]
+		current_characters_dir = first["characters"]
+		current_backgrounds_dir = first["backgrounds"]
 
 # URL de donde se obtiene el dialogo
 var baseUrl = "https://modulonarrativa.onrender.com"

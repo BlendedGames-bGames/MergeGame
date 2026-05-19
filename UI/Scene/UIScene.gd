@@ -7,8 +7,8 @@ class_name UIScene
 @onready var btn_next : Button = %ButtonNextDialogue
 @onready var anim_player: AnimationPlayer = $UI/AnimationPlayer
 
-var ruta_characters = config.current_world_dir + "/assets/characters/"
-var ruta_backgrounds = config.current_world_dir + "/assets/background/"
+var ruta_characters = config.current_characters_dir
+var ruta_backgrounds = config.current_backgrounds_dir
 
 enum DialogueState {
 	START,        # Preparando escena (background inicial, etc.)
