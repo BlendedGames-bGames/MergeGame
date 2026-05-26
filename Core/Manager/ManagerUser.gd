@@ -14,51 +14,143 @@ signal exp_changed(new_exp)
 
 var next_energy_time : float = 0.0 
 var initialized := false
+var batch_start_energy := 0.0
 
-var energy : float = 100.0:
-	set(value):
-		energy = clamp(value, 0, max_energy)
-		energy_changed.emit(energy)
+'''
+Para evitar sufrir por cada linea de energia usada, las agrupo antes de guardarlas en sensor logger
+'''
+var pending_energy := 0.0
+var pending_actions := 0
 
-var coin : float = 0.0:
-	set(value):
-		coin = max(0, value) # Evita dinero negativo
-		coin_changed.emit(coin)
+var batch_start_time := ""
+var last_event_time := ""
 
-var exp : float = 0.0:
+const LOG_INTERVAL := 60.0
+var log_timer := 0.0
+
+# Energía regenerada (limitada a max_energy)
+var _energy_base : float = 100.0
+
+var energy_base : float:
+	get:
+		return _energy_base
 	set(value):
-		var delta = value - exp # experiencia que subio
-		exp = value
+		_energy_base = clamp(value, 0, max_energy)
+		energy_changed.emit(get_total_energy())
+
+# Energía extra (regalos, boosters, recompensas)
+var _energy_bonus : float = 0.0
+
+var energy_bonus : float:
+	get:
+		return _energy_bonus
+	set(value):
+		_energy_bonus = max(0, value)
+		energy_changed.emit(get_total_energy())
+
+var _coin : float = 0.0
+
+var coin : float:
+	get:
+		return _coin
+	set(value):
+		_coin = max(0, value) # no se permite dinero negativo
+		coin_changed.emit(_coin)
+
+var _exp : float = 0.0
+
+var exp : float:
+	get:
+		return _exp
+	set(value):
+		var delta = value - _exp # exp que subio
+		_exp = value
 		exp_changed.emit(delta)
 
-var level : int = 1:
+var _level : int = 1
+
+var level : int:
+	get:
+		return _level
 	set(value):
-		if value != level: # solo si cambia
-			level = value
-			level_up.emit(level)
+		if value != _level: # solo si cambia se emite señal
+			_level = value
+			level_up.emit(_level)
 		else:
-			level = value
+			_level = value
 
 func _ready():
 	load_global()
 	initialize()
+	ManagerSession.app_paused.connect(_flush_energy_log)
+	ManagerSession.app_exit_detected.connect(_flush_energy_log)
+	var timer := Timer.new()
+	timer.wait_time = LOG_INTERVAL
+	timer.autostart = true
+	timer.one_shot = false
+
+	add_child(timer)
+	timer.timeout.connect(_on_log_timeout)
+	
+	
+func _process(delta):
+	if not ManagerSession.is_logged_in:
+		return
+	if not ManagerSession.is_running:
+		return
+	log_timer += delta
+	if log_timer >= LOG_INTERVAL:
+		log_timer = 0
+		_flush_energy_log()
 
 func initialize():
 	if initialized: return
 	initialized = true
 	_update_energy()
 
-func add_energy(amount: float):
+func add_energy(amount: float, from_gift := false):
 	_update_energy()
-	energy += amount
+	if from_gift:
+		energy_bonus += amount
+	else:
+		energy_base += amount
 
 func subtract_energy(amount: float):
 	_update_energy()
-	var was_full = energy >= max_energy
-	energy -= amount
+	var initial_total = get_total_energy()
+	var total = initial_total
+	if amount > total:
+		amount = total
+	var requested_amount = amount
 	
-	if was_full and energy < max_energy:
-		next_energy_time = Time.get_unix_time_from_system() + ENERGY_RECOVERY_TIME
+	# primero se descuenta bonus
+	if energy_bonus > 0:
+		var used_bonus = min(amount, energy_bonus)
+		energy_bonus -= used_bonus
+		amount -= used_bonus
+		
+	# luego base
+	if amount > 0:
+		var was_full = energy_base >= max_energy
+		energy_base -= amount
+		
+		if was_full and energy_base < max_energy:
+			next_energy_time = Time.get_unix_time_from_system() + ENERGY_RECOVERY_TIME
+			
+	var final_total = get_total_energy()
+	var real_spent = initial_total - final_total
+	
+	if real_spent <= 0:
+		return
+
+	if ManagerSession.is_logged_in and ManagerSession.is_running:
+		# iniciar lote
+		if pending_energy <= 0:
+			batch_start_time = Time.get_datetime_string_from_system()
+			batch_start_energy = initial_total
+		pending_energy += real_spent
+		pending_actions += 1
+		last_event_time = Time.get_datetime_string_from_system()
 
 func add_coin(amount: float):
 	coin += amount
@@ -71,14 +163,22 @@ func add_exp(amount: float):
 	_check_level_up()
 
 # --- LÓGICA INTERNA ---
+func get_total_energy() -> float:
+	return energy_base + energy_bonus
+	
 func _update_energy():
+	# Si el total de energía ya es 100 o más, no regenerar
+	if get_total_energy() >= max_energy:
+		next_energy_time = 0
+		return
+		
 	var now = Time.get_unix_time_from_system()
 	
 	# Protección contra saltos de tiempo (hackers o errores de sistema)
 	if next_energy_time > now + 86400: 
 		next_energy_time = now + ENERGY_RECOVERY_TIME
 	
-	if energy >= max_energy:
+	if energy_base >= max_energy:
 		next_energy_time = 0
 		return
 	
@@ -90,7 +190,7 @@ func _update_energy():
 		var elapsed = now - next_energy_time
 		var ticks = 1 + int(elapsed / ENERGY_RECOVERY_TIME)
 		
-		energy += ticks * ENERGY_RECOVERY # El setter clampeará a max_energy
+		energy_base += ticks * ENERGY_RECOVERY # El setter clampeará a max_energy
 		next_energy_time += ticks * ENERGY_RECOVERY_TIME
 
 func _check_level_up():
@@ -107,7 +207,7 @@ func _exp_required_for_next_level() -> float:
 
 func time_to_next_energy() -> int:
 	_update_energy()
-	if energy >= max_energy: return 0
+	if energy_base >= max_energy: return 0
 	return int(max(0, next_energy_time - Time.get_unix_time_from_system()))
 
 # --- SISTEMA DE GUARDADO ---
@@ -115,7 +215,8 @@ func time_to_next_energy() -> int:
 func save_global():
 	var save := SaveGlobal.new()
 	save.user_level = level
-	save.user_energy = energy
+	save.user_energy_base = energy_base
+	save.user_energy_bonus = energy_bonus
 	save.user_coin = coin
 	save.user_exp = exp
 	save.user_next_energy_time = int(next_energy_time)
@@ -127,17 +228,82 @@ func load_global():
 	var save = load("user://savegame_global.tres") as SaveGlobal
 	
 	if not save:
-		energy = 100.0
+		energy_base = 100.0
+		energy_bonus = 0.0
 		coin = 0.0
 		level = 1
 		next_energy_time = 0.0
 		return
 		
 	level = save.user_level
-	energy = save.user_energy
+	energy_base = save.user_energy_base
+	energy_bonus = save.user_energy_bonus
 	coin = save.user_coin
 	exp = save.user_exp
 	# Usar @default si el valor del save es inválido
 	next_energy_time = float(save.user_next_energy_time) if save.user_next_energy_time else 0.0
 	
 	_update_energy()
+
+# --- ESCRIBIR USO DE ENERGIA ---
+func _write_log(message: String):
+	var date_str = Time.get_date_string_from_system()
+	var dir_path = "user://logs"
+	var file_path = "%s/logs_%s.txt" % [dir_path, date_str]
+
+	# Crear carpeta si no existe
+	var dir = DirAccess.open("user://")
+	if not dir.dir_exists("logs"):
+		dir.make_dir("logs")
+
+	# Abrir archivo
+	var file = FileAccess.open(file_path, FileAccess.READ_WRITE)
+
+	# Si no existe, crear
+	if file == null:
+		file = FileAccess.open(file_path, FileAccess.WRITE)
+
+	if file:
+		file.seek_end()
+		var timestamp = Time.get_datetime_string_from_system()
+		file.store_line("[%s] %s" % [timestamp, message])
+		file.close()
+
+func _flush_energy_log():
+
+	if pending_energy <= 0:
+		return
+
+	var final_energy = get_total_energy()
+
+	var message = (
+		"Uso acumulado de energía | "
+		+ "Desde: %s | "
+		+ "Hasta: %s | "
+		+ "Acciones: %s | "
+		+ "Energía usada: %s | "
+		+ "Energía inicial: %s | "
+		+ "Energía final: %s"
+	) % [
+		batch_start_time,
+		last_event_time,
+		pending_actions,
+		pending_energy,
+		batch_start_energy,
+		final_energy
+	]
+
+	_write_log(message)
+
+	pending_energy = 0
+	pending_actions = 0
+	batch_start_time = ""
+	last_event_time = ""
+	batch_start_energy = 0.0
+
+func _on_log_timeout():
+	if not ManagerSession.is_logged_in:
+		return
+	if not ManagerSession.is_running:
+		return
+	_flush_energy_log()

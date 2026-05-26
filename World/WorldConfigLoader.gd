@@ -23,7 +23,17 @@ func load_world(path: String) -> WorldConfig:
 	world.grid_inventory_ancho = data.get("grid_inventory_ancho", 5)
 	world.grid_inventory_largo = data.get("grid_inventory_largo", 4)
 	
-	var store = data.get("store", "")
+	# Crear la tienda
+	world.store_lsg = Store.new()
+	world.store_lsg.list_store = []
+
+	for store_dict in data.get("store", []):
+		var s_item := StoreItem.new()
+		s_item.id = store_dict.get("id", "")
+		s_item.dimension_id = store_dict.get("dimension_id", 0)
+		s_item.cost = store_dict.get("cost", 0)
+		s_item.modifiable_mechanic_videogame_id = store_dict.get("modifiable_mechanic_videogame_id", -1)
+		world.store_lsg.list_store.append(s_item)
 
 	# Texturas principales
 	var tex_world_path = data.get("texture_world", "")
@@ -31,7 +41,6 @@ func load_world(path: String) -> WorldConfig:
 		world.texture_world = load(tex_world_path)
 		
 	var tex_slot_path = data.get("texture_slot", "")
-	print("Cargando textura: ", tex_slot_path)
 	if tex_slot_path != "":
 		world.texture_slot = load(tex_slot_path)
 		
@@ -60,7 +69,6 @@ func load_world(path: String) -> WorldConfig:
 		char.rarity = char_dict.get("rarity", 1)
 		var portrait_path = char_dict.get("portrait", "")
 		if portrait_path != "": # ruta de la imagen
-			print("path personaje: ", portrait_path)
 			char.portrait = load(portrait_path)
 		world.list_characters.append(char)
 
@@ -149,7 +157,7 @@ func _create_item(item_dict: Dictionary) -> ItemBase:
 	# Asignar propiedades comunes
 	item.item_id = item_dict.get("item_id", "")
 	item.nombre = item_dict.get("nombre", "")
-	item.tipo = tipo
+	item.tipo = item_dict.get("tipo", "")
 	item.nivel = item_dict.get("nivel", 1)
 	item.descripcion = item_dict.get("descripcion", "")
 	item.precio = item_dict.get("precio", 0)

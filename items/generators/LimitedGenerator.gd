@@ -16,7 +16,7 @@ func initialize_runtime() -> void:
 
 '''Método que verifica si se puede generar'''
 func can_generate() -> bool: 
-	return uses_current > 0 and Manageruser.energy > 0
+	return uses_current > 0 and Manageruser.get_total_energy() > 0
 
 '''Método para generar items'''
 func generate_item() -> ItemBase:

@@ -9,6 +9,12 @@ class_name Header
 @onready var label_aviso_exp : Label = %LabelAvisoExp
 @onready var label_aviso_level : Label = %LabelAvisoLevel
 
+@onready var canvas = $".."
+
+@onready var logger_instance : Control = $LoggerLSG
+var store_scene = load("res://core/LSG/LoggerLSG.tscn")
+var open_lsg : bool = false
+
 func _ready() -> void:
 	# Conexión de señales 
 	if Manageruser:
@@ -18,7 +24,7 @@ func _ready() -> void:
 		Manageruser.exp_changed.connect(_on_exp_changed)
 		
 		# Inicialización manual
-		_on_energy_changed(Manageruser.energy)
+		_on_energy_changed(Manageruser.get_total_energy())
 		_on_coin_changed(Manageruser.coin)
 		label_level.text = "Lv " + str(Manageruser.level)
 	
@@ -28,7 +34,8 @@ func _process(_delta: float) -> void:
 	_update_energy_countdown()
 
 func _on_energy_changed(new_value: float) -> void:
-	label_energy.text = str(int(new_value))
+	# Mostrar directamente el total (base + bonus)
+	label_energy.text = str(int(Manageruser.get_total_energy()))
 	var tween = create_tween()
 	tween.tween_property(label_energy, "scale", Vector2(1.2, 1.2), 0.1)
 	tween.tween_property(label_energy, "scale", Vector2(1.0, 1.0), 0.1)
@@ -85,8 +92,10 @@ func _on_exp_changed(delta: float) -> void:
 func _update_energy_countdown() -> void:
 	var remaining_s = Manageruser.time_to_next_energy()
 	if remaining_s <= 0:
+		label_energy_time.visible = false
 		label_energy_time.text = "00:00"
 	else:
+		label_energy_time.visible = true
 		label_energy_time.text = _format_time(remaining_s)
 
 func _format_time(seconds: int) -> String:
@@ -95,6 +104,11 @@ func _format_time(seconds: int) -> String:
 	return "%02d:%02d" % [m, s]
 
 func _on_open_profile() -> void:
-	# Aquí llamarías a tu LoginModal o la lógica de NUBIA/LSG
-	print("Abriendo perfil...")
-	Manageruser.subtract_energy(10)
+	if open_lsg == false:
+		logger_instance.visible = true
+	else:
+		_on_close_profile()
+	open_lsg = !open_lsg
+	
+func _on_close_profile() -> void:
+	logger_instance.visible = false

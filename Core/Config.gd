@@ -31,8 +31,8 @@ func _scan_worlds():
 			var tres_path = world_dir + base_name + ".tres"
 			var json_path = world_dir + base_name + ".json"
 			
-			print("Buscando archivo raíz en: ", tres_path, " y ", json_path)
-			print("Buscando archivo raíz en: ", tres_path, " -> existe? ", FileAccess.file_exists(tres_path))
+			#print("Buscando archivo raíz en: ", tres_path, " y ", json_path)
+			#print("Buscando archivo raíz en: ", tres_path, " -> existe? ", FileAccess.file_exists(tres_path))
 			
 			if FileAccess.file_exists(tres_path):
 				print("Mundo encontrado (.tres): ", tres_path)

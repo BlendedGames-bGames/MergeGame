@@ -28,7 +28,7 @@ func update_state_from_time():
 
 func can_generate() -> bool:
 	update_state_from_time()
-	return uses_current > 0 and Manageruser.energy > 0
+	return uses_current > 0 and Manageruser.get_total_energy() > 0
 
 func get_remaining_cooldown() -> float:
 	update_state_from_time()

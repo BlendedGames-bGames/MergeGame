@@ -290,10 +290,24 @@ func _resolve_slot(slot: Slot, is_generated: bool) -> int:
 func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:
 	# Caso: ya estaba seleccionado y se vuelve a hacer click
 	if selected_slot == slot:
+		print("Se selecciona y se vuelve a hacer click tipo: ", item.get_item_tipo())
 		if item.is_item_generator() or item is LimitedGenerator:
 			# intentar generar directamente
 			add_item_to_grid(item, slot, false, true)
 			return
+			
+		# los objetos de tipo energia suman energía
+		if item != null and item.get_item_tipo() == "energy":
+			print("Cayo un objeto energy")
+			Manageruser.add_energy(item.precio, true)
+			Manageruser.save_global()
+			
+			# se podría hacer efecto de aumento de energia aqui
+			delete_item_to_grid(item.slot_index)
+			return
+		else:
+			print("No es del tipo energy")
+			
 	else:
 		# Caso normal: cambiar selección, se limpia referencia anterior para colocar la nueva
 		if selected_slot != null:

@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3 uid="uid://60533x1ru0ge"]
+
+[ext_resource type="Texture2D" uid="uid://dylc0mkxa5clb" path="res://assets/circulo96x97.png" id="1_3iwrd"]
+
+[node name="OptionItem" type="Button"]
+custom_minimum_size = Vector2(250, 80)
+offset_right = 158.0
+offset_bottom = 72.0
+theme_override_constants/h_separation = 20
+theme_override_constants/icon_max_width = 64
+text = "NOMBRE DEL ITEM
+DIMENSIÓN: FÍSICA
+PUNTOS: 5"
+icon = ExtResource("1_3iwrd")
+alignment = 0

@@ -12,6 +12,39 @@
 	"bloqueo_completo": "res://World/World2/assets/other/caja_bloqueo.png",
 	"items": [
 		{
+			"item_id": "energy1",
+			"nombre": "energia I",
+			"tipo": "energy",
+			"nivel": 1,
+			"descripcion": "Una capsula de energia.",
+			"icono": "res://World/World2/assets/items/energy.png",
+			"is_fusion": true,
+			"precio": 100,
+			"bloqueado": false,
+			"bloqueado_completo": false,
+			"slot_index": -1
+		},
+		{
+			"item_id": "energia_100",
+			"nombre": "Caja de energía",
+			"tipo": "energia",
+			"item_tipo": "limited_generator",
+			"generator_data": {
+				"uses_max": 1,
+				"items": [
+					{"id": "energy1", "prob": 1},
+				]
+			},
+			"nivel": 1,
+			"descripcion": "Un solo item, +100 de energía.",
+			"icono": "res://World/World2/assets/items/item_energy.png",
+			"is_fusion": false,
+			"precio": 0,
+			"bloqueado": false,
+			"bloqueado_completo": false,
+			"slot_index": -1
+		},
+		{
 			"item_id": "cafe1",
 			"nombre": "granos de café",
 			"tipo": "cafe",
@@ -138,9 +171,19 @@
 			{"slot": 16, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
 			{"slot": 22, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
 			{"slot": 27, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
+			{"slot": 32, "id": "energy1", "bloqueado": false, "bloqueado_completo": false},
+			{"slot": 37, "id": "energia_100", "bloqueado": false, "bloqueado_completo": false},
 		]
 	},
 	"grid_inventory_layout": {
 		"grid_config": []
-	}
+	},
+	"store": [
+		{
+			"id": "energia_100",
+			"dimension_id": 2,
+			"cost": 5,
+			"modifiable_mechanic_videogame_id": 34
+		}
+	]
 }
