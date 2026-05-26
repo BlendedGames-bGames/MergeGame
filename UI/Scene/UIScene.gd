@@ -2,122 +2,207 @@ extends Node2D
 class_name UIScene
 
 @onready var label_dialogue : Label = %LabelTextDialogue
+@onready var label_name_character : Label = %LabelCharacterName
 @onready var texture_character : TextureRect = %TextureCharacterScene
 @onready var texture_background : TextureRect = %TextureBackgroundScene
 @onready var btn_next : Button = %ButtonNextDialogue
 @onready var anim_player: AnimationPlayer = $UI/AnimationPlayer
+@onready var continue_icon = %ContinueIcon
+@onready var container_text : Control = $UI/CanvasLayerSceneWorld/Control/ContainerDialogue
 
 var ruta_characters = config.current_characters_dir
 var ruta_backgrounds = config.current_backgrounds_dir
 
+# para salto de texto
+var is_typing := false
+var full_text := ""
+
+# controlar avance
+var can_advance := true
+var is_transitioning := false
+
+var current_background := ""
+var current_character_texture := ""
+var character_original_pos : Vector2
+
 enum DialogueState {
-	START,        # Preparando escena (background inicial, etc.)
-	DIALOGUE,     # Mostrando beats uno por uno
-	TRANSITION   # Cambiando fondo o preparando cierre
+	START,
+	DIALOGUE,
+	TRANSITION
 }
 
 var state : DialogueState = DialogueState.START
 var beats : Array = []
 var current_index : int = 0
-var can_advance := true
+
+enum InputPhase {
+	TYPING,
+	WAITING,
+	ADVANCING
+}
+
+var input_phase : InputPhase = InputPhase.TYPING
 
 func _ready():
 	label_dialogue.autowrap_mode = TextServer.AUTOWRAP_WORD
-	if Managernarrative.save_story_data and Managernarrative.current_dialogue:
+	character_original_pos = texture_character.position
+	continue_icon.visible = false
+	
+	var tween = create_tween().set_loops()
+
+	tween.tween_property(
+		continue_icon,
+		"modulate:a",
+		0.2,
+		0.6
+	)
+
+	tween.tween_property(
+		continue_icon,
+		"modulate:a",
+		1.0,
+		0.6
+	)
+	
+	if Managernarrative.save_story_data and Managernarrative.current_dialogue: # si llega dialogo
 		var dialogue = Managernarrative.current_dialogue
 		if typeof(dialogue) == TYPE_DICTIONARY and dialogue.has("dialogue"):
 			var dlg = dialogue["dialogue"]
 			if typeof(dlg) == TYPE_ARRAY:
 				beats = dlg
 				state = DialogueState.DIALOGUE
-				_show_current()
+				await _show_current()
 			elif typeof(dlg) == TYPE_DICTIONARY and dlg.has("beats"):
 				beats = dlg["beats"]
 				state = DialogueState.DIALOGUE
-				_show_current()
+				await _show_current()
 			else:
 				push_warning("Dialogue no tiene beats válidos")
 		else:
 			push_warning("Dialogue no es un diccionario válido")
 
-
 func _input(event: InputEvent) -> void:
-	if not can_advance:
+	if input_phase == InputPhase.ADVANCING or not is_instance_valid(self):
 		return
-
-	if state not in [DialogueState.DIALOGUE, DialogueState.TRANSITION]:
-		return
-
+		
 	var advance := false
-
-	if event is InputEventKey:
-		if event.is_action_pressed("ui_accept") and not event.echo:
-			advance = true
-
-	elif event is InputEventMouseButton:
-		if event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			advance = true
-
-	elif event is InputEventScreenTouch:
-		if event.pressed:
-			advance = true
-
-	if advance:
-		can_advance = false
-		_on_next()
-
-		# Si la escena cambió/destruyó, salir
-		if not is_inside_tree():
+	if event is InputEventKey and event.is_action_pressed("ui_accept") and not event.echo:
+		advance = true
+	elif event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
+		advance = true
+	elif event is InputEventScreenTouch and event.pressed:
+		advance = true
+		
+	if not advance:
+		return
+		
+	match input_phase:
+		InputPhase.TYPING:
+			# Completar texto, pero NO avanzar
+			is_typing = false
+			label_dialogue.text = full_text
+			continue_icon.visible = true
+			input_phase = InputPhase.WAITING
 			return
+			
+		InputPhase.WAITING:
+			# Ahora sí, avanzar al siguiente beat
+			input_phase = InputPhase.ADVANCING
+			await _on_next()
+			await get_tree().create_timer(0.2).timeout
+			input_phase = InputPhase.WAITING
 
-		await get_tree().create_timer(0.1).timeout
-
-		if is_instance_valid(self):
-			can_advance = true
-
-func _on_next():
+func _on_next() -> void:
 	match state:
 		DialogueState.DIALOGUE:
 			if current_index < beats.size() - 1:
 				current_index += 1
-				_show_current()
+				await _show_current()
 			else:
 				state = DialogueState.TRANSITION
-				_handle_transition()
+				await _handle_transition()
 		DialogueState.TRANSITION:
 			_finish_scene()
 
-func _show_current():
+func _show_current() -> void:
+	can_advance = false
+	is_transitioning = true
+	continue_icon.visible = false
 	var beat = beats[current_index]
-
 	print("MOSTRANDO: ", current_index, " ", beat["type"], " ", beat["text"])
+	
+	if beat["bg"] != null and beat["bg"] != "":
+		await _set_background(beat["bg"])
+		await get_tree().create_timer(0.25).timeout
+	
+	await _set_character(beat)
+	await get_tree().create_timer(0.1).timeout
+	
+	_apply_beat_style(beat) # aplicar estilo al texto
+	label_name_character.text = beat["character"]
+	
+	label_dialogue.text = "" # limpiar
+	#await _fade_dialogue_in()
+	await _show_text(beat["text"])
+	
+	is_transitioning = false
+	can_advance = true
 
-	label_dialogue.text = beat["text"]
+func _show_text(text : String) -> void:
+	is_typing = true
+	full_text = text
+	label_dialogue.text = ""
+	input_phase = InputPhase.TYPING
+	
+	for i in text.length():
+		if not is_typing:
+			break
+		label_dialogue.text += text[i]
+		await get_tree().create_timer(0.015).timeout
+		
+	label_dialogue.text = full_text
+	is_typing = false
+	continue_icon.visible = true
+	input_phase = InputPhase.WAITING
 
-	if beat["character"] != null and beat["character"] != "":
-		_set_character(beat["character"])
+func _fade_dialogue_in():
+	container_text.modulate.a = 0
+	var tween = create_tween()
+	tween.tween_property(
+		container_text,
+		"modulate:a",
+		1.0,
+		0.15
+	)
+	await tween.finished
+
+func _apply_beat_style(beat):
+	if beat["type"] != null:
+		container_text.visible = true
 	else:
-		texture_character.texture = null
+		container_text.visible = false
+	
+	if beat["type"] == "narracion":
+		label_name_character.visible = false
+		label_dialogue.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		texture_character.modulate = Color(1,1,1,0.85)
+	else:
+		label_name_character.visible = true
+		label_dialogue.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+		texture_character.modulate = Color(1,1,1,1)
 
 func _handle_transition():
 	print("preparando transicion...")
 	texture_character.texture = null
-	var dialogue = Managernarrative.current_dialogue
-	if dialogue.has("dialogue"):
-		var dlg = dialogue["dialogue"]
-		if dlg.has("final_background"):
-			_set_background(dlg["final_background"])
-
+	label_name_character.text = ""
 	label_dialogue.text = "Fin de la escena..."
 
 func _finish_scene():
 	print("preparando para finalizar la escena...")
 	var save = Managernarrative.save_story_data
-	
-	# Aplicar recompensas y demás
+	# RECOMPENSAS
 	Manageruser.subtract_coin(save.pending_coins_required)
 	Manageruser.add_exp(save.pending_exp)
-	
 	for reward_id in save.pending_rewards_id:
 		var item = ManagerConfig.world_config.get_item_by_id(reward_id)
 		if item:
@@ -125,13 +210,13 @@ func _finish_scene():
 			ManagerStack.add_item_stack(item.item_id)
 	ManagerStack.emit_signal("update_icon_stack")
 	
-	# Actualizar progreso
+	# actualizando progreso
 	save.current_scene_id = save.pending_scene_id
 	save.story_id = save.pending_story_id
 	
-	# setear default de recompensas
-	save.pending_exp =  0
-	save.pending_coins_required =  0
+	# reset de lo pendiente
+	save.pending_exp = 0
+	save.pending_coins_required = 0
 	var nulo : Array[String] = []
 	save.pending_rewards_id = nulo
 	save.pending_scene_id = -1
@@ -141,28 +226,51 @@ func _finish_scene():
 	Manageruser.save_global()
 	ManagerGrids.save_game()
 	
-	# Volver a StoryHub
 	get_tree().change_scene_to_file("res://ui/modalStory/StoryHub.tscn")
 
-func _set_character(name: String):
-	if name == "" or name == null:
+func _set_character(beat) -> void:
+	var emotion = beat["emotion"]
+	if emotion == null or emotion == "":
 		texture_character.texture = null
+		current_character_texture = ""
 		return
-	var path = ruta_characters + name + ".png"
+	# si sale el mismo persona no cambiarlo
+	if current_character_texture == emotion:
+		return
+	var path = ruta_characters + emotion
 	if ResourceLoader.exists(path):
+		current_character_texture = emotion
 		texture_character.texture = load(path)
-	else:
-		texture_character.texture = null
+		texture_character.modulate.a = 0
+		texture_character.position = character_original_pos + Vector2(20, 0)
+		var tween = create_tween()
+		tween.parallel().tween_property(
+			texture_character,
+			"modulate:a",
+			1.0,
+			0.25
+		)
+		tween.parallel().tween_property(
+			texture_character,
+			"position",
+			character_original_pos,
+			0.25
+		)
+		await tween.finished
 
 func _set_background(name: String):
 	if name == "" or name == null:
 		texture_background.texture = null
+		current_background = ""
 		return
-	var path = ruta_backgrounds + name + ".png"
+	# evitar rehacer fade si es mismo fondo
+	if current_background == name:
+		return
+	var path = ruta_backgrounds + name
 	if ResourceLoader.exists(path):
-		# Fade-out actual fondo
+		current_background = name
 		anim_player.play("fade_out")
 		await anim_player.animation_finished
 		texture_background.texture = load(path)
-		# Fade-in nuevo fondo
 		anim_player.play("fade_in")
+		await anim_player.animation_finished
