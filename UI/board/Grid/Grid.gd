@@ -58,13 +58,21 @@ func _update_slot_ui(index: int) -> void:
 	var item = gridItems.get_item_by_index(index)
 	if item != null:
 		slot.set_slot(item)
+		# bloqueo parcial
 		if item.get_item_bloqueado():
 			slot.set_slot_bloqueo()
 		else:
 			slot.empty_slot_bloqueo()
+		
+		# bloqueo completo
+		if item.get_item_bloqueado_completo():
+			slot.set_slot_bloqueo_completo()
+		else:
+			slot.empty_slot_bloqueo_completo()
 	else:
 		slot.empty_slot()
 		slot.empty_slot_bloqueo()
+		slot.empty_slot_bloqueo_completo()
 	
 '''Método para sincronizar UI y guardar'''
 func _commit(indices: Array):
@@ -119,7 +127,7 @@ func on_item_drop_attempt(from_slot: Slot, mouse_pos: Vector2) -> void:
 	var target_slot := _get_slot_under_mouse(mouse_pos)
 	if target_slot == null or target_slot == from_slot:
 		return
-
+		
 	_on_item_drop(from_slot, target_slot)
 	
 '''Método que verifica cual fue el slot destino del arrastre'''
@@ -160,7 +168,8 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 	var action = gridLogic.resolve_drop(
 		from_item,
 		to_item,
-		to_slot.get_slot_bloqueo() != null # ver si tiene bloqueo
+		to_slot.get_slot_bloqueo() != null,             # bloqueo parcial
+		to_slot.get_slot_bloqueo_completo() != null # bloqueo completo
 	)
 
 	match action["type"]:
@@ -182,6 +191,11 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 			gridItems.add_item(new_item, to_idx)
 			_commit([from_idx, to_idx])
 			to_slot.on_slot_clicked()
+			
+			# reviso si hay slot completamente bloqueados en norte-sur-este-oeste para quitar sus bloqueos
+			var update = gridItems.desbloquear_bloqueos_completos(to_idx)
+			if not update.is_empty():
+				_commit(update)
 			
 		"power":
 			print("CASO POWER")
@@ -211,7 +225,7 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 func add_item_to_grid(item: ItemBase, slot: Slot, bloqueo: bool, is_generated: bool) -> void:
 	if gridItems.is_full():
 		_show_grid_full_message()
-
+		
 	if gridItems.is_full() and not is_generated:
 		ManagerStack.add_item_stack(item.get_item_id()) # el item es de stack
 		ManagerStack.emit_signal("update_icon_stack")
@@ -271,7 +285,7 @@ func _resolve_slot(slot: Slot, is_generated: bool) -> int:
 	var idx = slot.get_index()
 	return idx if gridItems.get_item_by_index(idx) == null else -1
 	
-		
+	
 '''Método que recibe un click de un item, la información del item se envia a UIBarInfoItem'''	
 func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:
 	# Caso: ya estaba seleccionado y se vuelve a hacer click

@@ -1,13 +1,17 @@
-[gd_scene load_steps=4 format=3 uid="uid://da6i1m00omp67"]
+[gd_scene load_steps=5 format=3 uid="uid://da6i1m00omp67"]
 
 [ext_resource type="Script" uid="uid://0uuabtn0b4aw" path="res://ui/board/Grid/Grid.gd" id="1_0nhro"]
-[ext_resource type="Theme" uid="uid://d0gm6xl68s7sg" path="res://assets/resources/grid_theme.tres" id="1_5lqr0"]
 [ext_resource type="PackedScene" uid="uid://bn3t1g2rx366h" path="res://ui/board/Grid/Slot.tscn" id="2_p1wbd"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_thgtn"]
+
+[sub_resource type="Theme" id="Theme_s8nyg"]
+PanelContainer/styles/panel = SubResource("StyleBoxEmpty_thgtn")
 
 [node name="Grid" type="PanelContainer" node_paths=PackedStringArray("gridContainer")]
 offset_right = 465.0
 offset_bottom = 609.0
-theme = ExtResource("1_5lqr0")
+theme = SubResource("Theme_s8nyg")
 script = ExtResource("1_0nhro")
 gridContainer = NodePath("MarginContainer/GridContainer")
 

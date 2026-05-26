@@ -13,311 +13,335 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_iipqi")
 
-[node name="PanelContainerLogin" type="PanelContainer" parent="."]
-layout_mode = 0
-offset_left = 81.0
-offset_top = 204.0
-offset_right = 650.0
-offset_bottom = 550.0
+[node name="PanelContainerLogin" type="Panel" parent="."]
+visible = false
+custom_minimum_size = Vector2(600, 370)
+layout_mode = 1
+offset_right = 615.0
+offset_bottom = 390.0
 
-[node name="fondo" type="ColorRect" parent="PanelContainerLogin"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainerLogin"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 20
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainerLogin/MarginContainer"]
 layout_mode = 2
-color = Color(0.85098, 0.85098, 0.85098, 1)
 
-[node name="franja+" type="ColorRect" parent="PanelContainerLogin/fondo"]
-layout_mode = 0
-offset_right = 569.0
-offset_bottom = 58.0
-color = Color(0.643137, 0.643137, 0.643137, 1)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainerLogin"]
-layout_mode = 2
-
-[node name="MarginContainer2" type="MarginContainer" parent="PanelContainerLogin/VBoxContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainerLogin/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainerLogin/VBoxContainer/MarginContainer2"]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainerLogin/MarginContainer/VBoxContainer/MarginContainer2"]
 layout_mode = 2
 theme_override_constants/separation = 90
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainerLogin/VBoxContainer/MarginContainer2/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="PanelContainerLogin/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("2_qq3g2")
 expand_mode = 3
-stretch_mode = 5
 
-[node name="Label" type="Label" parent="PanelContainerLogin/VBoxContainer/MarginContainer2/HBoxContainer"]
+[node name="Label" type="Label" parent="PanelContainerLogin/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 28
 text = "LIFESYNC-GAMES"
 horizontal_alignment = 1
 
-[node name="ButtonClosed" type="Button" parent="PanelContainerLogin/VBoxContainer/MarginContainer2/HBoxContainer"]
+[node name="ButtonClosed" type="Button" parent="PanelContainerLogin/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer"]
 layout_mode = 2
 text = "Cerrar"
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainerLogin/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainerLogin/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainerLogin/VBoxContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainerLogin/MarginContainer/VBoxContainer/MarginContainer"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="correo" type="Label" parent="PanelContainerLogin/VBoxContainer/MarginContainer/VBoxContainer"]
+[node name="correo" type="Label" parent="PanelContainerLogin/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 25
 text = "CORREO"
 
-[node name="input_correo" type="LineEdit" parent="PanelContainerLogin/VBoxContainer/MarginContainer/VBoxContainer"]
+[node name="input_correo" type="LineEdit" parent="PanelContainerLogin/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 
-[node name="user" type="Label" parent="PanelContainerLogin/VBoxContainer/MarginContainer/VBoxContainer"]
+[node name="user" type="Label" parent="PanelContainerLogin/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 25
 text = "USUARIO"
 
-[node name="input_user" type="LineEdit" parent="PanelContainerLogin/VBoxContainer/MarginContainer/VBoxContainer"]
+[node name="input_user" type="LineEdit" parent="PanelContainerLogin/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 
-[node name="HSeparator" type="HSeparator" parent="PanelContainerLogin/VBoxContainer/MarginContainer/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="PanelContainerLogin/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 20
 
-[node name="ButtonOnSesionLSG" type="Button" parent="PanelContainerLogin/VBoxContainer/MarginContainer/VBoxContainer"]
+[node name="ButtonOnSesionLSG" type="Button" parent="PanelContainerLogin/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer"]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
 text = "Iniciar sesión"
 
-[node name="PanelContainerProfile" type="PanelContainer" parent="."]
+[node name="PanelContainerProfile" type="Panel" parent="."]
 visible = false
+custom_minimum_size = Vector2(600, 370)
 layout_mode = 0
-offset_left = 81.0
-offset_top = 204.0
-offset_right = 650.0
-offset_bottom = 550.0
+offset_right = 600.0
+offset_bottom = 370.0
 
-[node name="fondo" type="ColorRect" parent="PanelContainerProfile"]
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainerProfile"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 30
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainerProfile/MarginContainer"]
 layout_mode = 2
-color = Color(0.85098, 0.85098, 0.85098, 1)
+size_flags_horizontal = 4
 
-[node name="franja+" type="ColorRect" parent="PanelContainerProfile/fondo"]
-layout_mode = 0
-offset_right = 569.0
-offset_bottom = 58.0
-color = Color(0.643137, 0.643137, 0.643137, 1)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainerProfile"]
-layout_mode = 2
-
-[node name="MarginContainer2" type="MarginContainer" parent="PanelContainerProfile/VBoxContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainerProfile/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainerProfile/VBoxContainer/MarginContainer2"]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainerProfile/MarginContainer/VBoxContainer/MarginContainer2"]
 layout_mode = 2
 theme_override_constants/separation = 90
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainerProfile/VBoxContainer/MarginContainer2/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="PanelContainerProfile/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("2_qq3g2")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="PanelContainerProfile/VBoxContainer/MarginContainer2/HBoxContainer"]
+[node name="Label" type="Label" parent="PanelContainerProfile/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "LIFESYNC-GAMES"
 horizontal_alignment = 1
 
-[node name="ButtonClosed" type="Button" parent="PanelContainerProfile/VBoxContainer/MarginContainer2/HBoxContainer"]
+[node name="ButtonClosed" type="Button" parent="PanelContainerProfile/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer"]
 layout_mode = 2
 text = "Cerrar"
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainerProfile/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="PanelContainerProfile/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainerProfile/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="VBoxContainer" type="HBoxContainer" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TextureRect" type="TextureRect" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2/VBoxContainer"]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("3_rxgtb")
+expand_mode = 3
+
+[node name="LabelUserName" type="Label" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 36
+text = "test"
+
+[node name="VSeparator" type="VSeparator" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2/VBoxContainer"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+size_flags_horizontal = 2
+
+[node name="ButtonClosedSession" type="Button" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+text = "Cerrar sesión"
+
+[node name="GridContainer" type="GridContainer" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 30
+columns = 5
+
+[node name="LabelS" type="Label" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Social"
+horizontal_alignment = 1
+
+[node name="LabelF" type="Label" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Física"
+horizontal_alignment = 1
+
+[node name="LabelA" type="Label" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Afectivo"
+horizontal_alignment = 1
+
+[node name="LabelC" type="Label" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Cognitivo"
+horizontal_alignment = 1
+
+[node name="LabelL" type="Label" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "Linguístico"
+horizontal_alignment = 1
+
+[node name="LabelPointS" type="Label" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "00"
+horizontal_alignment = 1
+
+[node name="LabelPointF" type="Label" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "00"
+horizontal_alignment = 1
+
+[node name="LabelPointA" type="Label" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "00"
+horizontal_alignment = 1
+
+[node name="LabelPointC" type="Label" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "00"
+horizontal_alignment = 1
+
+[node name="LabelPointL" type="Label" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2/GridContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 22
+text = "00"
+horizontal_alignment = 1
+
+[node name="LabelTotalP" type="Label" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 24
+text = "TOTAL puntos: 0"
+
+[node name="ButtonCanjear" type="Button" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Canjear puntos"
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainerProfile/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 10
 theme_override_constants/margin_top = 25
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainerProfile/VBoxContainer/MarginContainer"]
-layout_mode = 2
-theme_override_constants/separation = 20
+[node name="PanelContainerStore" type="Panel" parent="."]
+custom_minimum_size = Vector2(600, 370)
+layout_mode = 1
+offset_right = 600.0
+offset_bottom = 370.0
 
-[node name="ButtonClosedSession" type="Button" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2"]
-layout_mode = 2
-size_flags_horizontal = 0
-text = "Cerrar sesión"
-
-[node name="HSeparator2" type="HSeparator" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2"]
-layout_mode = 2
-
-[node name="VBoxContainer" type="HBoxContainer" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2"]
-layout_mode = 2
-theme_override_constants/separation = 10
-
-[node name="TextureRect" type="TextureRect" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/VBoxContainer"]
-custom_minimum_size = Vector2(64, 64)
-layout_mode = 2
-texture = ExtResource("3_rxgtb")
-expand_mode = 3
-
-[node name="LabelUserName" type="Label" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/VBoxContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 36
-text = "test"
-
-[node name="GridContainer" type="GridContainer" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2"]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_constants/h_separation = 30
-columns = 5
-
-[node name="LabelS" type="Label" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/GridContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Social"
-horizontal_alignment = 1
-
-[node name="LabelF" type="Label" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/GridContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Física"
-horizontal_alignment = 1
-
-[node name="LabelA" type="Label" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/GridContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Afectivo"
-horizontal_alignment = 1
-
-[node name="LabelC" type="Label" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/GridContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Cognitivo"
-horizontal_alignment = 1
-
-[node name="LabelL" type="Label" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/GridContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "Linguístico"
-horizontal_alignment = 1
-
-[node name="LabelPointS" type="Label" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/GridContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "00"
-horizontal_alignment = 1
-
-[node name="LabelPointF" type="Label" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/GridContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "00"
-horizontal_alignment = 1
-
-[node name="LabelPointA" type="Label" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/GridContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "00"
-horizontal_alignment = 1
-
-[node name="LabelPointC" type="Label" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/GridContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "00"
-horizontal_alignment = 1
-
-[node name="LabelPointL" type="Label" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/GridContainer"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "00"
-horizontal_alignment = 1
-
-[node name="LabelTotalP" type="Label" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2"]
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 18
-text = "TOTAL puntos: 0"
-
-[node name="HSeparator" type="HSeparator" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2"]
-layout_mode = 2
-
-[node name="ButtonCanjear" type="Button" parent="PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2"]
-layout_mode = 2
-size_flags_horizontal = 4
-text = "Canjear puntos"
-
-[node name="PanelContainerStore" type="PanelContainer" parent="."]
-visible = false
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainerStore"]
 layout_mode = 0
-offset_left = 81.0
-offset_top = 204.0
-offset_right = 650.0
-offset_bottom = 550.0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/margin_left = 30
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 30
 
-[node name="fondo" type="ColorRect" parent="PanelContainerStore"]
-layout_mode = 2
-color = Color(0.85098, 0.85098, 0.85098, 1)
-
-[node name="franja+" type="ColorRect" parent="PanelContainerStore/fondo"]
-layout_mode = 0
-offset_right = 569.0
-offset_bottom = 58.0
-color = Color(0.643137, 0.643137, 0.643137, 1)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainerStore"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainerStore/MarginContainer"]
 layout_mode = 2
 
-[node name="MarginContainer2" type="MarginContainer" parent="PanelContainerStore/VBoxContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="PanelContainerStore/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainerStore/VBoxContainer/MarginContainer2"]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainerStore/MarginContainer/VBoxContainer/MarginContainer2"]
 layout_mode = 2
 theme_override_constants/separation = 90
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="PanelContainerStore/VBoxContainer/MarginContainer2/HBoxContainer"]
+[node name="TextureRect" type="TextureRect" parent="PanelContainerStore/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("2_qq3g2")
 expand_mode = 3
 stretch_mode = 5
 
-[node name="Label" type="Label" parent="PanelContainerStore/VBoxContainer/MarginContainer2/HBoxContainer"]
+[node name="Label" type="Label" parent="PanelContainerStore/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "LIFESYNC-GAMES"
 horizontal_alignment = 1
 
-[node name="ButtonClosed" type="Button" parent="PanelContainerStore/VBoxContainer/MarginContainer2/HBoxContainer"]
+[node name="ButtonClosed" type="Button" parent="PanelContainerStore/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer"]
 layout_mode = 2
 text = "Cerrar"
 
-[node name="MarginContainer" type="MarginContainer" parent="PanelContainerStore/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="PanelContainerStore/MarginContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_constants/margin_left = 20
-theme_override_constants/margin_top = 25
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 10

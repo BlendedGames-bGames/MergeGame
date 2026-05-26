@@ -157,7 +157,7 @@ func populate_grid_from_config(tipo: int) -> void:
 			new_item.initialize_runtime()
 			
 		grid.add_item(new_item, slot)
-		print("Agregado item ", new_item.nombre, " en slot ", slot)
+		print("Agregado item ", new_item.nombre, " en slot ", slot, " con bloqueo parcial: ", new_item.bloqueado, " y con bloqueo completo: ", new_item.bloqueado_completo)
 
 
 '''Método para obtener los items de config'''

@@ -35,6 +35,9 @@ arreglados en el aspecto visual :v
 @export var story_id : int
 @export var reward_config : RewardConfig
 
+# Tienda LSG asociada
+@export var store_lsg : Store
+
 '''Método para traer un item'''
 func get_item_by_id(id: String) -> ItemBase:
 	for item in item_db:

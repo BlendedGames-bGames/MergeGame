@@ -84,6 +84,42 @@ func delete_item(slot_index: int) -> bool:
 func get_empty_index() -> int:
 	return array_items.find(null)
 	
+'''Método para resolver las posiciones norte-sur-este-oeste de un slot, con items de bloqueo completo, esto
+para desbloquear slot con bloqueos completos'''
+func desbloquear_bloqueos_completos(index: int) -> Array:
+	if index == -1:
+		return []
+		
+	var dims = ManagerGrids.get_dimensions(ManagerGrids.GridType.MAIN)
+	var ancho = dims["ancho"]
+	
+	# vecinos posibles
+	var vecinos = []
+	var norte = index - ancho
+	if norte >= 0:
+		vecinos.append(norte)
+	var sur = index + ancho
+	if sur < limite:
+		vecinos.append(sur)
+	if index % ancho != 0 and index - 1 >= 0:
+		vecinos.append(index - 1)
+	if (index + 1) % ancho != 0 and index + 1 < limite:
+		vecinos.append(index + 1)
+		
+	print("VECINOS COMPLETOS: ", vecinos)
+	var update = []
+	# desbloquear vecinos
+	for v in vecinos:
+		var item = array_items[v]
+		if item != null and item.get_item_bloqueado_completo():
+			print("VECINO ", v, "estaba bloqueado completo: ",  item.get_item_bloqueado_completo())
+			item.set_item_bloqueado_completo(false)
+			update.append(v)
+	
+	print("VECINOS A ACTUALIZAR de posición: ", index, " es: ", update)
+	return update # las posiciones que hay que actualizar en ui
+			
+	
 '''Método para preparar información de los items del arrat'''
 func serialize() -> Array:
 	var data := []
@@ -97,7 +133,7 @@ func serialize() -> Array:
 			var item_data := {
 				"id": item.get_item_id(),
 				"bloqueado": item.get_item_bloqueado(),
-				"bloqueado_completo": item.bloqueado_completo
+				"bloqueado_completo": item.get_item_bloqueado_completo()
 			}
 			
 			if item is ItemGenerator:
@@ -141,6 +177,9 @@ func deserialize(data: Array, world: WorldConfig) -> void:
 		
 		if item_data.has("bloqueado"):
 			new_item.set_item_bloqueado(item_data["bloqueado"])
+			
+		if item_data.has("bloqueado_completo"):
+			new_item.set_item_bloqueado_completo(item_data["bloqueado_completo"])
 			
 		if new_item is ItemGenerator:
 			if item_data.has("uses_current"):

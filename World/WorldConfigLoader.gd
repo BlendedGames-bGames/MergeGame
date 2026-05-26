@@ -22,6 +22,8 @@ func load_world(path: String) -> WorldConfig:
 	world.grid_main_largo = data.get("grid_main_largo", 4)
 	world.grid_inventory_ancho = data.get("grid_inventory_ancho", 5)
 	world.grid_inventory_largo = data.get("grid_inventory_largo", 4)
+	
+	var store = data.get("store", "")
 
 	# Texturas principales
 	var tex_world_path = data.get("texture_world", "")
@@ -29,6 +31,7 @@ func load_world(path: String) -> WorldConfig:
 		world.texture_world = load(tex_world_path)
 		
 	var tex_slot_path = data.get("texture_slot", "")
+	print("Cargando textura: ", tex_slot_path)
 	if tex_slot_path != "":
 		world.texture_slot = load(tex_slot_path)
 		

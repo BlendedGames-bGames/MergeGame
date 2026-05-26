@@ -54,6 +54,12 @@ func get_item_bloqueado() -> bool:
 func set_item_bloqueado(bloqueo : bool) -> void:
 	bloqueado = bloqueo
 	
+func get_item_bloqueado_completo() -> bool:
+	return bloqueado_completo
+	
+func set_item_bloqueado_completo(bloqueo : bool) -> void:
+	bloqueado_completo = bloqueo
+	
 '''Método para obtener la posición en Grid'''
 func get_item_slot_index() -> int:
 	return slot_index

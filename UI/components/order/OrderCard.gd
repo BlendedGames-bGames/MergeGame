@@ -1,4 +1,4 @@
-extends PanelContainer
+extends Control
 class_name OrderCard
 
 signal order_completed(data: OrderData)
@@ -20,6 +20,7 @@ func _ready():
 	]
 	
 	btn_deliver.pressed.connect(_on_deliver_pressed)
+	character_portrait.stretch_mode = TextureRect.STRETCH_SCALE
 
 func load_order(data: OrderData) -> void:
 	current_data = data

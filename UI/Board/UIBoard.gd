@@ -80,8 +80,11 @@ func _setup_grids() -> void:
 	board.item_to_inventory.connect(inv.add_item_to_inventory)
 	
 	for slot in board.slots:
-		if ManagerConfig.world_config and ManagerConfig.world_config.bloqueo_parcial:
+		if ManagerConfig.world_config and ManagerConfig.world_config.bloqueo_parcial and ManagerConfig.world_config.texture_slot:
 			slot.icono_bloqueo = ManagerConfig.world_config.bloqueo_parcial
+			slot.icono_bloqueo_completo = ManagerConfig.world_config.bloqueo_completo
+			slot.tex_slot = ManagerConfig.world_config.texture_slot
+			slot.set_texture_slot()
 	
 	# Poblar SOLO si están vacías
 	await ManagerGrids.populate_grid_from_config(tipo_main)

@@ -1,11 +1,15 @@
 {
 	"id_world": 3,
-	"name_world": "MUNDO VÍA ECO",
+	"name_world": "MUNDO 2",
 	"story_id": 1,
 	"grid_main_ancho": 16,
 	"grid_main_largo": 4,
 	"grid_inventory_ancho": 5,
 	"grid_inventory_largo": 4,
+	"texture_world": "res://World/World3/assets/other/slot96x96.png",
+	"texture_slot": "res://World/World3/assets/other/slot96x96.png",
+	"bloqueo_parcial": "res://World/World3/assets/other/bloqueo.png",
+	"bloqueo_completo": "res://World/World3/assets/other/caja_bloqueo.png",
 	"items": [
 		{
 			"item_id": "cafe1",
@@ -98,7 +102,17 @@
 	"grid_main_layout": {
 		"grid_config": [
 			{"slot": 0, "id": "generator1", "bloqueado": false, "bloqueado_completo": false},
-			{"slot": 1, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false}
+			{"slot": 1, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
+			{"slot": 2, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
+			{"slot": 7, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
+			{"slot": 8, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
+			{"slot": 9, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
+			{"slot": 10, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
+			{"slot": 12, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
+			{"slot": 11, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
+			{"slot": 16, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
+			{"slot": 22, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
+			{"slot": 27, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
 		]
 	},
 	"grid_inventory_layout": {

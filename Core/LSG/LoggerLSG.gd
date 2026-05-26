@@ -5,13 +5,13 @@ signal closed_perfil_lsg()
 
 # referencias nodos
 @onready var logger_lsg = $"."
-@onready var button_closed_session = $PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/ButtonClosedSession
-@onready var button_send = $PanelContainerLogin/VBoxContainer/MarginContainer/VBoxContainer/ButtonOnSesionLSG
-@onready var button_closed : Button = $PanelContainerLogin/VBoxContainer/MarginContainer2/HBoxContainer/ButtonClosed
-@onready var user_input = $PanelContainerLogin/VBoxContainer/MarginContainer/VBoxContainer/input_user
-@onready var correo_input = $PanelContainerLogin/VBoxContainer/MarginContainer/VBoxContainer/input_correo
+@onready var button_closed_session = %ButtonClosedSession
+@onready var button_send = %ButtonOnSesionLSG
+@onready var button_closed : Button = $PanelContainerLogin/MarginContainer/VBoxContainer/MarginContainer2/HBoxContainer/ButtonClosed
+@onready var user_input = %input_user
+@onready var correo_input = %input_correo
 @onready var panelprofile = $PanelContainerProfile
-@onready var username = $PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/VBoxContainer/LabelUserName
+@onready var username = %LabelUserName
 
 var api_auth: ApiAuth
 var api_core: ApiCore
@@ -40,12 +40,9 @@ func _ready() -> void:
 	api_core.points_success.connect(_on_points_success)
 	
 	puntos = [
-		$PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/GridContainer/LabelPointS,
-		$PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/GridContainer/LabelPointF,
-		$PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/GridContainer/LabelPointA,
-		$PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/GridContainer/LabelPointC,
-		$PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/GridContainer/LabelPointL,
-		$PanelContainerProfile/VBoxContainer/MarginContainer/VBoxContainer2/LabelTotalP
+		%LabelPointS,%LabelPointF,
+		%LabelPointA,%LabelPointC,
+		%LabelPointL,%LabelTotalP
 	]
 	
 	user_input.secret = true # hacer secreta esa entrada
@@ -95,7 +92,6 @@ func _on_whoami_success(data: Dictionary) -> void:
 	var token = api_auth._load_token_secure()
 	username.text = data["name"]
 	api_core.get_points(token, data["id_players"])
-
 
 func _on_whoami_failed(error: String) -> void:
 	print("Token inválido o expirado:", error)

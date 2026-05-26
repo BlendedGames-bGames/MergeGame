@@ -4,17 +4,37 @@
 [ext_resource type="Texture2D" uid="uid://b55smnsamn5pe" path="res://assets/pngtree-progress.png" id="2_4h18v"]
 [ext_resource type="Texture2D" uid="uid://cv81i2w1dmbsf" path="res://assets/pngtree-under.png" id="2_ncnge"]
 
-[node name="Slot" type="PanelContainer"]
-custom_minimum_size = Vector2(96, 96)
-offset_right = 64.0
-offset_bottom = 64.0
+[node name="Slot" type="Control"]
+custom_minimum_size = Vector2(98, 98)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 98.0
+offset_bottom = 98.0
 script = ExtResource("1_vqo0j")
 
 [node name="TextureRectSlot" type="TextureRect" parent="."]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="ButtonSlot" type="Button" parent="."]
-layout_mode = 2
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -48.0
+offset_right = 48.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+flat = true
 
 [node name="IconoItem" type="TextureRect" parent="ButtonSlot"]
 layout_mode = 1

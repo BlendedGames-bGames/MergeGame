@@ -1,4 +1,4 @@
-extends PanelContainer
+extends Control
 class_name Slot
 
 # Señales
@@ -22,9 +22,12 @@ var is_click : bool = true
 # Referencias a nodos
 @onready var icono_item : TextureRect = $ButtonSlot/IconoItem; 
 @onready var bloqueo_item : TextureRect = $ButtonSlot/BloqueoItem 
+@onready var bloqueo_item_completo : TextureRect = $ButtonSlot/BloqueoCompletoItem
 @onready var button : Button = $ButtonSlot
 @onready var cooldown_bar : TextureProgressBar = $ButtonSlot/CooldownBar
 var icono_bloqueo : Texture2D
+var icono_bloqueo_completo : Texture2D
+var tex_slot : Texture2D
 @onready var texture_slot : TextureRect = $TextureRectSlot
 
 func _ready() -> void:
@@ -56,7 +59,7 @@ func _process(_delta):
 		
 '''Método que se dispara cuando se presiona'''
 func _on_button_down() -> void:
-	if is_slot_empty() or get_slot_bloqueo() != null:
+	if is_slot_empty() or get_slot_bloqueo() != null or get_slot_bloqueo_completo() != null:
 		return
 				
 	click_start_pos = get_global_mouse_position()
@@ -117,6 +120,9 @@ func update_cooldown_visual() -> void:
 	else:
 		cooldown_bar.visible = false
 	
+func set_texture_slot():
+	texture_slot.texture = tex_slot
+	
 '''Método que verifica si hay item en el slot'''
 func is_slot_empty() -> bool: 
 	return slot_item == null;
@@ -132,13 +138,22 @@ func set_slot(item: ItemBase) -> void:
 func get_slot_bloqueo() -> Texture2D: 
 	return bloqueo_item.texture	
 
+func get_slot_bloqueo_completo() -> Texture2D: 
+	return bloqueo_item_completo.texture	
+
 '''Método para asignar un bloqueo'''
 func set_slot_bloqueo() -> void:
 	bloqueo_item.texture = icono_bloqueo
 	
+func set_slot_bloqueo_completo() -> void:
+	bloqueo_item_completo.texture = icono_bloqueo_completo
+	
 '''Método para eliminar bloqueo'''
 func empty_slot_bloqueo() -> void:
 	bloqueo_item.texture = null
+
+func empty_slot_bloqueo_completo() -> void:
+	bloqueo_item_completo.texture = null
 	
 '''Método para vaciar un item del slot'''
 func empty_slot() -> void:
@@ -149,9 +164,9 @@ func empty_slot() -> void:
 '''Método que cambia color del slot seleccionado'''
 func set_selected(active: bool) -> void:
 	if active:
-		self.modulate = Color(0.669, 0.945, 0.93, 1.0) # celeste claro
+		texture_slot.modulate = Color(0.669, 0.945, 0.93, 1.0) # celeste claro
 	else:
-		self.modulate = Color(1, 1, 1) # normal
+		texture_slot.modulate = Color(1, 1, 1) # blanco normal
 
 '''Método para hacer animación para cuando se selecciona un slot'''
 func play_select_feedback() -> void:

@@ -1,0 +1,146 @@
+{
+	"id_world": 2,
+	"name_world": "LA HORA AZUL",
+	"story_id": 4,
+	"grid_main_ancho": 16,
+	"grid_main_largo": 4,
+	"grid_inventory_ancho": 5,
+	"grid_inventory_largo": 4,
+	"texture_world": "res://World/World2/assets/other/mar.jpg",
+	"texture_slot": "res://World/World2/assets/other/slot.png",
+	"bloqueo_parcial": "res://World/World2/assets/other/tablas_parcial.png",
+	"bloqueo_completo": "res://World/World2/assets/other/caja_bloqueo.png",
+	"items": [
+		{
+			"item_id": "cafe1",
+			"nombre": "granos de café",
+			"tipo": "cafe",
+			"nivel": 1,
+			"descripcion": "Un grano de café, simple y honesto.",
+			"icono": "res://World/World2/assets/items/cafe/cafe1.png",
+			"is_fusion": true,
+			"precio": 10,
+			"bloqueado": false,
+			"bloqueado_completo": false,
+			"slot_index": -1
+		},
+		{
+			"item_id": "cafe2",
+			"nombre": "granos de café",
+			"tipo": "cafe",
+			"nivel": 2,
+			"descripcion": "Granos de café, acompañados y calientitos.",
+			"icono": "res://World/World2/assets/items/cafe/cafe2.png",
+			"is_fusion": false,
+			"precio": 20,
+			"bloqueado": false,
+			"bloqueado_completo": false,
+			"slot_index": -1
+		},
+		{
+			"item_id": "generator1",
+			"item_tipo": "generator",
+			"nombre": "generador de cafes",
+			"tipo": "generator",
+			"nivel": 1,
+			"descripcion": "Solo produce cafés.",
+			"icono": "res://World/World2/assets/items/cafe/cafe8.png",
+			"is_fusion": false,
+			"precio": 50,
+			"bloqueado": false,
+			"slot_index": -1,
+			"generator_data": {
+				"uses_max": 15,
+				"cooldown_max": 30.0,
+				"items": [
+					{"id": "cafe1", "prob": 0.7},
+					{"id": "cafe2", "prob": 0.3}
+				]
+			}
+		}
+	],
+	"characters": [
+		{
+			"character_id": "alma_normal",
+			"name": "Alma",
+			"portrait": "res://World/World2/assets/characters/alma_normal.jpg",
+			"rarity": 2
+		},
+		{
+			"character_id": "elias_normal",
+			"name": "Elías",
+			"portrait": "res://World/World2/assets/characters/elias_normal.jpg",
+			"rarity": 3
+		},
+		{
+			"character_id": "nico_normal",
+			"name": "Elías",
+			"portrait": "res://World/World2/assets/characters/nico_normal.jpg",
+			"rarity": 3
+		},
+		{
+			"character_id": "nico_normal2",
+			"name": "Elías",
+			"portrait": "res://World/World2/assets/characters/nico_normal2.jpg",
+			"rarity": 3
+		},
+		{
+			"character_id": "vera_normal",
+			"name": "Elías",
+			"portrait": "res://World/World2/assets/characters/vera_normal.jpg",
+			"rarity": 3
+		}
+	],
+	"reward_config": {
+		"rewards": [
+			{
+				"chapter": 1,
+				"scene": 1,
+				"rewards_id": ["cafe2", "generator1"],
+				"exp": 150,
+				"coins_required": 10
+			},
+			{
+				"chapter": 1,
+				"scene": 2,
+				"rewards_id": ["cafe1"],
+				"exp": 100,
+				"coins_required": 20
+			},
+			{
+				"chapter": 1,
+				"scene": 3,
+				"rewards_id": ["cafe2"],
+				"exp": 100,
+				"coins_required": 20
+			}
+		]
+	},
+	"fusion_config": {
+		"fusion_items": [
+			{
+				"combination": "cafe1+cafe1",
+				"result": "cafe2"
+			}
+		]
+	},
+	"grid_main_layout": {
+		"grid_config": [
+			{"slot": 0, "id": "generator1", "bloqueado": false, "bloqueado_completo": false},
+			{"slot": 1, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
+			{"slot": 2, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
+			{"slot": 7, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
+			{"slot": 8, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
+			{"slot": 9, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
+			{"slot": 10, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
+			{"slot": 12, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
+			{"slot": 11, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
+			{"slot": 16, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
+			{"slot": 22, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
+			{"slot": 27, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
+		]
+	},
+	"grid_inventory_layout": {
+		"grid_config": []
+	}
+}
