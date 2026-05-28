@@ -14,6 +14,7 @@ var cached_scene_info : Dictionary = {}
 @onready var btn_to_main : Button = $ButtonToMain
 @onready var btn_start : Button
 @onready var label_status: Label = %LabelStatusServer
+@onready var bg_main : TextureRect = $TextureBgMain
 
 func _ready() -> void:
 	btn_start_modal.pressed.connect(_open_panelstories)
@@ -26,6 +27,12 @@ func _ready() -> void:
 	ManagerApi.api_story.status_server.connect(check_status)
 	update_modal.connect(modal_story.setup_modal)
 	ManagerApi.api_story.get_status_server()
+	
+	# Cargar la imagen del main y los objetos animados <<<
+	var world : WorldConfig = ManagerConfig.world_config
+	if world != null and world.texture_main_world:
+		bg_main.texture = world.texture_main_world
+	_spawn_animated_objects(world.animated_objects)
 	
 func _update_modal(scene_info: Dictionary):
 	if scene_info.is_empty():
@@ -112,3 +119,22 @@ func _hide_panel():
 	modal_story.visible = false
 	area.visible = false
 	panelstories_open = false
+
+func _spawn_animated_objects(objects: Array[AnimatedObjectConfig]):
+	print("Entrando a limpiar!")
+	# Limpia objetos previos si ya existían
+	for child in $ObjtAnimated.get_children():
+		if child is AnimatedSprite2D:
+			child.queue_free()
+
+	# Instancia cada objeto animado
+	for obj in objects:
+		print("Colocando objeto!")
+		var anim_sprite = AnimatedSprite2D.new()
+		anim_sprite.sprite_frames = load(obj.src)
+		anim_sprite.position = obj.position
+		print("posicion: ", obj.position)
+		anim_sprite.scale = obj.scale
+		anim_sprite.z_index = obj.z_index
+		anim_sprite.play("default") # nombre de la animación en SpriteFrames
+		bg_main.add_child(anim_sprite)

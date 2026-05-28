@@ -7,6 +7,15 @@
 	"texture_slot_inv": "res://World/World2/assets/other/slot.png",
 	"bloqueo_parcial": "res://World/World2/assets/other/tablas_parcial.png",
 	"bloqueo_completo": "res://World/World2/assets/other/caja_bloqueo.png",
+	"animated_objects": [
+		{
+			"src": "res://World/World2/assets/animations/planta.tres",
+			"position": [100, 790],
+			"scale": [2, 2],
+			"z_index": 1
+		}
+	],
+	"texture_main_world": "res://World/World2/assets/background/restaurante_interior_luz_vacio.jpg",
 	"items": [
 		{
 			"item_id": "energy1",

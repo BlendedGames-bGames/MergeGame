@@ -76,6 +76,15 @@ func load_world(path: String) -> WorldConfig:
 			char.portrait = load(portrait_path)
 		world.list_characters.append(char)
 
+	var texture_main_world_path = data.get("texture_main_world", "")
+	if texture_main_world_path != "":
+		world.texture_main_world = load(texture_main_world_path)
+
+	'''lista de objetos animados'''
+	var objs_data = data.get("animated_objects", [])
+	world.animated_objects = _parse_animated_objects(objs_data)
+
+
 	'''lista de recompensas que se dan mientras se avanza en la historia'''
 	# RewardConfig
 	world.reward_config = RewardConfig.new()
@@ -197,3 +206,14 @@ func _parse_generator_items(raw_items: Array) -> Array[GeneratorProb]:
 		gp.prob = prob_dict.get("prob", 0.0)
 		probs.append(gp)
 	return probs
+	
+func _parse_animated_objects(data: Array) -> Array[AnimatedObjectConfig]:
+	var result: Array[AnimatedObjectConfig] = []
+	for obj in data:
+		var cfg = AnimatedObjectConfig.new()
+		cfg.src = obj.get("src", "")
+		cfg.position = Vector2(obj.get("position", [0,0])[0], obj.get("position", [0,0])[1])
+		cfg.scale = Vector2(obj.get("scale", [1,1])[0], obj.get("scale", [1,1])[1])
+		cfg.z_index = obj.get("z_index", 0)
+		result.append(cfg)
+	return result

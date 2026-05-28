@@ -13,9 +13,9 @@ arreglados en el aspecto visual :v
 @export var fusion_config: FusionConfig
 
 # dimensiones
-@export var grid_main_ancho: int = 16
-@export var grid_main_largo: int = 4
-@export var grid_inventory_ancho: int = 5
+@export var grid_main_ancho: int = 7
+@export var grid_main_largo: int = 9
+@export var grid_inventory_ancho: int = 5 
 @export var grid_inventory_largo: int = 4
 
 # Metadata del world
@@ -38,6 +38,12 @@ arreglados en el aspecto visual :v
 
 # Tienda LSG asociada
 @export var store_lsg : Store
+
+# Imagen que sale en el menu de tareas del mundo
+@export var texture_main_world : Texture2D
+
+# Objetos animados para la pantalla de tarea
+@export var animated_objects: Array[AnimatedObjectConfig] = []
 
 '''Método para traer un item'''
 func get_item_by_id(id: String) -> ItemBase:

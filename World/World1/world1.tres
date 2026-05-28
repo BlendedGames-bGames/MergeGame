@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="WorldConfig" load_steps=39 format=3 uid="uid://c4xr7dgdc572b"]
+[gd_resource type="Resource" script_class="WorldConfig" load_steps=40 format=3 uid="uid://c4xr7dgdc572b"]
 
 [ext_resource type="Texture2D" uid="uid://768rw757xchw" path="res://World/World1/assets/other/caja_bloqueo.png" id="1_ull14"]
+[ext_resource type="Script" uid="uid://du760np7wrnpu" path="res://resource/AnimatedObjectConfig.gd" id="1_w1oxx"]
 [ext_resource type="Script" uid="uid://qdj4rkdhgmqj" path="res://World/WorldConfig.gd" id="1_wkbun"]
 [ext_resource type="Script" uid="uid://dpjfhqpjc3pst" path="res://resource/grid/GridSlotConfig.gd" id="2_1to5q"]
 [ext_resource type="Texture2D" uid="uid://bdd5ea5457q2a" path="res://World/World1/assets/other/bloqueo.png" id="2_ojy3j"]
@@ -76,4 +77,5 @@ bloqueo_completo = ExtResource("1_ull14")
 list_characters = Array[ExtResource("23_sw15a")]([SubResource("Resource_ull14"), SubResource("Resource_ojy3j")])
 story_id = 2
 reward_config = ExtResource("26_qgsl6")
+animated_objects = Array[ExtResource("1_w1oxx")]([])
 metadata/_custom_type_script = "uid://qdj4rkdhgmqj"
