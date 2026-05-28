@@ -23,10 +23,8 @@ var puntos_fisico = 0
 var puntos_linguistico = 0
 var puntos_mental = 0
 var puntos_social = 0
-
 var puntos = []
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	api_auth = ApiAuth.new()
 	add_child(api_auth)
@@ -41,33 +39,19 @@ func _ready() -> void:
 	
 	api_auth.login_success.connect(_on_login_success)
 	api_auth.login_failed.connect(_on_login_failed)
-	api_core.whoami_success.connect(_on_whoami_success)
-	api_core.whoami_failed.connect(_on_whoami_failed)
 	api_core.points_success.connect(_on_points_success)
 	
-	puntos = [
-		%LabelPointS,%LabelPointF,
-		%LabelPointA,%LabelPointC,
-		%LabelPointL,%LabelTotalP
-	]
-	
+	puntos = [%LabelPointS,%LabelPointF,%LabelPointA,%LabelPointC,%LabelPointL,%LabelTotalP]
 	user_input.secret = true # hacer secreta esa entrada
-	
 	# Al iniciar, intenta cargar token guardado
-	load_login()
+	ManagerSession.login_success.connect(_on_session_ready)
+	ManagerSession.session_invalidated.connect(_on_session_lost)
 	
-func load_login():
-	print("Entrando a load_login")
-	var token = api_auth._load_token_secure()
-	if token != "":
-		print("Probar entrar con: ", token)
-		# Valida el token contra whoami
-		api_core.whoami(token)
-	else:
-		print("No hay token")
-		# No hay token guardado, muestra login
-		panelprofile.visible = false
+	panelprofile.visible = false
+	panellogin.visible = false
 
+	_refresh_ui()
+	
 func _check_credentials() -> void:
 	var password = user_input.text
 	var username = correo_input.text
@@ -76,42 +60,46 @@ func _check_credentials() -> void:
 	user_input.text = ""
 	correo_input.text = ""
 	api_auth.login(username, password)
+	
+func _refresh_ui():
+	if ManagerSession.is_validating:
+		panellogin.visible = false
+		panelprofile.visible = false
+		return
+	panelprofile.visible = ManagerSession.is_logged_in
+	panellogin.visible = !ManagerSession.is_logged_in
 
 func _on_login_success(token: String) -> void:
 	print("Token recibido:", token)
-	api_core.whoami(token)
-	api_auth.save_token_secure(token)
 	ManagerSession.set_token(token)
-	panellogin.visible = false
-	panelprofile.visible = true
 	
 func _on_login_failed(error: String) -> void:
 	print("Login fallido:", error)
 	ManagerSession.set_token("")
 
-func _on_whoami_success(data: Dictionary) -> void:
-	print("Token válido, datos del jugador:", data)
-	var token = api_auth._load_token_secure()
-	ManagerSession.set_token(token)
-	username = data["name"]
-	api_core.get_points(token, data["id_players"])
-
-func _on_whoami_failed(error: String) -> void:
-	print("Token inválido o expirado:", error)
-	ManagerSession.set_token("")
+func _on_session_ready(data: Dictionary):
+	print("Sesión restaurada")
+	username.text = data["name"]
+	panelprofile.visible = true
+	panellogin.visible = false
+	var token = ManagerSession.get_token()
+	var player_id = data["id_players"]
+	api_auth.save_session_secure(token, player_id)
+	api_core.get_points(token, player_id)
+	
+func _on_session_lost():
+	print("Sesión perdida")
+	username.text = ""
 	panelprofile.visible = false
-	# Forzar mostrar login
+	panellogin.visible = true
 	
 func _logout() -> void:
 	print("Cerrando sesión...")
 	Manageruser._flush_energy_log()
-	api_auth.clear_token()
-	ManagerSession.set_token("")
-	username = ""
+	api_auth.clear_session()
+	ManagerSession.logout()
 	user_input.text = ""
 	correo_input.text = ""
-	panelprofile.visible = false
-	panellogin.visible = true
 
 # Se asignan puntos en profile
 func _on_points_success(data: Array) -> void:

@@ -25,8 +25,7 @@ var pending_actions := 0
 var batch_start_time := ""
 var last_event_time := ""
 
-const LOG_INTERVAL := 60.0
-var log_timer := 0.0
+const LOG_INTERVAL := 30.0 # cada tanto guardar la escritura de datos de logs
 
 # Energía regenerada (limitada a max_energy)
 var _energy_base : float = 100.0
@@ -84,24 +83,13 @@ func _ready():
 	initialize()
 	ManagerSession.app_paused.connect(_flush_energy_log)
 	ManagerSession.app_exit_detected.connect(_flush_energy_log)
+	ManagerSession.session_invalidated.connect(_flush_energy_log)
 	var timer := Timer.new()
 	timer.wait_time = LOG_INTERVAL
 	timer.autostart = true
 	timer.one_shot = false
-
 	add_child(timer)
 	timer.timeout.connect(_on_log_timeout)
-	
-	
-func _process(delta):
-	if not ManagerSession.is_logged_in:
-		return
-	if not ManagerSession.is_running:
-		return
-	log_timer += delta
-	if log_timer >= LOG_INTERVAL:
-		log_timer = 0
-		_flush_energy_log()
 
 func initialize():
 	if initialized: return
@@ -274,6 +262,19 @@ func _flush_energy_log():
 	if pending_energy <= 0:
 		return
 
+	var flush_energy = pending_energy
+	var flush_actions = pending_actions
+	var flush_start = batch_start_time
+	var flush_end = last_event_time
+	var flush_initial = batch_start_energy
+
+	# reset inmediato
+	pending_energy = 0
+	pending_actions = 0
+	batch_start_time = ""
+	last_event_time = ""
+	batch_start_energy = 0.0
+
 	var final_energy = get_total_energy()
 
 	var message = (
@@ -285,21 +286,15 @@ func _flush_energy_log():
 		+ "Energía inicial: %s | "
 		+ "Energía final: %s"
 	) % [
-		batch_start_time,
-		last_event_time,
-		pending_actions,
-		pending_energy,
-		batch_start_energy,
+		flush_start,
+		flush_end,
+		flush_actions,
+		flush_energy,
+		flush_initial,
 		final_energy
 	]
 
 	_write_log(message)
-
-	pending_energy = 0
-	pending_actions = 0
-	batch_start_time = ""
-	last_event_time = ""
-	batch_start_energy = 0.0
 
 func _on_log_timeout():
 	if not ManagerSession.is_logged_in:

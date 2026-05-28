@@ -25,7 +25,6 @@ func get_grid(tipo: int) -> GridItems:
 		return null
 	if grids[tipo].instance == null:
 		var dims = get_dimensions(tipo)
-		print(dims)
 		var area = dims["ancho"] * dims["largo"]
 		var grid = GridItems.new()
 		grid.create_items_array(area)
@@ -157,7 +156,7 @@ func populate_grid_from_config(tipo: int) -> void:
 			new_item.initialize_runtime()
 			
 		grid.add_item(new_item, slot)
-		print("Agregado item ", new_item.nombre, " en slot ", slot, " con bloqueo parcial: ", new_item.bloqueado, " y con bloqueo completo: ", new_item.bloqueado_completo)
+		#print("Agregado item ", new_item.nombre, " en slot ", slot, " con bloqueo parcial: ", new_item.bloqueado, " y con bloqueo completo: ", new_item.bloqueado_completo)
 
 
 '''Método para obtener los items de config'''
@@ -185,7 +184,7 @@ func load_game():
 	if ManagerConfig.is_world_empty():
 		push_error("No hay world_config asignado")
 		return
-	print("id config: ", ManagerConfig.get_id_world())
+	#print("id config: ", ManagerConfig.get_id_world())
 	var filename = "user://savegame_world_%s.tres" % str(ManagerConfig.get_id_world())
 	if not FileAccess.file_exists(filename):
 		print("NO HAY SAVE para este mundo:", filename)

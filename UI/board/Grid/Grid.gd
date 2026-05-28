@@ -56,23 +56,18 @@ func _update_slot_ui(index: int) -> void:
 		return
 	var slot = slots[index]
 	var item = gridItems.get_item_by_index(index)
+	# limpiar
+	slot.empty_slot()
+	slot.empty_slot_bloqueo()
+	slot.empty_slot_bloqueo_completo()
 	if item != null:
 		slot.set_slot(item)
 		# bloqueo parcial
 		if item.get_item_bloqueado():
 			slot.set_slot_bloqueo()
-		else:
-			slot.empty_slot_bloqueo()
-		
 		# bloqueo completo
 		if item.get_item_bloqueado_completo():
 			slot.set_slot_bloqueo_completo()
-		else:
-			slot.empty_slot_bloqueo_completo()
-	else:
-		slot.empty_slot()
-		slot.empty_slot_bloqueo()
-		slot.empty_slot_bloqueo_completo()
 	
 '''Método para sincronizar UI y guardar'''
 func _commit(indices: Array):
@@ -177,30 +172,31 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 			return
 			
 		"move":
-			print("CASO VACIO")
+			#print("CASO VACIO")
 			gridItems.delete_item(from_idx)
 			gridItems.add_item(from_item, to_idx)
 			_commit([from_idx, to_idx])
 			to_slot.on_slot_clicked()
 			
 		"fusion":
-			print("CASO FUSION")
+			#print("CASO FUSION")
 			var new_item = action["items"][0]
+			await to_slot.play_fusion_animation(new_item)
+			
 			gridItems.delete_item(from_idx)
 			gridItems.delete_item(to_idx)
 			gridItems.add_item(new_item, to_idx)
 			_commit([from_idx, to_idx])
-			to_slot.on_slot_clicked()
 			
-			# reviso si hay slot completamente bloqueados en norte-sur-este-oeste para quitar sus bloqueos
+			# desbloquear primero vecinos bloqueados si hay
 			var update = gridItems.desbloquear_bloqueos_completos(to_idx)
 			if not update.is_empty():
 				_commit(update)
+			to_slot.on_slot_clicked()
 			
 		"power":
-			print("CASO POWER")
+			#print("CASO POWER")
 			var items = action["items"]
-
 			gridItems.delete_item(from_idx)
 			gridItems.delete_item(to_idx)
 			_commit([from_idx, to_idx])
@@ -212,10 +208,11 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 			ManagerGrids.request_save()
 			
 		"blocked":
-			print("HAY BLOQUEO")
+			#print("HAY BLOQUEO")
+			return
 			
 		"swap":
-			print("CASO INTERCAMBIO")
+			#print("CASO INTERCAMBIO")
 			gridItems.set_item_array(from_idx, to_item)
 			gridItems.set_item_array(to_idx, from_item)
 			_commit([from_idx, to_idx])
@@ -290,7 +287,6 @@ func _resolve_slot(slot: Slot, is_generated: bool) -> int:
 func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:
 	# Caso: ya estaba seleccionado y se vuelve a hacer click
 	if selected_slot == slot:
-		print("Se selecciona y se vuelve a hacer click tipo: ", item.get_item_tipo())
 		if item.is_item_generator() or item is LimitedGenerator:
 			# intentar generar directamente
 			add_item_to_grid(item, slot, false, true)
@@ -298,15 +294,13 @@ func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:
 			
 		# los objetos de tipo energia suman energía
 		if item != null and item.get_item_tipo() == "energy":
-			print("Cayo un objeto energy")
+			print("Cayo un objeto energy!")
 			Manageruser.add_energy(item.precio, true)
 			Manageruser.save_global()
 			
 			# se podría hacer efecto de aumento de energia aqui
 			delete_item_to_grid(item.slot_index)
 			return
-		else:
-			print("No es del tipo energy")
 			
 	else:
 		# Caso normal: cambiar selección, se limpia referencia anterior para colocar la nueva

@@ -2,12 +2,9 @@
 	"id_world": 2,
 	"name_world": "LA HORA AZUL",
 	"story_id": 4,
-	"grid_main_ancho": 16,
-	"grid_main_largo": 4,
-	"grid_inventory_ancho": 5,
-	"grid_inventory_largo": 4,
 	"texture_world": "res://World/World2/assets/other/mar.jpg",
 	"texture_slot": "res://World/World2/assets/other/slot.png",
+	"texture_slot_inv": "res://World/World2/assets/other/slot.png",
 	"bloqueo_parcial": "res://World/World2/assets/other/tablas_parcial.png",
 	"bloqueo_completo": "res://World/World2/assets/other/caja_bloqueo.png",
 	"items": [

@@ -1,48 +1,92 @@
 extends Node
 class_name ApiCore
 
-var http_request: HTTPRequest
-
 signal whoami_success(data: Dictionary)
 signal whoami_failed(error: String)
 signal points_success(data: Array)
 signal points_failed(error: String)
+signal preview_success(data: Array)
+signal preview_failed(error: String)
 
-func _ready() -> void:
-	http_request = HTTPRequest.new()
-	add_child(http_request)
-	http_request.request_completed.connect(_on_request_completed)
+var req_whoami := HTTPRequest.new()
+var req_point := HTTPRequest.new()
+var req_preview := HTTPRequest.new()
 
+# Función auxiliar para crear un HTTPRequest independiente
+func _ready():
+	add_child(req_whoami)
+	add_child(req_point)
+	add_child(req_preview)
+	req_whoami.request_completed.connect(_on_whoami_completed)
+	req_point.request_completed.connect(_on_points_completed)
+	req_preview.request_completed.connect(_on_preview_completed)
+
+# Método para usar whoami
 func whoami(token: String) -> void:
-	var url = "https://lsg.diinf.usach.cl/lsg-auth/whoami"
-	var headers = [
-		"Authorization: Bearer %s" % token
-	]
-	var err = http_request.request(url, headers, HTTPClient.METHOD_GET)
+	var url = config.rute_auth + "/whoami"
+	var headers = ["Authorization: Bearer %s" % token]
+	var err = req_whoami.request(url, headers, HTTPClient.METHOD_GET)
 	if err != OK:
 		emit_signal("whoami_failed", "Error al enviar request: %s" % err)
 
-# Paso 2: obtener puntos
+# Método para traer los puntos de todas las dimensiones
 func get_points(token: String, id_players: int) -> void:
-	var url = "https://lsg.diinf.usach.cl/lsg-core-api/players/%s/attributes/points" % id_players
+	var url = config.rute_core + "/players/%s/attributes/points" % id_players
 	var headers = ["Authorization: Bearer %s" % token]
-	var err = http_request.request(url, headers, HTTPClient.METHOD_GET)
+	var err = req_point.request(url, headers, HTTPClient.METHOD_GET)
 	if err != OK:
 		emit_signal("points_failed", "Error al enviar request: %s" % err)
+		
+func preview(token: String, id_players: int, item_data: Dictionary) -> void:
+	var url = config.rute_core + "/videogames/%s/players/%s/redeem/preview" % [config.ID_GAME, id_players]
+	print("URL:", url)
+	print("BODY:", item_data)
+	var headers = [
+		"Authorization: Bearer %s" % token,
+		"Content-Type: application/json"
+	]
+	var body = JSON.stringify(item_data)
+	var err = req_preview.request(url, headers, HTTPClient.METHOD_POST, body)
+	print("ERR REQUEST:", err)
+	if err != OK:
+		emit_signal("preview_failed", "Error al enviar request: %s" % err)
 
-# Manejo de respuestas
-func _on_request_completed(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray) -> void:
+	
+# Método que recibe resultado de whoami
+func _on_whoami_completed(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray) -> void:
 	if response_code == 200:
 		var data = JSON.parse_string(body.get_string_from_utf8())
 		if typeof(data) == TYPE_DICTIONARY and data.has("id_players"):
 			print("whoami success")
 			emit_signal("whoami_success", data)
-		elif typeof(data) == TYPE_ARRAY:
-			print("point sucess")
-			emit_signal("points_success", data)
 		else:
 			emit_signal("whoami_failed", "Respuesta inesperada")
 	else:
-		# Si el backend devuelve {"detail":"Token inválido o expirado."}
 		var msg = body.get_string_from_utf8()
 		emit_signal("whoami_failed", msg)
+
+# Método que recibe los atributos del jugador
+func _on_points_completed(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray) -> void:
+	if response_code == 200:
+		var data = JSON.parse_string(body.get_string_from_utf8())
+		if typeof(data) == TYPE_ARRAY:
+			print("points success")
+			emit_signal("points_success", data)
+		else:
+			emit_signal("points_failed", "Respuesta inesperada")
+	else:
+		var msg = body.get_string_from_utf8()
+		emit_signal("points_failed", msg)
+
+func _on_preview_completed(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray) -> void:
+	print("RESPONSE CODE:", response_code)
+	print("BODY RAW:", body.get_string_from_utf8())
+	if response_code == 200:
+		var data = JSON.parse_string(body.get_string_from_utf8())
+		if typeof(data) == TYPE_DICTIONARY:
+			emit_signal("preview_success", data)
+		else:
+			emit_signal("preview_failed", "Respuesta inesperada")
+	else:
+		var msg = body.get_string_from_utf8()
+		emit_signal("preview_failed", msg)

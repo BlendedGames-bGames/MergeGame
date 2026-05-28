@@ -19,7 +19,6 @@ func _ready() -> void:
 	_connect_signals()
 	button_world.pressed.connect(button_to_world)
 		
-		
 func _connect_signals():
 	# Señales de board con item data
 	board.item_selected.connect(itemdata.show_item)
@@ -85,6 +84,11 @@ func _setup_grids() -> void:
 			slot.icono_bloqueo_completo = ManagerConfig.world_config.bloqueo_completo
 			slot.tex_slot = ManagerConfig.world_config.texture_slot
 			slot.set_texture_slot()
+			
+	for slot in inv.slots:
+		if ManagerConfig.world_config and ManagerConfig.world_config.texture_slot_inv:
+			slot.tex_slot = ManagerConfig.world_config.texture_slot_inv
+			slot.set_texture_slot()
 	
 	# Poblar SOLO si están vacías
 	await ManagerGrids.populate_grid_from_config(tipo_main)
@@ -93,7 +97,6 @@ func _setup_grids() -> void:
 	# Sincronizar lo visual
 	board.sync_ui()
 	inv.sync_inventory_ui()
-
 	
 '''Método que configura las tareas'''
 func _setup_task():

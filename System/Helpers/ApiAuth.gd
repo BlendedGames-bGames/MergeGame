@@ -30,21 +30,26 @@ func _on_request_completed(result: int, response_code: int, headers: PackedStrin
 	else:
 		emit_signal("login_failed", "Código HTTP: %s" % response_code)
 
-func save_token_secure(token: String) -> void:
+func save_session_secure(token: String, player_id : int) -> void:
 	var config = ConfigFile.new()
 	config.set_value("auth", "token", token)
+	config.set_value("auth", "player_id", player_id)
 	config.save_encrypted_pass("user://auth.cfg", "clave_secreta_segura")
 
-func _load_token_secure() -> String:
+func load_session_secure() -> Dictionary:
 	var config = ConfigFile.new()
 	var err = config.load_encrypted_pass("user://auth.cfg", "clave_secreta_segura")
 	if err == OK:
-		return config.get_value("auth", "token", "")
-	return ""
+		return {
+			"token": config.get_value("auth", "token", ""),
+			"player_id": config.get_value("auth", "player_id", -1)
+		}
+	return {"token": "", "player_id": -1}
 
-func clear_token() -> void:
-	# Sobrescribe el archivo con nada,
+func clear_session() -> void:
 	var config = ConfigFile.new()
-	var err = config.save_encrypted_pass("user://auth.cfg", "clave_secreta_segura")
+	config.set_value("auth", "token", "")
+	config.set_value("auth", "player_id", -1)
+	var err = config.save_encrypted_pass("user://auth.cfg","clave_secreta_segura")
 	if err != OK:
-		push_error("Error al limpiar token: %s" % err)
+		push_error("Error al limpiar sesión: %s" % err)

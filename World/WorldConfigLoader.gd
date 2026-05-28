@@ -18,10 +18,10 @@ func load_world(path: String) -> WorldConfig:
 	world.id_world = data.get("id_world", 0)
 	world.name_world = data.get("name_world", "???")
 	world.story_id = data.get("story_id", -1)
-	world.grid_main_ancho = data.get("grid_main_ancho", 16)
-	world.grid_main_largo = data.get("grid_main_largo", 4)
-	world.grid_inventory_ancho = data.get("grid_inventory_ancho", 5)
-	world.grid_inventory_largo = data.get("grid_inventory_largo", 4)
+	world.grid_main_ancho = config.MAIN_ANCHO
+	world.grid_main_largo = config.MAIN_LARGO
+	world.grid_inventory_ancho = config.INV_ANCHO
+	world.grid_inventory_largo = config.INV_LARGO
 	
 	# Crear la tienda
 	world.store_lsg = Store.new()
@@ -43,6 +43,10 @@ func load_world(path: String) -> WorldConfig:
 	var tex_slot_path = data.get("texture_slot", "")
 	if tex_slot_path != "":
 		world.texture_slot = load(tex_slot_path)
+
+	var tex_slot_inv_path = data.get("texture_slot_inv", "")
+	if tex_slot_inv_path != "":
+		world.texture_slot_inv = load(tex_slot_inv_path)
 		
 	var tex_bloq_parcial = data.get("bloqueo_parcial", "")
 	if tex_bloq_parcial != "":

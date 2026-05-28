@@ -101,22 +101,19 @@ func desbloquear_bloqueos_completos(index: int) -> Array:
 	var sur = index + ancho
 	if sur < limite:
 		vecinos.append(sur)
-	if index % ancho != 0 and index - 1 >= 0:
+	if index % ancho != 0 and index - 1 >= 0: #este
 		vecinos.append(index - 1)
 	if (index + 1) % ancho != 0 and index + 1 < limite:
 		vecinos.append(index + 1)
 		
-	print("VECINOS COMPLETOS: ", vecinos)
 	var update = []
 	# desbloquear vecinos
 	for v in vecinos:
 		var item = array_items[v]
-		if item != null and item.get_item_bloqueado_completo():
-			print("VECINO ", v, "estaba bloqueado completo: ",  item.get_item_bloqueado_completo())
-			item.set_item_bloqueado_completo(false)
-			update.append(v)
-	
-	print("VECINOS A ACTUALIZAR de posición: ", index, " es: ", update)
+		if item != null:
+			if item.get_item_bloqueado_completo():
+				item.set_item_bloqueado_completo(false)
+				update.append(v)
 	return update # las posiciones que hay que actualizar en ui
 			
 	

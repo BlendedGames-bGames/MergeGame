@@ -67,3 +67,11 @@ var dialogueBaseUrl = baseUrl + "/game"
 
 var rute_auth = "https://lsg.diinf.usach.cl/lsg-auth"
 var rute_core = "https://lsg.diinf.usach.cl/lsg-core-api"
+
+# id de videojuego
+var ID_GAME = 26
+
+var MAIN_ANCHO = 7
+var MAIN_LARGO = 9
+var INV_ANCHO = 5
+var INV_LARGO = 4

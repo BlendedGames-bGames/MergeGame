@@ -25,6 +25,7 @@ arreglados en el aspecto visual :v
 
 # Textures de grid
 @export var texture_slot : Texture2D
+@export var texture_slot_inv : Texture2D
 @export var bloqueo_parcial : Texture2D
 @export var bloqueo_completo : Texture2D
 

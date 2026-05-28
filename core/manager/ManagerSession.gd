@@ -4,41 +4,79 @@ signal app_exit_detected
 signal app_paused
 signal app_resumed
 
+signal login_success(data)
+signal session_invalidated
+
 var is_logged_in: bool = false
 var current_token: String = ""
 var api_core: ApiCore
+var api_auth: ApiAuth
 var is_running: bool = true
+var is_validating := true
 
 func _ready():
+	get_tree().auto_accept_quit = false
+	
+	api_auth = ApiAuth.new()
+	add_child(api_auth)
+	
 	api_core = ApiCore.new()
 	add_child(api_core)
 	api_core.whoami_success.connect(_on_whoami_success)
 	api_core.whoami_failed.connect(_on_whoami_failed)
 
-	# Timer para validar cada 30 minutos
+	# Timer para validar token
 	var timer = Timer.new()
-	timer.wait_time = 1800 # 30 minutos
+	timer.wait_time = 1200 # cada 20 minutos
 	timer.autostart = true
 	timer.one_shot = false
 	add_child(timer)
 	timer.timeout.connect(_validate_token)
+	
+	_load_saved_session()
 
 func _notification(what: int) -> void:
 	match what:
 		NOTIFICATION_WM_CLOSE_REQUEST:
+			print("Aplicación cerrándose")
 			is_running = false
-			emit_signal("app_exit_detected")
+			app_exit_detected.emit()
+			get_tree().quit()
+
 		NOTIFICATION_APPLICATION_PAUSED:
+			print("Aplicación pausada")
 			is_running = false
-			emit_signal("app_paused")
+			app_paused.emit()
+
 		NOTIFICATION_APPLICATION_RESUMED:
+			print("Aplicación reanudada")
 			is_running = true
-			emit_signal("app_resumed")
+			app_resumed.emit()
+
+func logout():
+	current_token = ""
+	is_logged_in = false
+	session_invalidated.emit()
+
+func _load_saved_session():
+	is_validating = true
+	var session = api_auth.load_session_secure()
+	var token = session["token"]
+	if token == "":
+		is_validating = false
+		return
+	current_token = token
+	_validate_token()
 
 func set_token(token: String):
 	current_token = token
-	is_logged_in = true
-	_validate_token() # valida inmediatamente
+	is_logged_in = token != ""
+
+	if is_logged_in:
+		_validate_token()
+
+func get_token():
+	return current_token
 
 func _validate_token():
 	if current_token != "":
@@ -46,6 +84,12 @@ func _validate_token():
 
 func _on_whoami_success(data: Dictionary):
 	is_logged_in = true
+	is_validating = false
+	login_success.emit(data)
 
 func _on_whoami_failed(error: String):
+	print("Sesión inválida: ", error)
 	is_logged_in = false
+	is_validating = false
+	current_token = ""
+	session_invalidated.emit()
