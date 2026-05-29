@@ -181,8 +181,7 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 		"fusion":
 			#print("CASO FUSION")
 			var new_item = action["items"][0]
-			await to_slot.play_fusion_animation(new_item)
-			
+
 			gridItems.delete_item(from_idx)
 			gridItems.delete_item(to_idx)
 			gridItems.add_item(new_item, to_idx)

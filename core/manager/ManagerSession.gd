@@ -9,6 +9,8 @@ signal session_invalidated
 
 var is_logged_in: bool = false
 var current_token: String = ""
+var user_data : Dictionary = {}
+
 var api_core: ApiCore
 var api_auth: ApiAuth
 var is_running: bool = true
@@ -56,6 +58,7 @@ func _notification(what: int) -> void:
 func logout():
 	current_token = ""
 	is_logged_in = false
+	user_data = {}
 	session_invalidated.emit()
 
 func _load_saved_session():
@@ -85,6 +88,7 @@ func _validate_token():
 func _on_whoami_success(data: Dictionary):
 	is_logged_in = true
 	is_validating = false
+	user_data = data
 	login_success.emit(data)
 
 func _on_whoami_failed(error: String):

@@ -186,30 +186,3 @@ func play_select_feedback() -> void:
 		Vector2.ONE,
 		0.14
 	)
-
-'''Método para hacer animación para cuando se fusiona bien'''
-func play_fusion_animation(new_item: ItemBase) -> void:
-	var tween = create_tween()
-	tween.set_trans(Tween.TRANS_SINE)
-	tween.set_ease(Tween.EASE_OUT)
-	# Brillo hacia blanco suave
-	tween.tween_property(
-		icono_item,
-		"modulate",
-		Color(1.2, 1.2, 1.2, 1), # blanco puro
-		0.3
-	)
-	await tween.finished
-	# cambio de icono
-	set_slot(new_item)
-	# Fade-out elegante
-	var tween2 = create_tween()
-	tween2.set_trans(Tween.TRANS_SINE)
-	tween2.set_ease(Tween.EASE_IN_OUT)
-	tween2.tween_property(
-		icono_item,
-		"modulate",
-		Color(1,1,1,1),
-		0.22
-	)
-	await tween2.finished

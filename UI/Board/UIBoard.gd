@@ -4,6 +4,7 @@ class_name UIBoard
 # Otras variables
 var inv
 var button_inventory
+var panel_store
 
 # Referencias a nodos
 @onready var canvaslayer : CanvasLayer = $CanvasLayer
@@ -12,6 +13,7 @@ var button_inventory
 @onready var contentscrollview : ContentScrollView = $CanvasLayer/ContentScrollView
 @onready var storage = $CanvasLayer/BottomBar/Storage
 @onready var button_world : Button = $CanvasLayer/BottomBar/World
+@onready var header : Header = $CanvasLayer/Header
 
 func _ready() -> void:
 	_init_references()
@@ -32,6 +34,7 @@ func _connect_signals():
 func _init_references():
 	inv = storage.get_node("Inventory")
 	button_inventory = storage.get_node("ButtonInventory")
+	panel_store = header.get_node("LoggerLSG/PanelContainerStore")
 	
 '''Método que carga mundo'''
 func _load_world():
@@ -41,6 +44,7 @@ func _load_world():
 func _on_world_loaded():
 	Manageruser.load_global()
 	Managernarrative.load_story()
+	
 	# Crear estructura visual/lógica
 	_setup_grids()
 	_setup_task()
@@ -103,15 +107,17 @@ func _setup_task():
 	contentscrollview.remove_element_to_grid.connect(board.delete_item_to_grid)
 	contentscrollview._on_grid_updated()
 	contentscrollview.update_change_icon()
-
 	
 '''Método que configura el stack'''
 func _setup_stack():
 	# Señales de grid a stack y de stack a contentscrollview
 	board.stack_complete.connect(contentscrollview.change_icon_stack)
 	contentscrollview.add_element_to_grid.connect(board.stack_add_item)
+	panel_store.item_redeemed.connect(_update_stack)
+	
+func _update_stack():
+	contentscrollview.update_change_icon()
 	
 '''Método para ir a world'''
 func button_to_world():
 	get_tree().change_scene_to_file("res://ui/modalStory/StoryHub.tscn")
-	

@@ -25,7 +25,7 @@ var pending_actions := 0
 var batch_start_time := ""
 var last_event_time := ""
 
-const LOG_INTERVAL := 30.0 # cada tanto guardar la escritura de datos de logs
+const LOG_INTERVAL := 600.0 # cada tanto guardar la escritura de datos de logs
 
 # Energía regenerada (limitada a max_energy)
 var _energy_base : float = 100.0

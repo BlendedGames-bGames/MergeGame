@@ -60,6 +60,16 @@ script = ExtResource("1_wdbp7")
 
 [node name="UI" type="Node2D" parent="."]
 
+[node name="CanvasLayer" type="CanvasLayer" parent="UI"]
+
+[node name="ColorRect" type="ColorRect" parent="UI/CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.099986, 0.099986, 0.099986, 1)
+
 [node name="CanvasLayerSceneWorld" type="CanvasLayer" parent="UI"]
 
 [node name="Control" type="Control" parent="UI/CanvasLayerSceneWorld"]
@@ -69,16 +79,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="FondoNegro" type="ColorRect" parent="UI/CanvasLayerSceneWorld/Control"]
-modulate = Color(1, 1, 1, 0)
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0, 0, 0, 1)
 
 [node name="TextureBackgroundScene" type="TextureRect" parent="UI/CanvasLayerSceneWorld/Control"]
 unique_name_in_owner = true

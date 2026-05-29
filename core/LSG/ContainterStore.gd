@@ -2,12 +2,15 @@ extends Panel
 class_name ContainerStore
 
 signal go_back
+signal item_redeemed() # para actualizar el icono si se canjea en board
 
 @onready var button_goback = $MarginContainer/VBoxContainer3/MarginContainer2/VBoxContainer/ButtonGoback
 @onready var vboxcontainer = %VBoxContainerOptionItem
 
 var api_auth: ApiAuth
 var api_core: ApiCore
+
+var current_item : String = ""# id del item
 
 func _ready() -> void:
 	print("Entra a container store")
@@ -21,6 +24,8 @@ func _ready() -> void:
 	add_child(api_auth)
 	api_core.preview_success.connect(_on_preview_success)
 	api_core.preview_failed.connect(_on_preview_failed)
+	api_core.redeem_success.connect(_on_redeem_success)
+	api_core.redeem_failed.connect(_on_redeem_failed)
 	
 func _fill_store():
 	print("rellenar tienda")
@@ -67,14 +72,15 @@ func _fill_store():
 			if item_ref.icono:
 				option.icon = item_ref.icono
 		vboxcontainer.add_child(option)
-		var current_item = s_item
-		option.pressed.connect(func(): _on_item_pressed(current_item))
+		var local_store_item = s_item
+		option.pressed.connect(func(): _on_item_pressed(local_store_item))
 		
 		
 func _on_item_pressed(s_item):
-	var session = api_auth.load_session_secure()
-	var token = session["token"]
-	var player_id = session["player_id"]
+	var token = ManagerSession.get_token()
+	if token == "" or ManagerSession.user_data.is_empty():
+		return
+	var player_id = ManagerSession.user_data["id_players"]
 
 	if token == "" or player_id == -1:
 		var dialog = AcceptDialog.new()
@@ -89,6 +95,7 @@ func _on_item_pressed(s_item):
 			"point_dimension_id": s_item.dimension_id,
 			"amount": s_item.cost
 		}
+	current_item = s_item.id	
 	api_core.preview(token, player_id, item_data)
 
 	
@@ -108,16 +115,55 @@ func _on_preview_success(data: Dictionary):
 		dialog.dialog_text = "No puedes canjear este ítem."
 		add_child(dialog)
 		dialog.popup_centered()
+		current_item = ""
 
 func _on_preview_failed(error: String):
 	var dialog = AcceptDialog.new()
 	dialog.dialog_text = "Error en preview: " + error
 	add_child(dialog)
 	dialog.popup_centered()
+	current_item = ""
 
 func _redeem_item(data: Dictionary):
 	print("Canjeando ítem con id:", data["modifiable_mechanic_videogame_id"])
-	# aquí llamas al endpoint de canje
+	var token = ManagerSession.get_token()
+	if token == "" or ManagerSession.user_data.is_empty():
+		return
+	var player_id = ManagerSession.user_data["id_players"]
+	var item_data = {
+		"modifiable_mechanic_videogame_id": data["modifiable_mechanic_videogame_id"],
+		"point_dimension_id": data["point_dimension_id"],
+		"amount": data["required_amount"], # viene del preview
+		"metadata": {} # dejo vacio por mientras
+	}
+
+	api_core.redeem(token, player_id, item_data)
+
+func _on_redeem_success(data: Dictionary):
+	var dialog = AcceptDialog.new()
+	dialog.dialog_text = "¡Canje exitoso!\nNuevo balance: %s" % data["resulting_balance"]
+	add_child(dialog)
+	dialog.popup_centered()
+	# Aquí ya puedo entregar el item
+	
+	print("Canjeando ítem:", current_item)
+	if current_item != "":
+		ManagerStack.add_item_stack(current_item) # lo mando al stack
+		ManagerGrids.save_game()
+		emit_signal("item_redeemed")
+		current_item = ""
+		
+		# actualizar puntos
+		var token = ManagerSession.get_token()	
+		var player_id = ManagerSession.user_data["id_players"]
+		api_core.get_points(token, player_id)
+
+func _on_redeem_failed(error: String):
+	var dialog = AcceptDialog.new()
+	dialog.dialog_text = "Error al canjear: " + error
+	add_child(dialog)
+	dialog.popup_centered()
+
 		
 func _go_back(): # regresar a profile
 	emit_signal("go_back")

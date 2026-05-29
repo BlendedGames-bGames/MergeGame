@@ -211,6 +211,7 @@ func _parse_animated_objects(data: Array) -> Array[AnimatedObjectConfig]:
 	var result: Array[AnimatedObjectConfig] = []
 	for obj in data:
 		var cfg = AnimatedObjectConfig.new()
+		cfg.id = obj.get("id", "")
 		cfg.src = obj.get("src", "")
 		cfg.position = Vector2(obj.get("position", [0,0])[0], obj.get("position", [0,0])[1])
 		cfg.scale = Vector2(obj.get("scale", [1,1])[0], obj.get("scale", [1,1])[1])

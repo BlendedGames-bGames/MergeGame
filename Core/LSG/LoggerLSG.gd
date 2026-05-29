@@ -52,13 +52,15 @@ func _ready() -> void:
 
 	_refresh_ui()
 	
+	# revisa si se tiene sesión previa
+	if ManagerSession.is_logged_in and !ManagerSession.user_data.is_empty():
+		_on_session_ready(ManagerSession.user_data)
+	
 func _check_credentials() -> void:
 	var password = user_input.text
 	var username = correo_input.text
 	print("password: " + password)
 	print("username: " + username)
-	user_input.text = ""
-	correo_input.text = ""
 	api_auth.login(username, password)
 	
 func _refresh_ui():
@@ -71,6 +73,8 @@ func _refresh_ui():
 
 func _on_login_success(token: String) -> void:
 	print("Token recibido:", token)
+	user_input.text = ""
+	correo_input.text = ""
 	ManagerSession.set_token(token)
 	
 func _on_login_failed(error: String) -> void:

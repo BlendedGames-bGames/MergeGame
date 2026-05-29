@@ -9,6 +9,7 @@
 	"bloqueo_completo": "res://World/World2/assets/other/caja_bloqueo.png",
 	"animated_objects": [
 		{
+			"id": "plant",
 			"src": "res://World/World2/assets/animations/planta.tres",
 			"position": [100, 790],
 			"scale": [2, 2],

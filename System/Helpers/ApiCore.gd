@@ -7,19 +7,24 @@ signal points_success(data: Array)
 signal points_failed(error: String)
 signal preview_success(data: Array)
 signal preview_failed(error: String)
+signal redeem_success(data: Array)
+signal redeem_failed(error: String)
 
 var req_whoami := HTTPRequest.new()
 var req_point := HTTPRequest.new()
 var req_preview := HTTPRequest.new()
+var req_redeem := HTTPRequest.new()
 
 # Función auxiliar para crear un HTTPRequest independiente
 func _ready():
 	add_child(req_whoami)
 	add_child(req_point)
 	add_child(req_preview)
+	add_child(req_redeem)
 	req_whoami.request_completed.connect(_on_whoami_completed)
 	req_point.request_completed.connect(_on_points_completed)
 	req_preview.request_completed.connect(_on_preview_completed)
+	req_redeem.request_completed.connect(_on_redeem_completed)
 
 # Método para usar whoami
 func whoami(token: String) -> void:
@@ -49,7 +54,21 @@ func preview(token: String, id_players: int, item_data: Dictionary) -> void:
 	var err = req_preview.request(url, headers, HTTPClient.METHOD_POST, body)
 	print("ERR REQUEST:", err)
 	if err != OK:
-		emit_signal("preview_failed", "Error al enviar request: %s" % err)
+		emit_signal("redeem/_failed", "Error al enviar request: %s" % err)
+
+func redeem(token: String, id_players: int, item_data: Dictionary) -> void:
+	var url = config.rute_core + "/videogames/%s/players/%s/redeem" % [config.ID_GAME, id_players]
+	print("URL:", url)
+	print("BODY:", item_data)
+	var headers = [
+		"Authorization: Bearer %s" % token,
+		"Content-Type: application/json"
+	]
+	var body = JSON.stringify(item_data)
+	var err = req_redeem.request(url, headers, HTTPClient.METHOD_POST, body)
+	print("ERR REQUEST:", err)
+	if err != OK:
+		emit_signal("redeem_failed", "Error al enviar request: %s" % err)
 
 	
 # Método que recibe resultado de whoami
@@ -90,3 +109,27 @@ func _on_preview_completed(result: int, response_code: int, headers: PackedStrin
 	else:
 		var msg = body.get_string_from_utf8()
 		emit_signal("preview_failed", msg)
+
+func _on_redeem_completed(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray) -> void:
+	print("RESPONSE CODE:", response_code)
+	var raw_body := body.get_string_from_utf8()
+	print("BODY RAW:", raw_body)
+	
+	var data = JSON.parse_string(raw_body)
+
+	if response_code == 200:
+		# Éxito: status = redeemed
+		if typeof(data) == TYPE_DICTIONARY and data.has("status") and data["status"] == "redeemed":
+			emit_signal("redeem_success", data)
+		else:
+			emit_signal("redeem_failed", "Respuesta inesperada: %s" % raw_body)
+			
+	elif response_code == 400:
+		# Error: saldo insuficiente u otro detalle
+		if typeof(data) == TYPE_DICTIONARY and data.has("code") and data["code"] == "INSUFFICIENT_POINTS":
+			var msg = "Saldo insuficiente. Tienes %s, necesitas %s" % [data["current_balance"], data["required_amount"]]
+			emit_signal("redeem_failed", msg)
+		else:
+			emit_signal("redeem_failed", "Error 400: %s" % raw_body)
+	else:
+		emit_signal("redeem_failed", "Error %s: %s" % [response_code, raw_body])
