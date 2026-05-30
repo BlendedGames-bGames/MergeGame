@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://jss0es77hi0t" path="res://ui/inventory/Inventory.gd" id="1_0vlr5"]
 [ext_resource type="PackedScene" uid="uid://bn3t1g2rx366h" path="res://ui/board/Grid/Slot.tscn" id="2_tvprw"]
-[ext_resource type="Texture2D" uid="uid://6463qrle31i3" path="res://World/World1/assets/items/generador2.png" id="3_tvprw"]
+[ext_resource type="Texture2D" uid="uid://b1ionxt1rsks5" path="res://assets/images/icon_box.png" id="3_2yl6u"]
 
 [node name="Storage" type="Node2D"]
 
@@ -125,10 +125,13 @@ layout_mode = 2
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 6.0
-offset_top = 1200.0
-offset_right = 78.0
-offset_bottom = 1272.0
+offset_left = 15.0
+offset_top = 1150.0
+offset_right = 123.0
+offset_bottom = 1238.0
 grow_vertical = 0
+scale = Vector2(1.2, 1.2)
+size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 20
-icon = ExtResource("3_tvprw")
+icon = ExtResource("3_2yl6u")
+icon_alignment = 1

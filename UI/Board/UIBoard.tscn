@@ -1,9 +1,9 @@
 [gd_scene load_steps=8 format=3 uid="uid://c1cbpg31luq54"]
 
 [ext_resource type="Script" uid="uid://d67oltfwyhr2" path="res://ui/board/UIBoard.gd" id="1_lobgg"]
-[ext_resource type="Texture2D" uid="uid://b82yell2c0271" path="res://World/World1/assets/items/generador1.png" id="3_bja8e"]
 [ext_resource type="PackedScene" uid="uid://dbg7qcc1moyd4" path="res://ui/components/order/ContentScrollView.tscn" id="3_cp2yj"]
 [ext_resource type="PackedScene" uid="uid://da6i1m00omp67" path="res://ui/board/Grid/Grid.tscn" id="3_eqnha"]
+[ext_resource type="Texture2D" uid="uid://c0n42wyq5o4ko" path="res://assets/images/icon_book.png" id="4_tnpgn"]
 [ext_resource type="PackedScene" uid="uid://dkb58r12ar8ut" path="res://ui/board/ItemData/ItemData.tscn" id="7_3jw1a"]
 [ext_resource type="PackedScene" uid="uid://dx8ksmai4k02t" path="res://ui/components/header/Header.tscn" id="7_va83g"]
 [ext_resource type="PackedScene" uid="uid://cxsbg8n6na4pp" path="res://ui/inventory/Storage.tscn" id="9_ymw51"]
@@ -17,35 +17,40 @@ script = ExtResource("1_lobgg")
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -1028.0
+offset_top = -1035.0
 offset_right = 720.0
-offset_bottom = -104.0
+offset_bottom = -111.0
 grow_vertical = 0
 
 [node name="ContentScrollView" parent="CanvasLayer" instance=ExtResource("3_cp2yj")]
 offset_left = 1.0
-offset_top = 102.0
+offset_top = 96.0
 offset_right = 307.0
-offset_bottom = 316.0
+offset_bottom = 310.0
 
 [node name="BottomBar" type="Node2D" parent="CanvasLayer"]
 
-[node name="ItemData" parent="CanvasLayer/BottomBar" instance=ExtResource("7_3jw1a")]
-offset_left = 82.0
-offset_top = 1197.0
-offset_right = 82.0
-offset_bottom = 1269.0
-size_flags_horizontal = 3
-
 [node name="World" type="Button" parent="CanvasLayer/BottomBar"]
-offset_left = 638.0
-offset_top = 1201.0
-offset_right = 710.0
-offset_bottom = 1273.0
+offset_left = 582.0
+offset_top = 1175.0
+offset_right = 690.0
+offset_bottom = 1263.0
+scale = Vector2(1.2, 1.2)
 theme_override_font_sizes/font_size = 32
-icon = ExtResource("3_bja8e")
+icon = ExtResource("4_tnpgn")
 icon_alignment = 1
 
+[node name="ItemData" parent="CanvasLayer/BottomBar" instance=ExtResource("7_3jw1a")]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 142.0
+offset_top = 1191.0
+offset_right = 142.0
+offset_bottom = 1191.0
+grow_vertical = 0
+
 [node name="Storage" parent="CanvasLayer/BottomBar" instance=ExtResource("9_ymw51")]
+position = Vector2(-5, 21)
 
 [node name="Header" parent="CanvasLayer" instance=ExtResource("7_va83g")]

@@ -93,10 +93,17 @@ grow_vertical = 2
 [node name="TextureCharacterScene" type="TextureRect" parent="UI/CanvasLayerSceneWorld/Control"]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 160.0
-offset_top = 405.0
-offset_right = 553.0
-offset_bottom = 1033.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -219.0
+offset_top = -353.5
+offset_right = 219.0
+offset_bottom = 353.5
+grow_horizontal = 2
+grow_vertical = 2
 expand_mode = 4
 
 [node name="ContainerDialogue" type="Control" parent="UI/CanvasLayerSceneWorld/Control"]

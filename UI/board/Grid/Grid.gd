@@ -193,6 +193,8 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 				_commit(update)
 			to_slot.on_slot_clicked()
 			
+			ManagerAudio.play_sfx(preload("res://assets/sound/sfx/floraphonic-marimba-bloop-3-188151.ogg"))
+			
 		"power":
 			#print("CASO POWER")
 			var items = action["items"]
@@ -246,6 +248,7 @@ func add_item_to_grid(item: ItemBase, slot: Slot, bloqueo: bool, is_generated: b
 		
 	item.set_item_bloqueado(bloqueo)
 	_commit([slot_index])
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/floraphonic-multi-pop-2-188167.ogg"))
 	
 func _can_generate(item: ItemBase, slot: Slot, is_generated: bool) -> bool:
 	if not (item.is_item_generator() and is_generated): return true

@@ -1,0 +1,15 @@
+# Música y Sonidos
+
+Este proyecto utiliza música y efectos de sonido bajo licencia libre de Pixabay.  
+Se agradece a los siguientes autores por sus contribuciones:
+
+## Música
+- Music by [衡 王](https://pixabay.com/users/stable-tone-54735060/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=495310)  
+  from [Pixabay](https://pixabay.com/music//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=495310)
+
+## Efectos de sonido
+- Sound Effect by [floraphonic](https://pixabay.com/users/floraphonic-38928062/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=188167)  
+  from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=188167)
+
+- Sound Effect by [floraphonic](https://pixabay.com/users/floraphonic-38928062/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=188151)  
+  from [Pixabay](https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=188151)

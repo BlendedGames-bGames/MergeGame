@@ -40,6 +40,7 @@ ManagerGrids="*res://core/manager/ManagerGrids.gd"
 ManagerStack="*res://core/manager/ManagerStack.gd"
 ManagerApi="*res://core/manager/ManagerApi.gd"
 ManagerSession="*res://core/manager/ManagerSession.gd"
+ManagerAudio="*res://core/manager/ManagerAudio.gd"
 
 [display]
 

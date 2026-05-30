@@ -32,9 +32,9 @@ func show_item(item: ItemBase, slot: Slot) -> void:
 	
 	# descripciones según si se puede seguir fusionando
 	if last_item_selected.get_item_is_fusion():
-		label_description.text = "FUSIONA este item para obtener uno de mayor nivel"
+		label_description.text = "FUSIONA este item para\nobtener uno de mayor nivel"
 	else:
-		label_description.text = "Se ha alcanzado el nivel máximo de fusión"
+		label_description.text = "Se ha alcanzado el nivel máximo\nde fusión"
 
 
 '''Método para trasformar segundos a texto'''

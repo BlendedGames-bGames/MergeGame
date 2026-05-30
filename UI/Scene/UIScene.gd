@@ -20,6 +20,9 @@ var full_text := ""
 # controlar avance
 var can_advance := true
 var is_transitioning := false
+var advancing_lock := false
+var scene_finished := false
+var changing_scene := false
 
 var current_background := ""
 var current_character_texture := ""
@@ -82,7 +85,13 @@ func _ready():
 			push_warning("Dialogue no es un diccionario válido")
 
 func _input(event: InputEvent) -> void:
-	if input_phase == InputPhase.ADVANCING or not is_instance_valid(self):
+	if (
+		input_phase == InputPhase.ADVANCING
+		or advancing_lock
+		or scene_finished
+		or changing_scene
+		or not is_instance_valid(self)
+	):
 		return
 		
 	var advance := false
@@ -106,11 +115,16 @@ func _input(event: InputEvent) -> void:
 			return
 			
 		InputPhase.WAITING:
-			# Ahora sí, avanzar al siguiente beat
+			advancing_lock = true
 			input_phase = InputPhase.ADVANCING
 			await _on_next()
+			if !is_instance_valid(self) or scene_finished:
+				return
 			await get_tree().create_timer(0.2).timeout
+			if !is_instance_valid(self) or scene_finished:
+				return
 			input_phase = InputPhase.WAITING
+			advancing_lock = false
 
 func _on_next() -> void:
 	match state:
@@ -133,10 +147,13 @@ func _show_current() -> void:
 	
 	if beat["bg"] != null and beat["bg"] != "":
 		await _set_background(beat["bg"])
+		if scene_finished:
+			return
 		await get_tree().create_timer(0.25).timeout
-	
+		
 	await _set_character(beat)
-	await get_tree().create_timer(0.1).timeout
+	if scene_finished:
+		return
 	
 	_apply_beat_style(beat) # aplicar estilo al texto
 	label_name_character.text = beat["character"]
@@ -155,10 +172,14 @@ func _show_text(text : String) -> void:
 	input_phase = InputPhase.TYPING
 	
 	for i in text.length():
+		if scene_finished:
+			return
 		if not is_typing:
 			break
 		label_dialogue.text += text[i]
 		await get_tree().create_timer(0.015).timeout
+		if !is_instance_valid(self):
+			return
 		
 	label_dialogue.text = full_text
 	is_typing = false
@@ -198,6 +219,12 @@ func _handle_transition():
 	label_dialogue.text = "Fin de la escena..."
 
 func _finish_scene():
+	if scene_finished:
+		return
+
+	scene_finished = true
+	changing_scene = true
+	set_process_input(false)
 	print("preparando para finalizar la escena...")
 	var save = Managernarrative.save_story_data
 	# RECOMPENSAS
@@ -226,6 +253,7 @@ func _finish_scene():
 	Manageruser.save_global()
 	ManagerGrids.save_game()
 	
+	await get_tree().process_frame
 	get_tree().change_scene_to_file("res://ui/modalStory/StoryHub.tscn")
 
 func _set_character(beat) -> void:
@@ -257,6 +285,8 @@ func _set_character(beat) -> void:
 			0.25
 		)
 		await tween.finished
+		if scene_finished:
+			return
 
 func _set_background(name: String):
 	if name == "" or name == null:
@@ -271,6 +301,10 @@ func _set_background(name: String):
 		current_background = name
 		anim_player.play("fade_out")
 		await anim_player.animation_finished
+		if scene_finished:
+			return
 		texture_background.texture = load(path)
 		anim_player.play("fade_in")
 		await anim_player.animation_finished
+		if scene_finished:
+			return

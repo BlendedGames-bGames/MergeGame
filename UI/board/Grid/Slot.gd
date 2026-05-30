@@ -56,6 +56,9 @@ func _process(_delta):
 			cooldown_bar.visible = false
 		else:
 			update_cooldown_visual()
+	else:
+		cooldown_bar.visible = false
+		cooldown_bar.value = 0.0
 		
 '''Método que se dispara cuando se presiona'''
 func _on_button_down() -> void:
