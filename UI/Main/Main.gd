@@ -1,7 +1,7 @@
 extends Node2D
 class_name Main
 
-@onready var vboxcontainer : VBoxContainer = $ListWorld/Control/ScrollContainer/MarginContainer/VBoxContainer
+@onready var vboxcontainer : VBoxContainer = $ListWorld/Control/ScrollContainer/VBoxContainer
 
 func _ready() -> void:
 	_create_world_cards()

@@ -31,11 +31,12 @@ func load_order(data: OrderData) -> void:
 	# limpiar slots
 	for slot in slots:
 		slot.texture = null
-		slot.visible = false # Ocultamos por defecto
+		
 	# rellenar iconos
 	for i in range(current_data.items_required.size()):
 		if i < slots.size():
 			_fill_slot(i, current_data.items_required[i])
+			
 		
 	check_availability()
 

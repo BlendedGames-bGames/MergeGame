@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dyd8c5psvoxrd"
-path="res://.godot/imported/elias_normal.jpg-cdb9013013c30414c5e9db6c5c3fb53a.ctex"
+uid="uid://d24xcprevs3dl"
+path="res://.godot/imported/icon_crown.png-20da7ce54cb599e8cd8262535d64caab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World2/assets/characters/elias_normal.jpg"
-dest_files=["res://.godot/imported/elias_normal.jpg-cdb9013013c30414c5e9db6c5c3fb53a.ctex"]
+source_file="res://assets/images/icon_crown.png"
+dest_files=["res://.godot/imported/icon_crown.png-20da7ce54cb599e8cd8262535d64caab.ctex"]
 
 [params]
 

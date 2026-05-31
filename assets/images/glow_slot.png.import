@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgarybjv2phpe"
-path="res://.godot/imported/nico_normal2.jpg-91e9637cd1bc8c3b24c2c7c1444e3de1.ctex"
+uid="uid://c3lx3xt2vxqhi"
+path="res://.godot/imported/glow_slot.png-0306d51f24e772fd28bf0a5283bdbcce.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World2/assets/characters/nico_normal2.jpg"
-dest_files=["res://.godot/imported/nico_normal2.jpg-91e9637cd1bc8c3b24c2c7c1444e3de1.ctex"]
+source_file="res://assets/images/glow_slot.png"
+dest_files=["res://.godot/imported/glow_slot.png-0306d51f24e772fd28bf0a5283bdbcce.ctex"]
 
 [params]
 

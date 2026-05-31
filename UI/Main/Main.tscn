@@ -11,15 +11,20 @@ script = ExtResource("1_ll3fq")
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
 [node name="Header" parent="CanvasLayer" instance=ExtResource("2_fxkcq")]
+size_flags_horizontal = 3
 
 [node name="ListWorld" type="Node2D" parent="."]
 
 [node name="Control" type="Control" parent="ListWorld"]
 custom_minimum_size = Vector2(30, 30)
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_right = 720.0
 offset_bottom = 1280.0
+grow_horizontal = 2
+grow_vertical = 2
 
 [node name="TextureBgMain" type="TextureRect" parent="ListWorld/Control"]
 layout_mode = 1
@@ -33,31 +38,25 @@ expand_mode = 4
 
 [node name="ScrollContainer" type="ScrollContainer" parent="ListWorld/Control"]
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = -247.0
-offset_top = 105.0
-offset_right = 362.0
-offset_bottom = 1212.0
+anchor_bottom = 0.5
+offset_left = -263.5
+offset_top = -496.5
+offset_right = 263.5
+offset_bottom = 496.5
 grow_horizontal = 2
+grow_vertical = 2
 draw_focus_border = true
 script = ExtResource("2_hvbcn")
 friction = 15.0
 sensitivity = 0.6
 edge_resistance = 0.4
 
-[node name="MarginContainer" type="MarginContainer" parent="ListWorld/Control/ScrollContainer"]
-layout_mode = 2
-size_flags_horizontal = 0
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 10
-
-[node name="VBoxContainer" type="VBoxContainer" parent="ListWorld/Control/ScrollContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="ListWorld/Control/ScrollContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 20
-alignment = 1

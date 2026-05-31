@@ -101,33 +101,27 @@
 	],
 	"characters": [
 		{
-			"character_id": "alma_normal",
+			"character_id": "alma_chibi",
 			"name": "Alma",
-			"portrait": "res://World/World2/assets/characters/alma_normal.jpg",
+			"portrait": "res://World/World2/assets/characters/alma_chibi.png",
 			"rarity": 2
 		},
 		{
-			"character_id": "elias_normal",
+			"character_id": "elias_chibi",
 			"name": "Elías",
-			"portrait": "res://World/World2/assets/characters/elias_normal.jpg",
+			"portrait": "res://World/World2/assets/characters/elias_chibi.png",
 			"rarity": 3
 		},
 		{
-			"character_id": "nico_normal",
+			"character_id": "nico_chibi",
 			"name": "Elías",
-			"portrait": "res://World/World2/assets/characters/nico_normal.jpg",
+			"portrait": "res://World/World2/assets/characters/nico_chibi.png",
 			"rarity": 3
 		},
 		{
-			"character_id": "nico_normal2",
+			"character_id": "vera_chibi",
 			"name": "Elías",
-			"portrait": "res://World/World2/assets/characters/nico_normal2.jpg",
-			"rarity": 3
-		},
-		{
-			"character_id": "vera_normal",
-			"name": "Elías",
-			"portrait": "res://World/World2/assets/characters/vera_normal.jpg",
+			"portrait": "res://World/World2/assets/characters/vera_chibi.png",
 			"rarity": 3
 		}
 	],

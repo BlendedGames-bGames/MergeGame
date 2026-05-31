@@ -19,12 +19,16 @@ var drag_threshold : int = 24  # umbral de arrastre, para diferenciar entre clic
 
 var is_click : bool = true
 
+# creado para ver la animación de generator
+var ready_generator_tween : Tween
+
 # Referencias a nodos
 @onready var icono_item : TextureRect = $ButtonSlot/IconoItem; 
 @onready var bloqueo_item : TextureRect = $ButtonSlot/BloqueoItem 
 @onready var bloqueo_item_completo : TextureRect = $ButtonSlot/BloqueoCompletoItem
 @onready var button : Button = $ButtonSlot
 @onready var cooldown_bar : TextureProgressBar = $ButtonSlot/CooldownBar
+@onready var crown_overlay : TextureRect = %CrownOverlay
 var icono_bloqueo : Texture2D
 var icono_bloqueo_completo : Texture2D
 var tex_slot : Texture2D
@@ -106,22 +110,44 @@ func on_slot_clicked() -> void:
 			
 '''Método para actualizar el dibujo de tiempo de los generadores'''
 func update_cooldown_visual() -> void:
-	#print(cooldown_bar.value)
 	if slot_item != null and slot_item.is_item_generator():
-		
 		var gen : ItemGenerator = slot_item
-		gen.update_state_from_time()  # actualizo tiempo y obtengo el tiempo restante
+		gen.update_state_from_time()
 		var remaining = gen.get_remaining_cooldown()
-		
+
 		if remaining > 0:
+			# Está en cooldown → mostrar barra y detener animación
 			cooldown_bar.visible = true
 			cooldown_bar.value = lerp(cooldown_bar.value, remaining / gen.cooldown_max, 0.2)
+			_stop_ready_animation()
 		else:
+			# Cooldown terminado → ocultar barra y arrancar animación
 			cooldown_bar.visible = false
 			cooldown_bar.value = 0.0
-			
+			_start_ready_animation()
 	else:
 		cooldown_bar.visible = false
+		_stop_ready_animation()
+
+func _start_ready_animation():
+	if ready_generator_tween and ready_generator_tween.is_running():
+		return # ya está corriendo
+	if bloqueo_item_completo.texture != null or bloqueo_item.texture != null:
+		return # no se puede ver mientras esta bloqueado
+	%GlowOverlay.visible = true
+	ready_generator_tween = create_tween()
+	ready_generator_tween.set_loops()
+	ready_generator_tween.tween_property(%GlowOverlay, "modulate:a", 0.8, 0.6) # aparece con transparencia suave
+	ready_generator_tween.tween_property(%GlowOverlay, "modulate:a", 0.5, 1.0) # mantiene brillo tenue más tiempo
+	ready_generator_tween.tween_property(%GlowOverlay, "modulate:a", 0.1, 1.2) # se desvanece lentamente sin desaparecer
+
+
+func _stop_ready_animation():
+	if ready_generator_tween:
+		ready_generator_tween.kill()
+		ready_generator_tween = null
+	%GlowOverlay.visible = false
+
 	
 func set_texture_slot():
 	texture_slot.texture = tex_slot

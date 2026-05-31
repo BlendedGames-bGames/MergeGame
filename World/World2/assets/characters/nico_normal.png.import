@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6clcr6rcatfh"
-path="res://.godot/imported/vera_normal.jpg-6fad595bc2672677f87a33e39e5c49a1.ctex"
+uid="uid://iwwg1ce2m81i"
+path="res://.godot/imported/nico_normal.png-79fb06a35f604da17677743fe90edd52.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World2/assets/characters/vera_normal.jpg"
-dest_files=["res://.godot/imported/vera_normal.jpg-6fad595bc2672677f87a33e39e5c49a1.ctex"]
+source_file="res://World/World2/assets/characters/nico_normal.png"
+dest_files=["res://.godot/imported/nico_normal.png-79fb06a35f604da17677743fe90edd52.ctex"]
 
 [params]
 

@@ -1,15 +1,18 @@
-[gd_scene load_steps=4 format=3 uid="uid://bn3t1g2rx366h"]
+[gd_scene load_steps=7 format=3 uid="uid://bn3t1g2rx366h"]
 
 [ext_resource type="Script" uid="uid://elctdykqy0hd" path="res://ui/board/Grid/Slot.gd" id="1_vqo0j"]
 [ext_resource type="Texture2D" uid="uid://b55smnsamn5pe" path="res://assets/pngtree-progress.png" id="2_4h18v"]
+[ext_resource type="Texture2D" uid="uid://dx6ojx7xikida" path="res://World/World1/assets/other/slot96x96.png" id="2_f2fkc"]
 [ext_resource type="Texture2D" uid="uid://cv81i2w1dmbsf" path="res://assets/pngtree-under.png" id="2_ncnge"]
+[ext_resource type="Texture2D" uid="uid://d1uul68whhodf" path="res://assets/images/glow_battery.png" id="3_pvbwg"]
+[ext_resource type="Texture2D" uid="uid://d24xcprevs3dl" path="res://assets/images/icon_crown.png" id="6_38rui"]
 
 [node name="Slot" type="Control"]
-custom_minimum_size = Vector2(98, 98)
+custom_minimum_size = Vector2(90, 90)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 98.0
-offset_bottom = 98.0
+offset_right = 64.0
+offset_bottom = 64.0
 script = ExtResource("1_vqo0j")
 
 [node name="TextureRectSlot" type="TextureRect" parent="."]
@@ -19,19 +22,15 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_f2fkc")
+expand_mode = 3
+stretch_mode = 5
 
 [node name="ButtonSlot" type="Button" parent="."]
-custom_minimum_size = Vector2(96, 96)
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -48.0
-offset_top = -48.0
-offset_right = 48.0
-offset_bottom = 48.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 flat = true
@@ -46,27 +45,45 @@ grow_vertical = 2
 mouse_filter = 2
 expand_mode = 3
 
+[node name="GlowOverlay" type="TextureRect" parent="ButtonSlot"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 1
+offset_right = 42.0
+offset_bottom = 40.0
+texture = ExtResource("3_pvbwg")
+expand_mode = 3
+stretch_mode = 5
+
 [node name="CooldownBar" type="TextureProgressBar" parent="ButtonSlot"]
 visible = false
 layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -36.0
-offset_top = -37.0
-offset_right = 324.0
-offset_bottom = 323.0
-grow_horizontal = 0
-grow_vertical = 0
-scale = Vector2(0.1, 0.1)
+offset_left = 59.0
+offset_top = 58.0
+offset_right = 419.0
+offset_bottom = 418.0
+scale = Vector2(0.08, 0.08)
 max_value = 1.0
 step = 0.0
 fill_mode = 4
 texture_under = ExtResource("2_ncnge")
 texture_progress = ExtResource("2_4h18v")
 tint_progress = Color(0.853157, 0.628521, 0.443838, 1)
+
+[node name="CrownOverlay" type="TextureRect" parent="ButtonSlot"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -35.0
+offset_right = 41.0
+grow_vertical = 0
+texture = ExtResource("6_38rui")
+expand_mode = 3
+stretch_mode = 5
 
 [node name="BloqueoItem" type="TextureRect" parent="ButtonSlot"]
 layout_mode = 1

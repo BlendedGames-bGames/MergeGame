@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3n6mb2vsla0l"
-path="res://.godot/imported/nico_normal.jpg-f8d83d06675a0020f2037f42fc94dd8a.ctex"
+uid="uid://dc68rrogwn806"
+path="res://.godot/imported/alma_chibi.png-8ec0f8dad79cfae6b16f7995dd9b41a9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World2/assets/characters/nico_normal.jpg"
-dest_files=["res://.godot/imported/nico_normal.jpg-f8d83d06675a0020f2037f42fc94dd8a.ctex"]
+source_file="res://World/World2/assets/characters/alma_chibi.png"
+dest_files=["res://.godot/imported/alma_chibi.png-8ec0f8dad79cfae6b16f7995dd9b41a9.ctex"]
 
 [params]
 

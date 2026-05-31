@@ -17,6 +17,7 @@ var gridLogic := GridLogic.new()
 # Referencias a otros nodos
 @export var gridContainer : GridContainer # contenedor de Slot's de UI
 @onready var label_aviso: Label = %LabelAviso
+
 var inventory_button: Control
 
 func _ready() -> void: 
@@ -68,6 +69,12 @@ func _update_slot_ui(index: int) -> void:
 		# bloqueo completo
 		if item.get_item_bloqueado_completo():
 			slot.set_slot_bloqueo_completo()
+			
+		# corona
+		if not item.get_item_is_fusion(): # se alcanzó máximo
+			slot.crown_overlay.visible = true
+		else:
+			slot.crown_overlay.visible = false
 	
 '''Método para sincronizar UI y guardar'''
 func _commit(indices: Array):
