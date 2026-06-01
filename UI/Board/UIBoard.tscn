@@ -1,6 +1,7 @@
-[gd_scene load_steps=8 format=3 uid="uid://c1cbpg31luq54"]
+[gd_scene load_steps=9 format=3 uid="uid://c1cbpg31luq54"]
 
 [ext_resource type="Script" uid="uid://d67oltfwyhr2" path="res://ui/board/UIBoard.gd" id="1_lobgg"]
+[ext_resource type="Texture2D" uid="uid://ciri0t8l3lsme" path="res://assets/images/background_board.png" id="2_vx8wj"]
 [ext_resource type="PackedScene" uid="uid://dbg7qcc1moyd4" path="res://ui/components/order/ContentScrollView.tscn" id="3_cp2yj"]
 [ext_resource type="PackedScene" uid="uid://da6i1m00omp67" path="res://ui/board/Grid/Grid.tscn" id="3_eqnha"]
 [ext_resource type="Texture2D" uid="uid://c0n42wyq5o4ko" path="res://assets/images/icon_book.png" id="4_tnpgn"]
@@ -13,13 +14,22 @@ script = ExtResource("1_lobgg")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 
+[node name="BackgroundBoard" type="TextureRect" parent="CanvasLayer"]
+unique_name_in_owner = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_vx8wj")
+
 [node name="Grid" parent="CanvasLayer" instance=ExtResource("3_eqnha")]
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 38.0
+offset_left = 35.0
 offset_top = -990.0
-offset_right = 692.0
+offset_right = 689.0
 offset_bottom = -148.0
 grow_vertical = 0
 
@@ -32,10 +42,10 @@ offset_bottom = 366.0
 [node name="BottomBar" type="Node2D" parent="CanvasLayer"]
 
 [node name="World" type="Button" parent="CanvasLayer/BottomBar"]
-offset_left = 582.0
-offset_top = 1175.0
-offset_right = 690.0
-offset_bottom = 1263.0
+offset_left = 590.0
+offset_top = 1147.0
+offset_right = 698.0
+offset_bottom = 1235.0
 scale = Vector2(1.2, 1.2)
 theme_override_font_sizes/font_size = 32
 icon = ExtResource("4_tnpgn")
@@ -46,12 +56,12 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 142.0
-offset_top = 1191.0
+offset_top = 1166.0
 offset_right = 142.0
-offset_bottom = 1191.0
+offset_bottom = 1166.0
 grow_vertical = 0
 
 [node name="Storage" parent="CanvasLayer/BottomBar" instance=ExtResource("9_ymw51")]
-position = Vector2(-5, 21)
+position = Vector2(-9, -1)
 
 [node name="Header" parent="CanvasLayer" instance=ExtResource("7_va83g")]

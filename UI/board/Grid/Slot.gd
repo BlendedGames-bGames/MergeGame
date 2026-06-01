@@ -29,6 +29,8 @@ var ready_generator_tween : Tween
 @onready var button : Button = $ButtonSlot
 @onready var cooldown_bar : TextureProgressBar = $ButtonSlot/CooldownBar
 @onready var crown_overlay : TextureRect = %CrownOverlay
+@onready var glow_overlay : TextureRect = %GlowOverlay
+
 var icono_bloqueo : Texture2D
 var icono_bloqueo_completo : Texture2D
 var tex_slot : Texture2D
@@ -58,11 +60,20 @@ func _process(_delta):
 	if slot_item is ItemGenerator:
 		if dragging:
 			cooldown_bar.visible = false
+			glow_overlay.visible = false
+			
 		else:
 			update_cooldown_visual()
+			
 	else:
 		cooldown_bar.visible = false
 		cooldown_bar.value = 0.0
+		
+	if slot_item is ItemBase and not slot_item.get_item_is_fusion():
+		if dragging:
+			crown_overlay.visible = false
+		else:
+			crown_overlay.visible = true
 		
 '''Método que se dispara cuando se presiona'''
 func _on_button_down() -> void:
@@ -141,13 +152,11 @@ func _start_ready_animation():
 	ready_generator_tween.tween_property(%GlowOverlay, "modulate:a", 0.5, 1.0) # mantiene brillo tenue más tiempo
 	ready_generator_tween.tween_property(%GlowOverlay, "modulate:a", 0.1, 1.2) # se desvanece lentamente sin desaparecer
 
-
 func _stop_ready_animation():
 	if ready_generator_tween:
 		ready_generator_tween.kill()
 		ready_generator_tween = null
 	%GlowOverlay.visible = false
-
 	
 func set_texture_slot():
 	texture_slot.texture = tex_slot
@@ -203,15 +212,5 @@ func play_select_feedback() -> void:
 	icono_item.scale = Vector2.ONE
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_OUT)
-	tween.tween_property(
-		icono_item,
-		"scale",
-		Vector2(1.04, 1.04),
-		0.10
-	)
-	tween.tween_property(
-		icono_item,
-		"scale",
-		Vector2.ONE,
-		0.14
-	)
+	tween.tween_property(icono_item, "scale", Vector2(1.04, 1.04), 0.10)
+	tween.tween_property(icono_item, "scale", Vector2.ONE, 0.14)

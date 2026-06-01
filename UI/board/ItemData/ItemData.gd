@@ -24,11 +24,19 @@ func _ready():
 func show_item(item: ItemBase, slot: Slot) -> void:
 	if item == null:
 		return
+		btn_sold.visible = false
 	
 	last_item_selected = item
 	last_slot_selected = slot
 	label_item_name.text = item.nombre + " (LV" + str(item.nivel) + ")"
 	label_time_item.text = ""
+	
+	# habilitar botón de vender
+	if last_item_selected.is_item_generator() or last_item_selected is LimitedGenerator or last_item_selected is ItemModifier or last_item_selected.bloqueado != false or last_item_selected.bloqueado_completo != false:
+		btn_sold.visible = false
+	else:
+		btn_sold.visible = true
+	
 	
 	# descripciones según si se puede seguir fusionando
 	if last_item_selected.get_item_is_fusion():

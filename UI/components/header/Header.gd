@@ -27,6 +27,7 @@ func _ready() -> void:
 		_on_energy_changed(Manageruser.get_total_energy())
 		_on_coin_changed(Manageruser.coin)
 		label_level.text = "Lv " + str(Manageruser.level)
+		label_energy.add_theme_color_override("font_color", Color(0,0,0,1)) # negro inicial
 	
 	btn_profile_lsg.pressed.connect(_on_open_profile)
 
@@ -37,6 +38,12 @@ func _on_energy_changed(new_value: float) -> void:
 	# Mostrar directamente el total (base + bonus)
 	label_energy.text = str(int(Manageruser.get_total_energy()))
 	var tween = create_tween()
+	
+	if Manageruser.get_total_energy() == 0:
+		label_energy.add_theme_color_override("font_color", Color.RED)
+	else:
+		label_energy.remove_theme_color_override("font_color")
+	
 	tween.tween_property(label_energy, "scale", Vector2(1.2, 1.2), 0.1)
 	tween.tween_property(label_energy, "scale", Vector2(1.0, 1.0), 0.1)
 

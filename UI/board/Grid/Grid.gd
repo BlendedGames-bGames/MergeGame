@@ -58,6 +58,7 @@ func _update_slot_ui(index: int) -> void:
 	var slot = slots[index]
 	var item = gridItems.get_item_by_index(index)
 	# limpiar
+	slot.crown_overlay.visible = false
 	slot.empty_slot()
 	slot.empty_slot_bloqueo()
 	slot.empty_slot_bloqueo_completo()
