@@ -39,7 +39,7 @@
 			"generator_data": {
 				"uses_max": 1,
 				"items": [
-					{"id": "energy1", "prob": 1},
+					{"id": "energy1", "prob": 1}
 				]
 			},
 			"nivel": 1,
@@ -173,7 +173,7 @@
 			{"slot": 22, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
 			{"slot": 27, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
 			{"slot": 32, "id": "energy1", "bloqueado": false, "bloqueado_completo": false},
-			{"slot": 37, "id": "energia_100", "bloqueado": false, "bloqueado_completo": false},
+			{"slot": 37, "id": "energia_100", "bloqueado": false, "bloqueado_completo": false}
 		]
 	},
 	"grid_inventory_layout": {

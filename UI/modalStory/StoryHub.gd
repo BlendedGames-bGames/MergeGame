@@ -124,17 +124,21 @@ func _spawn_animated_objects(objects: Array[AnimatedObjectConfig]):
 	print("Entrando a limpiar!")
 	# Limpia objetos previos si ya existían
 	for child in $ObjtAnimated.get_children():
-		if child is AnimatedSprite2D:
+		if child is AnimatedSprite2D or TextureRect:
 			child.queue_free()
 
 	# Instancia cada objeto animado
 	for obj in objects:
-		print("Colocando objeto!")
-		var anim_sprite = AnimatedSprite2D.new()
-		anim_sprite.sprite_frames = load(obj.src)
-		anim_sprite.position = obj.position
-		print("posicion: ", obj.position)
-		anim_sprite.scale = obj.scale
-		anim_sprite.z_index = obj.z_index
-		anim_sprite.play("default") # nombre de la animación en SpriteFrames
-		bg_main.add_child(anim_sprite)
+		if obj.src.ends_with(".png") or obj.src.ends_with(".jpg"):
+			# es una imagen
+			continue
+		else:
+			print("Colocando objeto!")
+			var anim_sprite = AnimatedSprite2D.new()
+			anim_sprite.sprite_frames = load(obj.src)
+			anim_sprite.position = obj.position
+			print("posicion: ", obj.position)
+			anim_sprite.scale = obj.scale
+			anim_sprite.z_index = obj.z_index
+			anim_sprite.play("default") # nombre de la animación en SpriteFrames
+			bg_main.add_child(anim_sprite)
