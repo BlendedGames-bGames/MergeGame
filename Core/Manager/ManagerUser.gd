@@ -15,6 +15,7 @@ signal exp_changed(new_exp)
 var next_energy_time : float = 0.0 
 var initialized := false
 var batch_start_energy := 0.0
+var pending_notices : Array = [] # lista de notificaciones por dar
 
 '''
 Para evitar sufrir por cada linea de energia usada, las agrupo antes de guardarlas en sensor logger
@@ -148,6 +149,7 @@ func subtract_coin(amount: float):
 
 func add_exp(amount: float):
 	exp += amount
+	pending_notices.append({ "type": "exp", "value": amount })
 	_check_level_up()
 
 # --- LÓGICA INTERNA ---
@@ -186,10 +188,17 @@ func _check_level_up():
 	while exp >= required:
 		exp -= required
 		level += 1
+		ManagerAudio.play_sfx(preload("res://assets/sound/sfx/universfield-level-up-05-326133.ogg"))
+		pending_notices.append({ "type": "level", "value": level })
 		required = _exp_required_for_next_level()
 
 func _exp_required_for_next_level() -> float:
 	return 100.0 + (level - 1) * 50.0 
+
+func consume_notices() -> Array:
+	var notices = pending_notices.duplicate()
+	pending_notices.clear()
+	return notices
 
 # --- HELPERS DE TIEMPO PARA UI ---
 

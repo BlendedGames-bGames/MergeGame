@@ -16,3 +16,11 @@ Se agradece a los siguientes autores por sus contribuciones:
 
 - Sound Effect by [u_vdwj1c20kz](https://pixabay.com/es/users/u_vdwj1c20kz-50311970/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=342335)
   from [Pixabay](https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=342335)
+
+- Sound Effect by [Tithuh] (https://pixabay.com/users/tithuh-55562289/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=528919)
+  from [Pixabay](https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=528919)
+
+- Sound Effect by [Universfield] (https://pixabay.com/users/universfield-28281460/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=326133)
+  from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=326133)
+
+Sound Effect by <a href="">Universfield</a> from <a href="">Pixabay</a>

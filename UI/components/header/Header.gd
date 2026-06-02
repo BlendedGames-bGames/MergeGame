@@ -30,6 +30,13 @@ func _ready() -> void:
 		label_energy.add_theme_color_override("font_color", Color(0,0,0,1)) # negro inicial
 	
 	btn_profile_lsg.pressed.connect(_on_open_profile)
+	
+	for notice in Manageruser.consume_notices():
+		if notice.type == "exp":
+			_on_exp_changed(notice.value)
+		elif notice.type == "level":
+			_on_level_up(notice.value)
+
 
 func _process(_delta: float) -> void:
 	_update_energy_countdown()

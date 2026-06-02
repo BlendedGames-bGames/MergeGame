@@ -52,20 +52,8 @@ func _ready():
 	continue_icon.visible = false
 	
 	var tween = create_tween().set_loops()
-
-	tween.tween_property(
-		continue_icon,
-		"modulate:a",
-		0.2,
-		0.6
-	)
-
-	tween.tween_property(
-		continue_icon,
-		"modulate:a",
-		1.0,
-		0.6
-	)
+	tween.tween_property(continue_icon, "modulate:a", 0.2, 0.6)
+	tween.tween_property(continue_icon, "modulate:a", 1.0, 0.6)
 	
 	if Managernarrative.save_story_data and Managernarrative.current_dialogue: # si llega dialogo
 		var dialogue = Managernarrative.current_dialogue
@@ -230,6 +218,9 @@ func _finish_scene():
 	# RECOMPENSAS
 	Manageruser.subtract_coin(save.pending_coins_required)
 	Manageruser.add_exp(save.pending_exp)
+	
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/tithuh-level-up-02-528919.ogg"))
+	
 	for reward_id in save.pending_rewards_id:
 		var item = ManagerConfig.world_config.get_item_by_id(reward_id)
 		if item:

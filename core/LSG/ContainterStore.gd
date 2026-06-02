@@ -140,12 +140,7 @@ func _redeem_item(data: Dictionary):
 	api_core.redeem(token, player_id, item_data)
 
 func _on_redeem_success(data: Dictionary):
-	var dialog = AcceptDialog.new()
-	dialog.dialog_text = "¡Canje exitoso!\nNuevo balance: %s" % data["resulting_balance"]
-	add_child(dialog)
-	dialog.popup_centered()
 	# Aquí ya puedo entregar el item
-	
 	print("Canjeando ítem:", current_item)
 	if current_item != "":
 		ManagerStack.add_item_stack(current_item) # lo mando al stack
@@ -163,7 +158,6 @@ func _on_redeem_failed(error: String):
 	dialog.dialog_text = "Error al canjear: " + error
 	add_child(dialog)
 	dialog.popup_centered()
-
 		
 func _go_back(): # regresar a profile
 	emit_signal("go_back")

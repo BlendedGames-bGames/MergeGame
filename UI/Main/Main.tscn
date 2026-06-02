@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://68otoy1a2a3m" path="res://ui/main/Main.gd" id="1_ll3fq"]
 [ext_resource type="PackedScene" uid="uid://dx8ksmai4k02t" path="res://ui/components/header/Header.tscn" id="2_fxkcq"]
 [ext_resource type="Script" uid="uid://ci3gedsjyy1kq" path="res://ui/main/ScrollContainerV.gd" id="2_hvbcn"]
-[ext_resource type="Texture2D" uid="uid://cjm6vysjxr5ip" path="res://assets/images/ChatGPT Image 20 may 2026, 01_51_41 p.m..png" id="3_jgv4d"]
+[ext_resource type="Texture2D" uid="uid://2nu2xepbft2q" path="res://assets/images/image-0061535b-15a2-4fc2-bdfb-afecc33beded.jpg" id="2_jgv4d"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -21,7 +21,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("3_jgv4d")
+texture = ExtResource("2_jgv4d")
 expand_mode = 5
 
 [node name="ScrollContainer" type="ScrollContainer" parent="."]
@@ -51,6 +51,4 @@ theme_override_constants/separation = 20
 
 [node name="Header" parent="." instance=ExtResource("2_fxkcq")]
 layout_mode = 1
-offset_top = 30.0
-offset_bottom = 30.0
 size_flags_horizontal = 3

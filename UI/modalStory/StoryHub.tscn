@@ -50,10 +50,14 @@ grow_vertical = 2
 [node name="LabelStatusServer" type="Label" parent="Control"]
 unique_name_in_owner = true
 layout_mode = 1
-offset_left = 200.0
-offset_top = 200.0
-offset_right = 496.0
-offset_bottom = 241.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -148.0
+offset_top = 334.0
+offset_right = 148.0
+offset_bottom = 375.0
+grow_horizontal = 2
 text = "ESTADO: INACTIVO"
 
 [node name="ButtonStartModal" type="Button" parent="Control"]
@@ -125,5 +129,3 @@ icon = ExtResource("6_67bou")
 icon_alignment = 1
 
 [node name="Header" parent="." instance=ExtResource("2_1qxn1")]
-offset_top = 30.0
-offset_bottom = 30.0

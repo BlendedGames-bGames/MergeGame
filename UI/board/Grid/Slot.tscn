@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=3 uid="uid://bn3t1g2rx366h"]
 
 [ext_resource type="Script" uid="uid://elctdykqy0hd" path="res://ui/board/Grid/Slot.gd" id="1_vqo0j"]
-[ext_resource type="Texture2D" uid="uid://b55smnsamn5pe" path="res://assets/pngtree-progress.png" id="2_4h18v"]
+[ext_resource type="Texture2D" uid="uid://b55smnsamn5pe" path="res://assets/images/pngtree-progress.png" id="2_4h18v"]
 [ext_resource type="Texture2D" uid="uid://dx6ojx7xikida" path="res://World/World1/assets/other/slot96x96.png" id="2_f2fkc"]
-[ext_resource type="Texture2D" uid="uid://cv81i2w1dmbsf" path="res://assets/pngtree-under.png" id="2_ncnge"]
+[ext_resource type="Texture2D" uid="uid://cv81i2w1dmbsf" path="res://assets/images/pngtree-under.png" id="2_ncnge"]
 [ext_resource type="Texture2D" uid="uid://d1uul68whhodf" path="res://assets/images/glow_battery.png" id="3_pvbwg"]
 [ext_resource type="Texture2D" uid="uid://d24xcprevs3dl" path="res://assets/images/icon_crown.png" id="6_38rui"]
 

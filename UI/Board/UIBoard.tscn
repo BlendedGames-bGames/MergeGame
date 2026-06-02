@@ -7,7 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://1cxwbtoxpkh3" path="res://assets/images/icon_box1.png" id="5_kgi80"]
 [ext_resource type="Texture2D" uid="uid://chpdpnpokraaw" path="res://assets/images/icon_book1.png" id="5_tpj8f"]
 [ext_resource type="Texture2D" uid="uid://b3v8cvrfeq3s1" path="res://assets/images/icon_book2.png" id="6_kgi80"]
-[ext_resource type="Texture2D" uid="uid://cm5rdj8hkqo64" path="res://assets/images/icon_box2.png" id="6_we4aq"]
+[ext_resource type="Texture2D" uid="uid://dd7k831kyg7ad" path="res://assets/images/icon_box2.png" id="6_we4aq"]
 [ext_resource type="PackedScene" uid="uid://dkb58r12ar8ut" path="res://ui/board/ItemData/ItemData.tscn" id="7_3jw1a"]
 [ext_resource type="PackedScene" uid="uid://dx8ksmai4k02t" path="res://ui/components/header/Header.tscn" id="7_va83g"]
 [ext_resource type="PackedScene" uid="uid://b6ndklertjeuk" path="res://ui/inventory/Inventory.tscn" id="11_we4aq"]
@@ -60,8 +60,8 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -140.0
-offset_right = 130.0
+offset_top = -119.0
+offset_right = 118.0
 grow_vertical = 0
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -90,8 +90,9 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -120.0
-offset_top = -140.0
+offset_left = -119.0
+offset_top = -118.0
+offset_right = 1.0
 grow_horizontal = 0
 grow_vertical = 0
 texture_normal = ExtResource("5_tpj8f")
@@ -99,8 +100,6 @@ texture_hover = ExtResource("6_kgi80")
 stretch_mode = 5
 
 [node name="Header" parent="CanvasLayer" instance=ExtResource("7_va83g")]
-offset_top = 30.0
-offset_bottom = 30.0
 metadata/_edit_use_anchors_ = true
 
 [node name="Inventory" parent="CanvasLayer" instance=ExtResource("11_we4aq")]
