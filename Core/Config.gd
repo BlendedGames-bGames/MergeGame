@@ -11,14 +11,6 @@ const ref1 = preload("res://World/World1/world1.tres")
 
 func _ready():
 	_scan_worlds()
-	
-	# Configuraciones de tamaño
-	if OS.get_name() == "Android":
-		ProjectSettings.set_setting("display/window/stretch/mode", "expand")
-		ProjectSettings.set_setting("display/window/stretch/aspect", "expand")
-	else:
-		ProjectSettings.set_setting("display/window/stretch/mode", "2d")
-		ProjectSettings.set_setting("display/window/stretch/aspect", "keep")
 
 func _scan_worlds():
 	var root_path = "res://World/"

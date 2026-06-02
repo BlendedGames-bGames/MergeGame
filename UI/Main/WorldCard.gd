@@ -19,4 +19,5 @@ func _ready():
 	
 func _entry_world():
 	print("ENTRAR A MUNDO:", world_res)
+	
 	emit_signal("world_selected", world_res)

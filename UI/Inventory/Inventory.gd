@@ -15,16 +15,12 @@ var tipo: ManagerGrids.GridType # tipo de grilla MAIN o INVENTORY
 # Referencias a nodos
 @onready var gridContainer : GridContainer = $VBoxContainer/MarginContainer/GridContainer
 @onready var button_cerrar : Button = $VBoxContainer/Panel/MarginContainer/ButtonCerrar
-@onready var button_inventory : Button = $"../ButtonInventory"
 @onready var inv = $"."
-@onready var area = $"../Area"
 
 func _ready():
 	# agregar señal
-	button_inventory.pressed.connect(_open_inventory)
 	button_cerrar.pressed.connect(_closed_inventory)
-	button_inventory.add_to_group("inventory_button")
-	area.gui_input.connect(_on_overlay_clicked) # señal para conectar cuando se hace click en el area
+	#area.gui_input.connect(_on_overlay_clicked) # señal para conectar cuando se hace click en el area
 	
 	for child in gridContainer.get_children():
 		if child is Slot:
@@ -110,16 +106,16 @@ func delete_item_to_inventory(slot_index: int) -> void:
 func _closed_inventory():
 	inv.visible = false
 	inv_open = false
-	area.visible = false
+	#area.visible = false
 
 '''Método para abrir el inventario'''
 func _open_inventory():
 	if not inv_open:
 		inv.visible = true
-		area.visible = true
+		#area.visible = true
 	else:
 		inv.visible = false
-		area.visible = false
+		#area.visible = false
 		
 	inv_open = !inv_open
 

@@ -1,13 +1,16 @@
-[gd_scene load_steps=9 format=3 uid="uid://c1cbpg31luq54"]
+[gd_scene load_steps=12 format=3 uid="uid://c1cbpg31luq54"]
 
 [ext_resource type="Script" uid="uid://d67oltfwyhr2" path="res://ui/board/UIBoard.gd" id="1_lobgg"]
 [ext_resource type="Texture2D" uid="uid://ciri0t8l3lsme" path="res://assets/images/background_board.png" id="2_vx8wj"]
 [ext_resource type="PackedScene" uid="uid://dbg7qcc1moyd4" path="res://ui/components/order/ContentScrollView.tscn" id="3_cp2yj"]
 [ext_resource type="PackedScene" uid="uid://da6i1m00omp67" path="res://ui/board/Grid/Grid.tscn" id="3_eqnha"]
-[ext_resource type="Texture2D" uid="uid://c0n42wyq5o4ko" path="res://assets/images/icon_book.png" id="4_tnpgn"]
+[ext_resource type="Texture2D" uid="uid://1cxwbtoxpkh3" path="res://assets/images/icon_box1.png" id="5_kgi80"]
+[ext_resource type="Texture2D" uid="uid://chpdpnpokraaw" path="res://assets/images/icon_book1.png" id="5_tpj8f"]
+[ext_resource type="Texture2D" uid="uid://b3v8cvrfeq3s1" path="res://assets/images/icon_book2.png" id="6_kgi80"]
+[ext_resource type="Texture2D" uid="uid://cm5rdj8hkqo64" path="res://assets/images/icon_box2.png" id="6_we4aq"]
 [ext_resource type="PackedScene" uid="uid://dkb58r12ar8ut" path="res://ui/board/ItemData/ItemData.tscn" id="7_3jw1a"]
 [ext_resource type="PackedScene" uid="uid://dx8ksmai4k02t" path="res://ui/components/header/Header.tscn" id="7_va83g"]
-[ext_resource type="PackedScene" uid="uid://cxsbg8n6na4pp" path="res://ui/inventory/Storage.tscn" id="9_ymw51"]
+[ext_resource type="PackedScene" uid="uid://b6ndklertjeuk" path="res://ui/inventory/Inventory.tscn" id="11_we4aq"]
 
 [node name="UIBoard" type="Node2D"]
 script = ExtResource("1_lobgg")
@@ -28,40 +31,82 @@ anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 35.0
-offset_top = -990.0
+offset_top = -967.0
 offset_right = 689.0
-offset_bottom = -148.0
+offset_bottom = -125.0
 grow_vertical = 0
 
 [node name="ContentScrollView" parent="CanvasLayer" instance=ExtResource("3_cp2yj")]
 offset_left = 1.0
 offset_top = 96.0
 offset_right = 311.0
-offset_bottom = 366.0
+offset_bottom = 406.0
 
-[node name="BottomBar" type="Node2D" parent="CanvasLayer"]
-
-[node name="World" type="Button" parent="CanvasLayer/BottomBar"]
-offset_left = 590.0
-offset_top = 1147.0
-offset_right = 698.0
-offset_bottom = 1235.0
-scale = Vector2(1.2, 1.2)
-theme_override_font_sizes/font_size = 32
-icon = ExtResource("4_tnpgn")
-icon_alignment = 1
-
-[node name="ItemData" parent="CanvasLayer/BottomBar" instance=ExtResource("7_3jw1a")]
+[node name="BottomBar" type="Control" parent="CanvasLayer"]
+layout_mode = 3
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 142.0
-offset_top = 1166.0
-offset_right = 142.0
-offset_bottom = 1166.0
+offset_top = -134.0
+offset_right = 721.0
 grow_vertical = 0
 
-[node name="Storage" parent="CanvasLayer/BottomBar" instance=ExtResource("9_ymw51")]
-position = Vector2(-9, -1)
+[node name="ButtonInventory" type="TextureButton" parent="CanvasLayer/BottomBar"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_top = -140.0
+offset_right = 130.0
+grow_vertical = 0
+size_flags_horizontal = 0
+size_flags_vertical = 4
+texture_normal = ExtResource("5_kgi80")
+texture_hover = ExtResource("6_we4aq")
+stretch_mode = 5
+
+[node name="ItemData" parent="CanvasLayer/BottomBar" instance=ExtResource("7_3jw1a")]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -242.5
+offset_top = -101.0
+offset_right = 242.5
+offset_bottom = 0.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="World" type="TextureButton" parent="CanvasLayer/BottomBar"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -120.0
+offset_top = -140.0
+grow_horizontal = 0
+grow_vertical = 0
+texture_normal = ExtResource("5_tpj8f")
+texture_hover = ExtResource("6_kgi80")
+stretch_mode = 5
 
 [node name="Header" parent="CanvasLayer" instance=ExtResource("7_va83g")]
+metadata/_edit_use_anchors_ = true
+
+[node name="Inventory" parent="CanvasLayer" instance=ExtResource("11_we4aq")]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -245.0
+offset_top = -242.0
+offset_right = 245.0
+offset_bottom = 242.0
+grow_horizontal = 2
+grow_vertical = 2

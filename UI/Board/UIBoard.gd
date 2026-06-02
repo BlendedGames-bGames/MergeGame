@@ -2,8 +2,6 @@ extends Node2D
 class_name UIBoard
 
 # Otras variables
-var inv
-var button_inventory
 var panel_store
 
 # Referencias a nodos
@@ -12,8 +10,11 @@ var panel_store
 @onready var itemdata : ItemData = $CanvasLayer/BottomBar/ItemData
 @onready var contentscrollview : ContentScrollView = $CanvasLayer/ContentScrollView
 @onready var storage = $CanvasLayer/BottomBar/Storage
-@onready var button_world : Button = $CanvasLayer/BottomBar/World
+@onready var button_world : TextureButton = $CanvasLayer/BottomBar/World
 @onready var header : Header = $CanvasLayer/Header
+@onready var button_inventory : TextureButton = $CanvasLayer/BottomBar/ButtonInventory
+@onready var inv = $CanvasLayer/Inventory
+
 
 func _ready() -> void:
 	_init_references()
@@ -32,8 +33,6 @@ func _connect_signals():
 	
 '''Método que busca referencias'''
 func _init_references():
-	inv = storage.get_node("Inventory")
-	button_inventory = storage.get_node("ButtonInventory")
 	panel_store = header.get_node("LoggerLSG/PanelContainerStore")
 	
 '''Método que carga mundo'''
@@ -75,6 +74,8 @@ func _setup_grids() -> void:
 	board.set_tipo_grid(tipo_main)
 	board.set_grid_items(grid_main)
 	
+	button_inventory.add_to_group("inventory_button")
+	button_inventory.pressed.connect(inv._open_inventory)
 	inv.set_tipo_grid(tipo_inv)
 	inv.set_grid_items(grid_inv)
 	
