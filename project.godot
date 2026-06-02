@@ -30,16 +30,16 @@ config/icon="res://icon.svg"
 
 [autoload]
 
-Manageruser="*res://core/manager/ManagerUser.gd"
-Systemfusion="*res://core/Fusion/SystemFusion.gd"
 config="*res://core/Config.gd"
+Manageruser="*res://core/manager/ManagerUser.gd"
+ManagerConfig="*res://core/manager/ManagerConfig.gd"
+Systemfusion="*res://core/Fusion/SystemFusion.gd"
 Managernarrative="*res://core/manager/ManagerNarrative.gd"
 Managerorder="*res://core/manager/ManagerOrder.gd"
-ManagerConfig="*res://core/manager/ManagerConfig.gd"
+ManagerSession="*res://core/manager/ManagerSession.gd"
 ManagerGrids="*res://core/manager/ManagerGrids.gd"
 ManagerStack="*res://core/manager/ManagerStack.gd"
 ManagerApi="*res://core/manager/ManagerApi.gd"
-ManagerSession="*res://core/manager/ManagerSession.gd"
 ManagerAudio="*res://core/manager/ManagerAudio.gd"
 
 [display]

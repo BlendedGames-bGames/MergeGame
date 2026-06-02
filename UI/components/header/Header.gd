@@ -1,7 +1,7 @@
 extends Control
 class_name Header
 
-@onready var btn_profile_lsg : Button = %ButtonProfileLSG
+@onready var btn_profile_lsg : TextureButton = %ButtonProfileLSG
 @onready var label_energy: Label = %LabelEnergy
 @onready var label_energy_time: Label = %LabelEnergyTime
 @onready var label_coin : Label = %LabelCoin

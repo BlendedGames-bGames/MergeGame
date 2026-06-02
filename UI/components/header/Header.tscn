@@ -10,25 +10,26 @@
 [node name="Header" type="Control"]
 layout_mode = 3
 anchors_preset = 0
+offset_top = 40.0
+offset_bottom = 40.0
 script = ExtResource("1_mq06g")
 
-[node name="PanelContainer" type="PanelContainer" parent="."]
-layout_mode = 1
-offset_right = 720.0
-offset_bottom = 96.0
-
-[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 2
+offset_left = 70.0
+offset_top = 8.0
+offset_right = 648.0
+offset_bottom = 88.0
 size_flags_horizontal = 4
 theme_override_constants/separation = 60
 alignment = 1
 
-[node name="TextureLevel" type="TextureRect" parent="PanelContainer/HBoxContainer"]
+[node name="TextureLevel" type="TextureRect" parent="HBoxContainer"]
 layout_mode = 2
 texture = ExtResource("1_da6qg")
 expand_mode = 2
 
-[node name="LabelLevel" type="Label" parent="PanelContainer/HBoxContainer/TextureLevel"]
+[node name="LabelLevel" type="Label" parent="HBoxContainer/TextureLevel"]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 8
@@ -47,21 +48,21 @@ text = "LV 1"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainerEnergy" type="HBoxContainer" parent="PanelContainer/HBoxContainer"]
+[node name="HBoxContainerEnergy" type="HBoxContainer" parent="HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_constants/separation = 5
 
-[node name="TextureEnergy" type="TextureRect" parent="PanelContainer/HBoxContainer/HBoxContainerEnergy"]
+[node name="TextureEnergy" type="TextureRect" parent="HBoxContainer/HBoxContainerEnergy"]
 layout_mode = 2
 texture = ExtResource("2_6fymo")
 expand_mode = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer/HBoxContainer/HBoxContainerEnergy"]
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/HBoxContainerEnergy"]
 layout_mode = 2
 theme_override_constants/separation = -5
 
-[node name="LabelEnergy" type="Label" parent="PanelContainer/HBoxContainer/HBoxContainerEnergy/VBoxContainer"]
+[node name="LabelEnergy" type="Label" parent="HBoxContainer/HBoxContainerEnergy/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
@@ -69,7 +70,7 @@ text = "0"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="LabelEnergyTime" type="Label" parent="PanelContainer/HBoxContainer/HBoxContainerEnergy/VBoxContainer"]
+[node name="LabelEnergyTime" type="Label" parent="HBoxContainer/HBoxContainerEnergy/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
@@ -77,23 +78,26 @@ text = "00:00"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainerCoin" type="HBoxContainer" parent="PanelContainer/HBoxContainer"]
+[node name="HBoxContainerCoin" type="HBoxContainer" parent="HBoxContainer"]
 layout_mode = 2
 
-[node name="TextureCoin" type="TextureRect" parent="PanelContainer/HBoxContainer/HBoxContainerCoin"]
+[node name="TextureCoin" type="TextureRect" parent="HBoxContainer/HBoxContainerCoin"]
 layout_mode = 2
 texture = ExtResource("3_v4wr8")
 expand_mode = 2
 
-[node name="LabelCoin" type="Label" parent="PanelContainer/HBoxContainer/HBoxContainerCoin"]
+[node name="LabelCoin" type="Label" parent="HBoxContainer/HBoxContainerCoin"]
 unique_name_in_owner = true
 layout_mode = 2
 text = "0"
 
-[node name="ButtonProfileLSG" type="Button" parent="PanelContainer/HBoxContainer"]
+[node name="ButtonProfileLSG" type="TextureButton" parent="HBoxContainer"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-icon = ExtResource("4_i1phh")
+size_flags_horizontal = 0
+texture_normal = ExtResource("4_i1phh")
+stretch_mode = 5
 
 [node name="LabelAvisoExp" type="Label" parent="."]
 unique_name_in_owner = true

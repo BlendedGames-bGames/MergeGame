@@ -34,6 +34,7 @@ func _ready() -> void:
 	button_closed_session.pressed.connect(_logout)
 	button_send.pressed.connect(_check_credentials)
 	
+	panelstore.item_redeemed.connect(_on_item_redeemed)
 	button_canjear.pressed.connect(_open_store)
 	panelstore.go_back.connect(_close_store)
 	
@@ -125,12 +126,13 @@ func _on_points_success(data: Array) -> void:
 	puntos[2].text = str(puntos_afectivo)
 	puntos[3].text = str(puntos_mental)
 	puntos[4].text = str(puntos_linguistico)
-	set_total_puntos()
 	panelprofile.visible = true
-	
-func set_total_puntos():
-	var total_puntos = puntos_afectivo + puntos_fisico + puntos_linguistico + puntos_mental + puntos_social
-	puntos[5].text = "Total puntos: " + str(total_puntos)
+
+'''Método para refrescar los puntos de profile'''
+func _on_item_redeemed():
+	var token = ManagerSession.get_token()
+	var player_id = ManagerSession.user_data["id_players"]
+	api_core.get_points(token, player_id) # refresca puntos
 
 func _open_store():
 	panelprofile.visible = false

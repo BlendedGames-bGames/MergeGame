@@ -58,4 +58,5 @@ func check_availability() -> void:
 
 func _on_deliver_pressed() -> void:
 	# Emitimos la señal para que el ScrollView y el ManagerOrder procesen el pago y el borrado
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/u_vdwj1c20kz-coin-collision-sound-342335.ogg"))
 	emit_signal("order_completed", current_data)

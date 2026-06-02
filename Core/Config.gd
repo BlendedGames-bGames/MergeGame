@@ -8,7 +8,7 @@ var current_characters_dir: String = ""
 var current_backgrounds_dir: String = ""
 
 const ref1 = preload("res://World/World1/world1.tres")
-
+		
 func _ready():
 	_scan_worlds()
 
@@ -49,7 +49,22 @@ func _scan_worlds():
 			# Solo agregar si encontró raíz válido
 			if world_entry.has("res") or world_entry.has("json"):
 				list_worlds.append(world_entry)
-				
+
+				# Cargar el mundo para obtener su id
+				var world_path = world_entry.get("res", world_entry.get("json", ""))
+				ManagerConfig.load_world(world_path)
+
+				var id_world = ManagerConfig.get_id_world()
+				var save_path = "user://savegame_world_%s.tres" % str(id_world)
+
+				if not FileAccess.file_exists(save_path):
+					print("No existe save para mundo ", id_world, ", poblando desde config...")
+					ManagerGrids.populate_grid_from_config(ManagerGrids.GridType.MAIN)
+					ManagerGrids.populate_grid_from_config(ManagerGrids.GridType.INVENTORY)
+					ManagerGrids.save_game()
+					
+				ManagerConfig.world_config = null
+
 		folder_name = dir.get_next()
 	dir.list_dir_end()
 	

@@ -9,8 +9,8 @@
 PanelContainer/styles/panel = SubResource("StyleBoxEmpty_thgtn")
 
 [node name="Grid" type="PanelContainer" node_paths=PackedStringArray("gridContainer")]
-offset_right = 472.0
-offset_bottom = 608.0
+offset_right = 654.0
+offset_bottom = 842.0
 theme = SubResource("Theme_s8nyg")
 script = ExtResource("1_0nhro")
 gridContainer = NodePath("GridContainer")

@@ -1,7 +1,7 @@
-extends Node2D
+extends Control
 class_name Main
 
-@onready var vboxcontainer : VBoxContainer = $ListWorld/Control/ScrollContainer/VBoxContainer
+@onready var vboxcontainer : VBoxContainer = $ScrollContainer/VBoxContainer
 
 func _ready() -> void:
 	_create_world_cards()

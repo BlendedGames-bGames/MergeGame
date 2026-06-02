@@ -92,7 +92,7 @@ theme_override_constants/separation = 20
 [node name="ButtonOnSesionLSG" type="Button" parent="PanelContainerLogin/MarginContainer/VBoxContainer/MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 22
+theme_override_font_sizes/font_size = 28
 text = "Iniciar sesión"
 
 [node name="PanelContainerProfile" type="Panel" parent="."]
@@ -174,10 +174,12 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
+theme_override_font_sizes/font_size = 22
 text = "Cerrar sesión"
 
 [node name="GridContainer" type="GridContainer" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2"]
 layout_mode = 2
+size_flags_horizontal = 4
 theme_override_constants/h_separation = 30
 columns = 5
 
@@ -261,18 +263,11 @@ theme_override_font_sizes/font_size = 22
 text = "00"
 horizontal_alignment = 1
 
-[node name="LabelTotalP" type="Label" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 24
-text = "TOTAL puntos: 0"
-
 [node name="ButtonCanjear" type="Button" parent="PanelContainerProfile/MarginContainer/VBoxContainer/VBoxContainer2"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 4
+theme_override_font_sizes/font_size = 28
 text = "Canjear puntos"
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainerProfile/MarginContainer/VBoxContainer"]
@@ -332,6 +327,7 @@ horizontal_alignment = 1
 
 [node name="ButtonGoback" type="Button" parent="PanelContainerStore/MarginContainer/VBoxContainer3/MarginContainer2/VBoxContainer"]
 layout_mode = 2
+theme_override_font_sizes/font_size = 24
 text = "Volver"
 
 [node name="HSeparator" type="HSeparator" parent="PanelContainerStore/MarginContainer/VBoxContainer3"]

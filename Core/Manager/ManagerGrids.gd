@@ -123,6 +123,7 @@ func populate_grid_from_config(tipo: int) -> void:
 	
 	if grid.array_items.size() == 0:
 		grid.create_items_array(area)
+		
 	# No sobreescribir si ya hay datos 
 	if not grid._is_grid_empty():
 		return
