@@ -45,6 +45,20 @@ func _update_modal(scene_info: Dictionary):
 		scene_info["scene_number"]
 		)
 		
+	if reward_item == null:
+		var payload := {
+			"scene_name": "FIN DE LA HISTORIA",
+			"exp": 0,
+			"coins_required": 0,
+			"rewards_id": [],
+			"story_id": int(scene_info["story_id"]),
+			"scene_id": int(scene_info["scene_id"]),
+			"end_story": true   # flag especial
+		}
+		emit_signal("update_modal", payload)
+		return
+
+		
 	save.pending_exp = (reward_item.exp) if reward_item != null else 0
 	save.pending_coins_required = (reward_item.coins_required) if reward_item != null else 0
 	save.pending_rewards_id = (reward_item.rewards_id) if reward_item != null else []
@@ -73,6 +87,7 @@ func _on_scene_data(data: Dictionary, ok: bool):
 	loading_story = false
 	if not ok:
 		modal_story.show_error()
+		emit_signal("update_modal", null)
 		return
 	_update_modal(data)
 	cached_scene_info = data

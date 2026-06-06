@@ -80,6 +80,10 @@ func load_world(path: String) -> WorldConfig:
 	if texture_main_world_path != "":
 		world.texture_main_world = load(texture_main_world_path)
 
+	var texture_board_world_path = data.get("texture_board_world", "")
+	if texture_board_world_path != "":
+		world.texture_board_world = load(texture_board_world_path)
+
 	'''lista de objetos animados'''
 	var objs_data = data.get("animated_objects", [])
 	world.animated_objects = _parse_animated_objects(objs_data)

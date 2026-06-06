@@ -33,6 +33,7 @@ horizontal_alignment = 1
 [node name="LabelTitleScene" type="Label" parent="MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_vertical = 3
 theme_override_font_sizes/font_size = 24
 text = "NOMBRE DE LA ESCENA"
 horizontal_alignment = 1
@@ -40,6 +41,7 @@ vertical_alignment = 1
 
 [node name="LabelReward" type="Label" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
+size_flags_vertical = 0
 theme_override_font_sizes/font_size = 22
 text = "recompensas"
 horizontal_alignment = 1

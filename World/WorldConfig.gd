@@ -41,6 +41,7 @@ arreglados en el aspecto visual :v
 
 # Imagen que sale en el menu de tareas del mundo
 @export var texture_main_world : Texture2D
+@export var texture_board_world : Texture2D
 
 # Objetos animados para la pantalla de tarea
 @export var animated_objects: Array[AnimatedObjectConfig] = []

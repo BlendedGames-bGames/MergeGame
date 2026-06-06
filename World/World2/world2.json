@@ -17,6 +17,7 @@
 		}
 	],
 	"texture_main_world": "res://World/World2/assets/background/restaurante_interior_luz_vacio.jpg",
+	"texture_board_world": "res://World/World2/assets/background/board.jpg",
 	"items": [
 		{
 			"item_id": "energy1",

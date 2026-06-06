@@ -14,7 +14,7 @@ var panel_store
 @onready var header : Header = $CanvasLayer/Header
 @onready var button_inventory : TextureButton = $CanvasLayer/BottomBar/ButtonInventory
 @onready var inv = $CanvasLayer/Inventory
-
+@onready var background_board = %BackgroundBoard
 
 func _ready() -> void:
 	_init_references()
@@ -82,6 +82,9 @@ func _setup_grids() -> void:
 	# Conectar señales entre grillas
 	inv.item_to_grid.connect(board.add_item_to_grid)
 	board.item_to_inventory.connect(inv.add_item_to_inventory)
+	
+	if ManagerConfig.world_config and ManagerConfig.world_config.texture_board_world != null:
+		background_board.texture = ManagerConfig.world_config.texture_board_world
 	
 	for slot in board.slots:
 		if ManagerConfig.world_config and ManagerConfig.world_config.bloqueo_parcial and ManagerConfig.world_config.texture_slot:
