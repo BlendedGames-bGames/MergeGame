@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dam6ndc2kx58d"
-path="res://.godot/imported/icon_box2.png-87a991d9ec9aad3a41e39755d8f74dd3.ctex"
+uid="uid://dck5eepwsnc8x"
+path="res://.godot/imported/restaurante_interior_vacio1.jpg-390182f3b0232dd116e240296ba2743b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/fonts/icon_box2.png"
-dest_files=["res://.godot/imported/icon_box2.png-87a991d9ec9aad3a41e39755d8f74dd3.ctex"]
+source_file="res://World/World2/assets/background/restaurante_interior_vacio1.jpg"
+dest_files=["res://.godot/imported/restaurante_interior_vacio1.jpg-390182f3b0232dd116e240296ba2743b.ctex"]
 
 [params]
 

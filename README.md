@@ -23,4 +23,7 @@ Se agradece a los siguientes autores por sus contribuciones:
 - Sound Effect by [Universfield] (https://pixabay.com/users/universfield-28281460/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=326133)
   from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=326133)
 
-Sound Effect by <a href="">Universfield</a> from <a href="">Pixabay</a>
+### Fuentes utilizadas
+- Comic Neue (Craig Rozynski, Hrant Papazian)  
+  Licencia: SIL Open Font License 1.1  
+  https://openfontlicense.org

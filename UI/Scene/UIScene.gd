@@ -7,11 +7,19 @@ class_name UIScene
 @onready var texture_background : TextureRect = %TextureBackgroundScene
 @onready var btn_next : Button = %ButtonNextDialogue
 @onready var anim_player: AnimationPlayer = $UI/AnimationPlayer
-@onready var continue_icon = %ContinueIcon
+@onready var continue_icon : TextureRect = %ContinueIcon
 @onready var container_text : Control = $UI/CanvasLayerSceneWorld/Control/ContainerDialogue
+
+@onready var panel_name : PanelContainer = $UI/CanvasLayerSceneWorld/Control/ContainerDialogue/PanelContainer2
+@onready var panel_text : PanelContainer = $UI/CanvasLayerSceneWorld/Control/ContainerDialogue/PanelContainer
 
 var ruta_characters = config.current_characters_dir
 var ruta_backgrounds = config.current_backgrounds_dir
+
+var normal_font: Font
+var italic_font: Font
+var bold_font: Font
+var original_icon_color
 
 # para salto de texto
 var is_typing := false
@@ -50,6 +58,12 @@ func _ready():
 	label_dialogue.autowrap_mode = TextServer.AUTOWRAP_WORD
 	character_original_pos = texture_character.position
 	continue_icon.visible = false
+	
+	normal_font = load("res://assets/fonts/ComicNeue-Regular.ttf")
+	italic_font = load("res://assets/fonts/ComicNeue-Italic.ttf")
+	bold_font = load("res://assets/fonts/ComicNeue-Bold.ttf")
+	
+	original_icon_color = continue_icon.self_modulate
 	
 	var tween = create_tween().set_loops()
 	tween.tween_property(continue_icon, "modulate:a", 0.2, 0.6)
@@ -185,26 +199,49 @@ func _fade_dialogue_in():
 	)
 	await tween.finished
 
+func _reset_style():
+	label_name_character.visible = true
+	panel_name.visible = true
+	label_dialogue.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
+	label_dialogue.add_theme_font_override("font", normal_font)
+	label_name_character.add_theme_font_override("font", bold_font)
+	label_dialogue.add_theme_color_override("font_color",Color.NAVY_BLUE)
+	label_name_character.add_theme_color_override("font_color",Color.NAVY_BLUE)
+	texture_character.visible = true
+	continue_icon.self_modulate = original_icon_color
+
 func _apply_beat_style(beat):
-	if beat["type"] != null:
-		container_text.visible = true
-	else:
+	_reset_style()
+
+	if beat["type"] == null:
 		container_text.visible = false
-	
-	if beat["type"] == "narracion":
-		label_name_character.visible = false
-		label_dialogue.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		texture_character.modulate = Color(1,1,1,0.85)
-	else:
-		label_name_character.visible = true
-		label_dialogue.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
-		texture_character.modulate = Color(1,1,1,1)
+		return
+
+	container_text.visible = true
+	match beat["type"]:
+		"dialogo":
+			label_name_character.visible = true
+			panel_name.visible = true
+			label_name_character.add_theme_font_override("font", bold_font)
+			label_dialogue.add_theme_font_override("font", normal_font)
+			panel_text.self_modulate = Color(1,1,1)
+
+		"pensamiento":
+			label_name_character.visible = true
+			panel_name.visible = true
+			label_name_character.add_theme_font_override("font", italic_font)
+			label_dialogue.add_theme_font_override("font", italic_font)
+			panel_text.self_modulate = Color(1,1,1)
+
+		"narracion":
+			label_name_character.visible = false
+			panel_name.visible = false
+			label_dialogue.add_theme_color_override("font_color", Color(1,1,1,1)) # blanco sólido
+			panel_text.self_modulate = Color(0,0,0,0.6) # negro con 70% opacidad
+			continue_icon.self_modulate = Color(1,1,1,1) # blanco sólido
 
 func _handle_transition():
 	print("preparando transicion...")
-	texture_character.texture = null
-	label_name_character.text = ""
-	label_dialogue.text = "Fin de la escena..."
 
 func _finish_scene():
 	if scene_finished:
