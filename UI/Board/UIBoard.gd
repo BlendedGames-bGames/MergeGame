@@ -58,6 +58,7 @@ func _on_world_loaded():
 	# sincronizar ui
 	board.sync_ui()
 	inv.sync_inventory_ui()
+	contentscrollview.update_change_icon()
 	
 '''Método que configura la grilla de MAIN e INVENTORY'''
 func _setup_grids() -> void:
@@ -97,10 +98,6 @@ func _setup_grids() -> void:
 		if ManagerConfig.world_config and ManagerConfig.world_config.texture_slot_inv:
 			slot.tex_slot = ManagerConfig.world_config.texture_slot_inv
 			slot.set_texture_slot()
-	
-	# Poblar SOLO si están vacías
-	await ManagerGrids.populate_grid_from_config(tipo_main)
-	await ManagerGrids.populate_grid_from_config(tipo_inv)
 	
 	# Sincronizar lo visual
 	board.sync_ui()

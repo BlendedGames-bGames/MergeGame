@@ -62,8 +62,8 @@ func _scan_worlds():
 					ManagerGrids.populate_grid_from_config(ManagerGrids.GridType.MAIN)
 					ManagerGrids.populate_grid_from_config(ManagerGrids.GridType.INVENTORY)
 					ManagerGrids.save_game()
-					
-				ManagerConfig.world_config = null
+				else:
+					print("Save ya existe para mundo ", id_world, ", no se pobla ni guarda")
 
 		folder_name = dir.get_next()
 	dir.list_dir_end()

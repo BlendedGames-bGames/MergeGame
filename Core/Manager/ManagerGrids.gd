@@ -170,14 +170,34 @@ func get_item_from_config(id: String) -> ItemBase:
 	
 '''Método para salvar progreso de la grilla'''
 func save_game():
+	var id_world = ManagerConfig.get_id_world()
+	if id_world == null or id_world == -1:
+		push_error("No hay id_world válido para guardar juego")
+		return
+	
+	var main_grid = get_grid(GridType.MAIN)
+	var inv_grid = get_grid(GridType.INVENTORY)
+	if main_grid == null or inv_grid == null:
+		push_error("No hay grillas válidas para guardar")
+		return
+	if main_grid.array_items.is_empty() and inv_grid.array_items.is_empty():
+		push_warning("Intento de guardar con grillas vacías, cancelado")
+		return
+	
 	var save := SaveGame.new()
-	save.grid_main_data = get_grid(GridType.MAIN).serialize()
-	save.grid_inventory_data = get_grid(GridType.INVENTORY).serialize()
+	save.grid_main_data = main_grid.serialize()
+	save.grid_inventory_data = inv_grid.serialize()
 	save.stack_data = ManagerStack.serialize()
 	save.orders_data = Managerorder.serialize()
-	var filename = "user://savegame_world_%s.tres" % str(ManagerConfig.get_id_world())
-	ResourceSaver.save(save, filename)
-	print("Juego guardado")
+	
+	var filename = "user://savegame_world_%s.tres" % str(id_world)
+	var err = ResourceSaver.save(save, filename)
+	if err == OK:
+		print("Juego guardado:", filename)
+	else:
+		push_error("Error al guardar juego: %s" % str(err))
+
+
 
 '''Método para cargar progreso de la grilla'''
 func load_game():

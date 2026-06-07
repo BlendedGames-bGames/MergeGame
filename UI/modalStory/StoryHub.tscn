@@ -1,9 +1,10 @@
-[gd_scene load_steps=7 format=3 uid="uid://bjrvy266l7d84"]
+[gd_scene load_steps=8 format=3 uid="uid://bjrvy266l7d84"]
 
 [ext_resource type="Script" uid="uid://bda3lfoaxv1c4" path="res://ui/modalStory/StoryHub.gd" id="1_bwh6h"]
 [ext_resource type="PackedScene" uid="uid://dx8ksmai4k02t" path="res://ui/components/header/Header.tscn" id="2_1qxn1"]
 [ext_resource type="Texture2D" uid="uid://dylc0mkxa5clb" path="res://assets/circulo96x97.png" id="2_427i8"]
 [ext_resource type="PackedScene" uid="uid://t5h5mfqoif5k" path="res://ui/modalStory/ModalStory.tscn" id="2_bwh6h"]
+[ext_resource type="Texture2D" uid="uid://dqpxshaq5uaiq" path="res://World/World2/assets/background/res_vacio_dia.jpg" id="2_ewmts"]
 [ext_resource type="Texture2D" uid="uid://dlx3qx4bkphkv" path="res://assets/images/icon_board.png" id="5_67bou"]
 [ext_resource type="Texture2D" uid="uid://bwm4fph70moib" path="res://assets/images/icon_map.png" id="6_67bou"]
 
@@ -23,6 +24,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_ewmts")
 expand_mode = 3
 stretch_mode = 4
 

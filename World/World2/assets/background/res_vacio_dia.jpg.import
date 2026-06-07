@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b8f4f78rvpmkb"
-path="res://.godot/imported/restaurante_atardecer2.jpg-c2bc3293f1d22e844247a7c01aadfbc6.ctex"
+uid="uid://dqpxshaq5uaiq"
+path="res://.godot/imported/res_vacio_dia.jpg-5f5c9146faf0dbd2921c3ec0c6330be0.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World2/assets/background/restaurante_atardecer2.jpg"
-dest_files=["res://.godot/imported/restaurante_atardecer2.jpg-c2bc3293f1d22e844247a7c01aadfbc6.ctex"]
+source_file="res://World/World2/assets/background/res_vacio_dia.jpg"
+dest_files=["res://.godot/imported/res_vacio_dia.jpg-5f5c9146faf0dbd2921c3ec0c6330be0.ctex"]
 
 [params]
 

@@ -11,12 +11,12 @@
 		{
 			"id": "plant",
 			"src": "res://World/World2/assets/animations/planta.tres",
-			"position": [100, 790],
+			"position": [100, 750],
 			"scale": [2, 2],
 			"z_index": 1
 		}
 	],
-	"texture_main_world": "res://World/World2/assets/background/restaurante_interior_luz_vacio.jpg",
+	"texture_main_world": "res://World/World2/assets/background/res_vacio_dia.jpg",
 	"texture_board_world": "res://World/World2/assets/background/board.jpg",
 	"items": [
 		{
@@ -124,6 +124,18 @@
 			"name": "Elías",
 			"portrait": "res://World/World2/assets/characters/vera_chibi.png",
 			"rarity": 3
+		},
+		{
+			"character_id": "mujer",
+			"name": "Mujer casada",
+			"portrait": "res://World/World2/assets/characters/mujer.png",
+			"rarity": 3
+		},
+		{
+			"character_id": "hombre",
+			"name": "Hombre casado",
+			"portrait": "res://World/World2/assets/characters/hombre.png",
+			"rarity": 3
 		}
 	],
 	"reward_config": {
@@ -148,6 +160,34 @@
 				"rewards_id": ["cafe2"],
 				"exp": 100,
 				"coins_required": 20
+			},
+			{
+				"chapter": 1,
+				"scene": 4,
+				"rewards_id": ["cafe2", "cafe1"],
+				"exp": 100,
+				"coins_required": 20
+			},
+			{
+				"chapter": 1,
+				"scene": 5,
+				"rewards_id": ["cafe2"],
+				"exp": 100,
+				"coins_required": 20
+			},
+			{
+				"chapter": 1,
+				"scene": 6,
+				"rewards_id": ["cafe2", "cafe1", "cafe2"],
+				"exp": 100,
+				"coins_required": 20
+			},
+			{
+				"chapter": 1,
+				"scene": 7,
+				"rewards_id": ["cafe2"],
+				"exp": 120,
+				"coins_required": 10
 			}
 		]
 	},

@@ -144,28 +144,29 @@ func _show_current() -> void:
 	can_advance = false
 	is_transitioning = true
 	continue_icon.visible = false
+	
 	var beat = beats[current_index]
 	print("MOSTRANDO: ", current_index, " ", beat["type"], " ", beat["text"])
 	
+	# Fondo primero
 	if beat["bg"] != null and beat["bg"] != "":
 		await _set_background(beat["bg"])
 		if scene_finished:
 			return
 		await get_tree().create_timer(0.25).timeout
-		
+	
+	# setear la imagen de character
 	await _set_character(beat)
-	if scene_finished:
-		return
 	
-	_apply_beat_style(beat) # aplicar estilo al texto
+	# luego el texto
+	_apply_beat_style(beat)
 	label_name_character.text = beat["character"]
-	
-	label_dialogue.text = "" # limpiar
-	#await _fade_dialogue_in()
+	label_dialogue.text = ""
 	await _show_text(beat["text"])
 	
 	is_transitioning = false
 	can_advance = true
+
 
 func _show_text(text : String) -> void:
 	is_typing = true
@@ -191,12 +192,7 @@ func _show_text(text : String) -> void:
 func _fade_dialogue_in():
 	container_text.modulate.a = 0
 	var tween = create_tween()
-	tween.tween_property(
-		container_text,
-		"modulate:a",
-		1.0,
-		0.15
-	)
+	tween.tween_property(container_text, "modulate:a", 1.0, 0.15)
 	await tween.finished
 
 func _reset_style():
@@ -205,8 +201,8 @@ func _reset_style():
 	label_dialogue.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	label_dialogue.add_theme_font_override("font", normal_font)
 	label_name_character.add_theme_font_override("font", bold_font)
-	label_dialogue.add_theme_color_override("font_color",Color.NAVY_BLUE)
-	label_name_character.add_theme_color_override("font_color",Color.NAVY_BLUE)
+	label_dialogue.add_theme_color_override("font_color",Color(0.1, 0.1, 0.1, 1))
+	label_name_character.add_theme_color_override("font_color",Color(0.1, 0.1, 0.1, 1))
 	texture_character.visible = true
 	continue_icon.self_modulate = original_icon_color
 
@@ -222,14 +218,12 @@ func _apply_beat_style(beat):
 		"dialogo":
 			label_name_character.visible = true
 			panel_name.visible = true
-			label_name_character.add_theme_font_override("font", bold_font)
 			label_dialogue.add_theme_font_override("font", normal_font)
 			panel_text.self_modulate = Color(1,1,1)
 
 		"pensamiento":
 			label_name_character.visible = true
 			panel_name.visible = true
-			label_name_character.add_theme_font_override("font", italic_font)
 			label_dialogue.add_theme_font_override("font", italic_font)
 			panel_text.self_modulate = Color(1,1,1)
 
@@ -250,39 +244,25 @@ func _finish_scene():
 	scene_finished = true
 	changing_scene = true
 	set_process_input(false)
-	print("preparando para finalizar la escena...")
+	print("Finalizando escena...")
+
 	var save = Managernarrative.save_story_data
-	# RECOMPENSAS
-	Manageruser.subtract_coin(save.pending_coins_required)
-	Manageruser.add_exp(save.pending_exp)
-	
-	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/tithuh-level-up-02-528919.ogg"))
-	
-	for reward_id in save.pending_rewards_id:
-		var item = ManagerConfig.world_config.get_item_by_id(reward_id)
-		if item:
-			print("recompensa: ", item.nombre)
-			ManagerStack.add_item_stack(item.item_id)
-	ManagerStack.emit_signal("update_icon_stack")
-	
-	# actualizando progreso
-	save.current_scene_id = save.pending_scene_id
-	save.story_id = save.pending_story_id
-	
-	# reset de lo pendiente
-	save.pending_exp = 0
-	save.pending_coins_required = 0
-	var nulo : Array[String] = []
-	save.pending_rewards_id = nulo
-	save.pending_scene_id = -1
-	save.pending_story_id = -1
-	
-	Managernarrative.save_story()
-	Manageruser.save_global()
-	ManagerGrids.save_game()
-	
+	if save == null:
+		push_error("No hay datos de historia para finalizar")
+		return
+
+	# Recompensas
+	_apply_rewards(save)
+	# Progreso narrativo
+	_update_progress(save)
+	# Reset de pendientes
+	_reset_pending(save)
+	# guardar
+	_safe_save_all()
+
 	await get_tree().process_frame
 	get_tree().change_scene_to_file("res://ui/modalStory/StoryHub.tscn")
+
 
 func _set_character(beat) -> void:
 	var emotion = beat["emotion"]
@@ -300,30 +280,24 @@ func _set_character(beat) -> void:
 		texture_character.modulate.a = 0
 		texture_character.position = character_original_pos + Vector2(20, 0)
 		var tween = create_tween()
-		tween.parallel().tween_property(
-			texture_character,
-			"modulate:a",
-			1.0,
-			0.25
-		)
-		tween.parallel().tween_property(
-			texture_character,
-			"position",
-			character_original_pos,
-			0.25
-		)
+		tween.parallel().tween_property(texture_character,"modulate:a", 1.0, 0.25)
+		tween.parallel().tween_property(texture_character,"position", character_original_pos, 0.25)
 		await tween.finished
 		if scene_finished:
 			return
 
 func _set_background(name: String):
+	container_text.visible = false
+	texture_character.visible = false
+	
 	if name == "" or name == null:
 		texture_background.texture = null
 		current_background = ""
 		return
-	# evitar rehacer fade si es mismo fondo
+	
 	if current_background == name:
 		return
+	
 	var path = ruta_backgrounds + name
 	if ResourceLoader.exists(path):
 		current_background = name
@@ -334,5 +308,44 @@ func _set_background(name: String):
 		texture_background.texture = load(path)
 		anim_player.play("fade_in")
 		await anim_player.animation_finished
-		if scene_finished:
-			return
+
+func _apply_rewards(save):
+	Manageruser.subtract_coin(save.pending_coins_required)
+	Manageruser.add_exp(save.pending_exp)
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/tithuh-level-up-02-528919.ogg"))
+
+	for reward_id in save.pending_rewards_id:
+		var item = ManagerConfig.world_config.get_item_by_id(reward_id)
+		if item:
+			print("Recompensa: ", item.nombre)
+			ManagerStack.add_item_stack(item.item_id)
+	ManagerStack.emit_signal("update_icon_stack")
+
+func _update_progress(save):
+	save.current_scene_id = save.pending_scene_id
+	save.story_id = save.pending_story_id
+
+func _reset_pending(save):
+	save.pending_exp = 0
+	save.pending_coins_required = 0
+	var nulo : Array[String] = []
+	save.pending_rewards_id = nulo
+	save.pending_scene_id = -1
+	save.pending_story_id = -1
+
+func _safe_save_all():
+	# Validar antes de guardar
+	if Managernarrative.save_story_data != null:
+		Managernarrative.save_story()
+	else:
+		push_warning("No se guardó historia: datos nulos")
+
+	if Manageruser != null:
+		Manageruser.save_global()
+	else:
+		push_warning("No se guardó global: Manageruser nulo")
+
+	if ManagerGrids.get_grid(ManagerGrids.GridType.MAIN) != null:
+		ManagerGrids.save_game()
+	else:
+		push_warning("No se guardó juego: grilla principal nula")

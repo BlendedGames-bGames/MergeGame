@@ -210,6 +210,7 @@ func time_to_next_energy() -> int:
 # --- SISTEMA DE GUARDADO ---
 
 func save_global():
+	var filename = "user://savegame_global.tres"
 	var save := SaveGlobal.new()
 	save.user_level = level
 	save.user_energy_base = energy_base
@@ -218,8 +219,18 @@ func save_global():
 	save.user_exp = exp
 	save.user_next_energy_time = int(next_energy_time)
 	
-	ResourceSaver.save(save, "user://savegame_global.tres")
-	print("Datos guardados")
+	# Validar existencia
+	if FileAccess.file_exists(filename):
+		print("Archivo global ya existe, sobrescribiendo...")
+	else:
+		print("Creando archivo global nuevo...")
+	
+	var err = ResourceSaver.save(save, filename)
+	if err == OK:
+		print("Datos globales guardados en:", filename)
+	else:
+		push_error("Error al guardar datos globales: %s" % str(err))
+
 
 func load_global():
 	var save = load("user://savegame_global.tres") as SaveGlobal

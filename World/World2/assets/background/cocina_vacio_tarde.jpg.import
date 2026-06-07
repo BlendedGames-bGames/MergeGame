@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlxyt6govwxk2"
-path="res://.godot/imported/image-cIknYl7gqbdpX7vQUYYaR-slot-0.jpg-409c53aa428dd73816091e883d736823.ctex"
+uid="uid://nndiil1gco5"
+path="res://.godot/imported/cocina_vacio_tarde.jpg-ed582ca3a0642d4702f68577c9da38ef.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World2/assets/background/image-cIknYl7gqbdpX7vQUYYaR-slot-0.jpg"
-dest_files=["res://.godot/imported/image-cIknYl7gqbdpX7vQUYYaR-slot-0.jpg-409c53aa428dd73816091e883d736823.ctex"]
+source_file="res://World/World2/assets/background/cocina_vacio_tarde.jpg"
+dest_files=["res://.godot/imported/cocina_vacio_tarde.jpg-ed582ca3a0642d4702f68577c9da38ef.ctex"]
 
 [params]
 
