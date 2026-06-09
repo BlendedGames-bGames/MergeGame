@@ -39,7 +39,7 @@ var character_original_pos : Vector2
 enum DialogueState {
 	START,
 	DIALOGUE,
-	TRANSITION
+	END
 }
 
 var state : DialogueState = DialogueState.START
@@ -135,10 +135,9 @@ func _on_next() -> void:
 				current_index += 1
 				await _show_current()
 			else:
-				state = DialogueState.TRANSITION
-				await _handle_transition()
-		DialogueState.TRANSITION:
-			_finish_scene()
+				state = DialogueState.END
+				_finish_scene()
+			
 
 func _show_current() -> void:
 	can_advance = false
@@ -233,9 +232,6 @@ func _apply_beat_style(beat):
 			label_dialogue.add_theme_color_override("font_color", Color(1,1,1,1)) # blanco sólido
 			panel_text.self_modulate = Color(0,0,0,0.6) # negro con 70% opacidad
 			continue_icon.self_modulate = Color(1,1,1,1) # blanco sólido
-
-func _handle_transition():
-	print("preparando transicion...")
 
 func _finish_scene():
 	if scene_finished:

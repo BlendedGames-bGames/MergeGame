@@ -59,7 +59,8 @@ func complete_order(order: OrderData) -> void:
 	remove_order(order)
 	if list_order.size() <= REFILL_THRESHOLD:
 		refill_orders()
-	ManagerGrids.save_game()
+	ManagerGrids.save_game() # guardar estado de grilla
+	Manageruser.save_global() # guardar monedas ganadas
 	
 func refill_orders() -> void:
 	var attempts := 0

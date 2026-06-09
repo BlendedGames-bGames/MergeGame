@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cu4tlo3qn3udt"
-path="res://.godot/imported/mujer.png-dac857e39ff9b8b8d6411ad6dc22839a.ctex"
+uid="uid://bxtbpn1qqlq6k"
+path="res://.godot/imported/hombre_casado.png-fba55a53c9ecde7f64fc37ff69aadeb1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://World/World2/assets/characters/mujer.png"
-dest_files=["res://.godot/imported/mujer.png-dac857e39ff9b8b8d6411ad6dc22839a.ctex"]
+source_file="res://World/World2/assets/characters/hombre_casado.png"
+dest_files=["res://.godot/imported/hombre_casado.png-fba55a53c9ecde7f64fc37ff69aadeb1.ctex"]
 
 [params]
 
