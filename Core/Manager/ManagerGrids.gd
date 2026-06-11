@@ -228,5 +228,5 @@ func request_save():
 		return
 	save_pending = true
 	await get_tree().create_timer(2.0).timeout
-	save_game()
+	await save_game()
 	save_pending = false

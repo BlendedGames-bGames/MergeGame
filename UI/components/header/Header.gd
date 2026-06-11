@@ -8,6 +8,7 @@ class_name Header
 @onready var label_level: Label = %LabelLevel
 @onready var label_aviso_exp : Label = %LabelAvisoExp
 @onready var label_aviso_level : Label = %LabelAvisoLevel
+@onready var circle_progress : TextureProgressBar = $HBoxContainer/TextureLevel
 
 @onready var canvas = $".."
 
@@ -22,6 +23,11 @@ func _ready() -> void:
 		Manageruser.coin_changed.connect(_on_coin_changed)
 		Manageruser.level_up.connect(_on_level_up)
 		Manageruser.exp_changed.connect(_on_exp_changed)
+		
+		# Configuración inicial
+		circle_progress.min_value = 0
+		circle_progress.max_value = Manageruser._exp_required_for_next_level()
+		circle_progress.value = Manageruser.exp
 		
 		# Inicialización manual
 		_on_energy_changed(Manageruser.get_total_energy())
@@ -64,6 +70,9 @@ func _on_level_up(new_level: int) -> void:
 	tween.tween_property(label_level, "scale", Vector2(1.3, 1.3), 0.15)
 	tween.tween_property(label_level, "scale", Vector2(1.0, 1.0), 0.15)
 	_show_level_notice(new_level)
+	# Reiniciar barra al subir de nivel
+	circle_progress.max_value = Manageruser._exp_required_for_next_level()
+	circle_progress.value = Manageruser.exp
 
 func _show_level_notice(new_level: int) -> void:
 	label_aviso_level.text = "¡Subiste a nivel " + str(new_level) + "!"
@@ -91,6 +100,11 @@ func _on_exp_changed(delta: float) -> void:
 	label_aviso_exp.visible = true
 	label_aviso_exp.modulate.a = 1.0
 	label_aviso_exp.scale = Vector2(1.0, 1.0)
+		
+	# Actualizar progreso circular
+	circle_progress.max_value = Manageruser._exp_required_for_next_level()
+	circle_progress.value = Manageruser.exp
+	
 	var tween := create_tween()
 	tween.set_trans(Tween.TRANS_SINE)
 	tween.set_ease(Tween.EASE_OUT)

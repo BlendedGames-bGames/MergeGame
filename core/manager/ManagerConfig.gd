@@ -28,5 +28,7 @@ func is_world_empty():
 	return world_config == null
 	
 func get_id_world():
+	if is_world_empty():
+		return null
 	return world_config.id_world
 	

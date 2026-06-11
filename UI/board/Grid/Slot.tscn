@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://dx6ojx7xikida" path="res://World/World1/assets/other/slot96x96.png" id="2_f2fkc"]
 [ext_resource type="Texture2D" uid="uid://cv81i2w1dmbsf" path="res://assets/images/pngtree-under.png" id="2_ncnge"]
 [ext_resource type="Texture2D" uid="uid://d1uul68whhodf" path="res://assets/images/glow_battery.png" id="3_pvbwg"]
-[ext_resource type="Texture2D" uid="uid://d24xcprevs3dl" path="res://assets/images/icon_crown.png" id="6_38rui"]
+[ext_resource type="Texture2D" uid="uid://d24xcprevs3dl" path="res://assets/images/icon/icon_crown.png" id="6_38rui"]
 
 [node name="Slot" type="Control"]
 custom_minimum_size = Vector2(90, 90)

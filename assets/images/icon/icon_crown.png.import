@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlx3qx4bkphkv"
-path="res://.godot/imported/icon_board.png-014354b82507ccd499e727d19afa2af1.ctex"
+uid="uid://d24xcprevs3dl"
+path="res://.godot/imported/icon_crown.png-0b1b16100e2026b9a955a45df528cba2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/icon_board.png"
-dest_files=["res://.godot/imported/icon_board.png-014354b82507ccd499e727d19afa2af1.ctex"]
+source_file="res://assets/images/icon/icon_crown.png"
+dest_files=["res://.godot/imported/icon_crown.png-0b1b16100e2026b9a955a45df528cba2.ctex"]
 
 [params]
 

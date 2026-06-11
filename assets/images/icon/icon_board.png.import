@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b7y5tgiqtmv06"
-path="res://.godot/imported/icon--energy.png-aea8be8eba3a6d785666d3fed70573a4.ctex"
+uid="uid://dlx3qx4bkphkv"
+path="res://.godot/imported/icon_board.png-87fc38d4c646673a76990e6e7f6faacd.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/icon--energy.png"
-dest_files=["res://.godot/imported/icon--energy.png-aea8be8eba3a6d785666d3fed70573a4.ctex"]
+source_file="res://assets/images/icon/icon_board.png"
+dest_files=["res://.godot/imported/icon_board.png-87fc38d4c646673a76990e6e7f6faacd.ctex"]
 
 [params]
 

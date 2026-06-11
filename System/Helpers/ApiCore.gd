@@ -10,10 +10,16 @@ signal preview_failed(error: String)
 signal redeem_success(data: Array)
 signal redeem_failed(error: String)
 
+
+signal session_success(data: Array) # start
+signal session_end(data: Array) # end
+signal session_failed(error: String) # failed start
+
 var req_whoami := HTTPRequest.new()
 var req_point := HTTPRequest.new()
 var req_preview := HTTPRequest.new()
 var req_redeem := HTTPRequest.new()
+var req_session := HTTPRequest.new()
 
 # Función auxiliar para crear un HTTPRequest independiente
 func _ready():
@@ -25,6 +31,7 @@ func _ready():
 	req_point.request_completed.connect(_on_points_completed)
 	req_preview.request_completed.connect(_on_preview_completed)
 	req_redeem.request_completed.connect(_on_redeem_completed)
+	req_session.request_completed.connect(_on_session_completed)
 
 # Método para usar whoami
 func whoami(token: String) -> void:
@@ -70,6 +77,20 @@ func redeem(token: String, id_players: int, item_data: Dictionary) -> void:
 	if err != OK:
 		emit_signal("redeem_failed", "Error al enviar request: %s" % err)
 
+func start_session(token: String, id_players: int):
+	var url = config.rute_core + "/videogames/%s/players/%s/sessions" % [config.ID_GAME, id_players]
+	var headers = ["Authorization: Bearer %s" % token]
+	var err = req_session.request(url, headers, HTTPClient.METHOD_POST)
+	if err != OK:
+		emit_signal("session_failed", "Error al iniciar session: %s" % err)
+	
+func end_session(token: String, id_players: int, session_id: int) -> void:
+	var url = config.rute_core + "/videogames/%s/players/%s/sessions/%s/end" % [config.ID_GAME, id_players, session_id]
+	var headers = ["Authorization: Bearer %s" % token]
+	var err = req_session.request(url, headers, HTTPClient.METHOD_PATCH)
+	if err != OK:
+		emit_signal("session_failed", "Error al terminar sesión: %s" % err)
+
 	
 # Método que recibe resultado de whoami
 func _on_whoami_completed(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray) -> void:
@@ -111,12 +132,8 @@ func _on_preview_completed(result: int, response_code: int, headers: PackedStrin
 		emit_signal("preview_failed", msg)
 
 func _on_redeem_completed(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray) -> void:
-	print("RESPONSE CODE:", response_code)
 	var raw_body := body.get_string_from_utf8()
-	print("BODY RAW:", raw_body)
-	
 	var data = JSON.parse_string(raw_body)
-
 	if response_code == 200:
 		# Éxito: status = redeemed
 		if typeof(data) == TYPE_DICTIONARY and data.has("status") and data["status"] == "redeemed":
@@ -133,3 +150,14 @@ func _on_redeem_completed(result: int, response_code: int, headers: PackedString
 			emit_signal("redeem_failed", "Error 400: %s" % raw_body)
 	else:
 		emit_signal("redeem_failed", "Error %s: %s" % [response_code, raw_body])
+
+func _on_session_completed(result: int, response_code: int, headers: PackedStringArray, body: PackedByteArray) -> void:
+	var raw_body := body.get_string_from_utf8()
+	var data = JSON.parse_string(raw_body)
+	if response_code == 200:
+		if typeof(data) == TYPE_DICTIONARY and data.has("session_id"):
+			emit_signal("session_success", data)
+		else:
+			emit_signal("session_failed", "Respuesta inesperada: " + raw_body)
+	else:
+		emit_signal("session_failed", "Error %s: %s" % [response_code, raw_body])
