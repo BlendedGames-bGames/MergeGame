@@ -6,8 +6,10 @@ var current_world_res: String = ""
 var current_world_dir: String = ""
 var current_characters_dir: String = ""
 var current_backgrounds_dir: String = ""
+var current_items_dir: String = ""
+var current_other_dir: String = ""
 
-const ref1 = preload("res://World/World1/world1.tres")
+#const ref1 = preload("res://World/World1/world1.tres")
 		
 func _ready():
 	_scan_worlds()
@@ -44,15 +46,17 @@ func _scan_worlds():
 				
 			# Rutas de assets
 			world_entry["characters"] = world_dir + "assets/characters/"
-			world_entry["backgrounds"] = world_dir + "assets/background/"
-			
+			world_entry["background"] = world_dir + "assets/background/"
+			world_entry["items"] = world_dir + "assets/items/"
+			world_entry["other"] = world_dir + "assets/other/"
+				
 			# Solo agregar si encontró raíz válido
 			if world_entry.has("res") or world_entry.has("json"):
 				list_worlds.append(world_entry)
 
 				# Cargar el mundo para obtener su id
 				var world_path = world_entry.get("res", world_entry.get("json", ""))
-				ManagerConfig.load_world(world_path)
+				await ManagerConfig.load_world(world_path, world_entry)
 
 				var id_world = ManagerConfig.get_id_world()
 				var save_path = "user://savegame_world_%s.tres" % str(id_world)
@@ -67,14 +71,6 @@ func _scan_worlds():
 
 		folder_name = dir.get_next()
 	dir.list_dir_end()
-	
-	# Elegir el primero como mundo actual por defecto
-	if list_worlds.size() > 0:
-		var first = list_worlds[0]
-		current_world_res = first.get("res", first.get("json", ""))
-		current_world_dir = first["dir"]
-		current_characters_dir = first["characters"]
-		current_backgrounds_dir = first["backgrounds"]
 
 # URL de donde se obtiene el dialogo
 var baseUrl = "https://modulonarrativa.onrender.com"

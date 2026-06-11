@@ -2,11 +2,13 @@
 	"id_world": 2,
 	"name_world": "LA HORA AZUL",
 	"story_id": 4,
-	"texture_world": "res://World/World2/assets/other/mar.jpg",
-	"texture_slot": "res://World/World2/assets/other/slot.png",
-	"texture_slot_inv": "res://World/World2/assets/other/slot.png",
-	"bloqueo_parcial": "res://World/World2/assets/other/tablas_parcial.png",
-	"bloqueo_completo": "res://World/World2/assets/other/caja_bloqueo.png",
+	"texture_world": "mar.jpg",
+	"texture_slot": "slot.png",
+	"texture_slot_inv": "slot.png",
+	"bloqueo_parcial": "tablas_parcial.png",
+	"bloqueo_completo": "caja_bloqueo.png",
+	"texture_main_world": "res_vacio_dia.jpg",
+	"texture_board_world": "board.jpg",
 	"animated_objects": [
 		{
 			"id": "plant",
@@ -16,8 +18,6 @@
 			"z_index": 1
 		}
 	],
-	"texture_main_world": "res://World/World2/assets/background/res_vacio_dia.jpg",
-	"texture_board_world": "res://World/World2/assets/background/board.jpg",
 	"items": [
 		{
 			"item_id": "energy1",
@@ -25,7 +25,7 @@
 			"tipo": "energy",
 			"nivel": 1,
 			"descripcion": "Una capsula de energia.",
-			"icono": "res://World/World2/assets/items/energy.png",
+			"icono": "energy.png",
 			"is_fusion": true,
 			"precio": 100,
 			"bloqueado": false,
@@ -45,7 +45,7 @@
 			},
 			"nivel": 1,
 			"descripcion": "Un solo item, +100 de energía.",
-			"icono": "res://World/World2/assets/items/item_energy.png",
+			"icono": "item_energy.png",
 			"is_fusion": false,
 			"precio": 0,
 			"bloqueado": false,
@@ -58,7 +58,7 @@
 			"tipo": "cafe",
 			"nivel": 1,
 			"descripcion": "Un grano de café, simple y honesto.",
-			"icono": "res://World/World2/assets/items/cafe/cafe1.png",
+			"icono": "cafe/cafe1.png",
 			"is_fusion": true,
 			"precio": 10,
 			"bloqueado": false,
@@ -71,7 +71,7 @@
 			"tipo": "cafe",
 			"nivel": 2,
 			"descripcion": "Granos de café, acompañados y calientitos.",
-			"icono": "res://World/World2/assets/items/cafe/cafe2.png",
+			"icono": "cafe/cafe2.png",
 			"is_fusion": false,
 			"precio": 20,
 			"bloqueado": false,
@@ -85,7 +85,7 @@
 			"tipo": "generator",
 			"nivel": 1,
 			"descripcion": "Solo produce cafés.",
-			"icono": "res://World/World2/assets/items/cafe/cafe8.png",
+			"icono": "cafe/cafe8.png",
 			"is_fusion": false,
 			"precio": 50,
 			"bloqueado": false,
@@ -104,37 +104,37 @@
 		{
 			"character_id": "alma_chibi",
 			"name": "Alma",
-			"portrait": "res://World/World2/assets/characters/alma_chibi.png",
+			"portrait": "alma_chibi.png",
 			"rarity": 2
 		},
 		{
 			"character_id": "elias_chibi",
 			"name": "Elías",
-			"portrait": "res://World/World2/assets/characters/elias_chibi.png",
+			"portrait": "elias_chibi.png",
 			"rarity": 3
 		},
 		{
 			"character_id": "nico_chibi",
 			"name": "Elías",
-			"portrait": "res://World/World2/assets/characters/nico_chibi.png",
+			"portrait": "nico_chibi.png",
 			"rarity": 3
 		},
 		{
 			"character_id": "vera_chibi",
 			"name": "Elías",
-			"portrait": "res://World/World2/assets/characters/vera_chibi.png",
+			"portrait": "vera_chibi.png",
 			"rarity": 3
 		},
 		{
 			"character_id": "mujer",
 			"name": "Mujer casada",
-			"portrait": "res://World/World2/assets/characters/mujer.png",
+			"portrait": "mujer_casada.png",
 			"rarity": 3
 		},
 		{
 			"character_id": "hombre",
 			"name": "Hombre casado",
-			"portrait": "res://World/World2/assets/characters/hombre.png",
+			"portrait": "hombre_casado.png",
 			"rarity": 3
 		}
 	],

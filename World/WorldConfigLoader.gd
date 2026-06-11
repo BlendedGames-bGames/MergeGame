@@ -1,12 +1,12 @@
 extends Resource
 class_name WorldConfigLoader
 
-
 """
 Se entrega una estructura de JSON para fowmar el mundo	
 """
 
-func load_world(path: String) -> WorldConfig:
+func load_world(path: String, world_entry: Dictionary) -> WorldConfig:
+	print("CARGANDO MUNDO JSON")
 	var file = FileAccess.open(path, FileAccess.READ)
 	var data = JSON.parse_string(file.get_as_text())
 	if typeof(data) != TYPE_DICTIONARY:
@@ -36,31 +36,19 @@ func load_world(path: String) -> WorldConfig:
 		world.store_lsg.list_store.append(s_item)
 
 	# Texturas principales
-	var tex_world_path = data.get("texture_world", "")
-	if tex_world_path != "":
-		world.texture_world = load(tex_world_path)
-		
-	var tex_slot_path = data.get("texture_slot", "")
-	if tex_slot_path != "":
-		world.texture_slot = load(tex_slot_path)
-
-	var tex_slot_inv_path = data.get("texture_slot_inv", "")
-	if tex_slot_inv_path != "":
-		world.texture_slot_inv = load(tex_slot_inv_path)
-		
-	var tex_bloq_parcial = data.get("bloqueo_parcial", "")
-	if tex_bloq_parcial != "":
-		world.bloqueo_parcial = load(tex_bloq_parcial)
-		
-	var tex_bloq_completo = data.get("bloqueo_completo", "")
-	if tex_bloq_completo != "":
-		world.bloqueo_completo = load(tex_bloq_completo)
+	world.texture_world = load_texture_from(world_entry["other"], data.get("texture_world", ""))
+	world.texture_slot = load_texture_from(world_entry["other"], data.get("texture_slot", ""))
+	world.texture_slot_inv = load_texture_from(world_entry["other"], data.get("texture_slot_inv", ""))
+	world.bloqueo_parcial = load_texture_from(world_entry["other"], data.get("bloqueo_parcial", ""))
+	world.bloqueo_completo = load_texture_from(world_entry["other"], data.get("bloqueo_completo", ""))
+	world.texture_main_world = load_texture_from(world_entry["background"], data.get("texture_main_world", ""))
+	world.texture_board_world = load_texture_from(world_entry["background"], data.get("texture_board_world", ""))
 
 	'''lista de items que tiene el mundo junto con sus caracteristicas'''
 	# Items
 	world.item_db = []
 	for item_dict in data.get("items", []):
-		var item = _create_item(item_dict)
+		var item = _create_item(item_dict, world_entry["items"])
 		world.item_db.append(item)
 
 	'''lista de personajes'''
@@ -71,18 +59,7 @@ func load_world(path: String) -> WorldConfig:
 		char.character_id = char_dict.get("character_id", "")
 		char.name = char_dict.get("name", "")
 		char.rarity = char_dict.get("rarity", 1)
-		var portrait_path = char_dict.get("portrait", "")
-		if portrait_path != "": # ruta de la imagen
-			char.portrait = load(portrait_path)
-		world.list_characters.append(char)
-
-	var texture_main_world_path = data.get("texture_main_world", "")
-	if texture_main_world_path != "":
-		world.texture_main_world = load(texture_main_world_path)
-
-	var texture_board_world_path = data.get("texture_board_world", "")
-	if texture_board_world_path != "":
-		world.texture_board_world = load(texture_board_world_path)
+		char.portrait = load_texture_from(world_entry["characters"], char_dict.get("portrait", ""))
 
 	'''lista de objetos animados'''
 	var objs_data = data.get("animated_objects", [])
@@ -142,8 +119,18 @@ func load_world(path: String) -> WorldConfig:
 
 	return world
 
+func load_texture_from(base_dir: String, rel_path: String) -> Texture2D:
+	if rel_path == "" or rel_path == null:
+		return null
+	var full_path = base_dir + rel_path
+	if ResourceLoader.exists(full_path):
+		return load(full_path)
+	else:
+		push_warning("No se encontró recurso en: " + full_path)
+		return null
 
-func _create_item(item_dict: Dictionary) -> ItemBase:
+
+func _create_item(item_dict: Dictionary, base_items_icon : String) -> ItemBase:
 	var tipo = item_dict.get("item_tipo", "")
 	var item: ItemBase = null
 	
@@ -184,9 +171,8 @@ func _create_item(item_dict: Dictionary) -> ItemBase:
 	item.slot_index = item_dict.get("slot_index", -1)
 	
 	# Icono
-	var icon_path = item_dict.get("icono", "")
-	if icon_path != "":
-		item.icono = load(icon_path)
+	
+	item.icono = load_texture_from(base_items_icon, item_dict.get("icono", ""))
 	
 	# Datos especiales para generadores
 	if item is ItemGenerator:

@@ -15,7 +15,7 @@ func _create_world_cards():
 		# Cargar según tipo
 		if world_data.get("type", "") == "json":
 			var loader = WorldConfigLoader.new()
-			world_config = loader.load_world(world_data["json"])
+			world_config = loader.load_world(world_data["json"], world_data)
 		else:
 			world_config = load(world_data.get("res", ""))
 			
@@ -37,18 +37,23 @@ func _create_world_cards():
 
 func _on_world_selected(world_path: String):
 	for world_data in config.list_worlds:
-		if (world_data.has("res") and world_data["res"] == world_path) or (world_data.has("json") and world_data["json"] == world_path):
-				
+		if (world_data.has("res") and world_data["res"] == world_path) \
+		or (world_data.has("json") and world_data["json"] == world_path):
+
+			# Actualizar rutas globales
 			config.current_world_res = world_data.get("res", world_data.get("json", ""))
 			config.current_world_dir = world_data["dir"]
 			config.current_characters_dir = world_data["characters"]
-			config.current_backgrounds_dir = world_data["backgrounds"]
-			
+			config.current_backgrounds_dir = world_data["background"]
+			config.current_items_dir = world_data["items"]
+			config.current_other_dir = world_data["other"]
+
+			# Cargar según tipo
 			if world_data.has("res"):
-				ManagerConfig.load_world(config.current_world_res)
+				ManagerConfig.load_world(world_data["res"], world_data)
 			else:
 				var loader = WorldConfigLoader.new()
-				ManagerConfig.world_config = loader.load_world(config.current_world_res)
+				ManagerConfig.world_config = loader.load_world(world_data["json"], world_data)
 			break
-			
+
 	get_tree().change_scene_to_file("res://ui/modalStory/StoryHub.tscn")
