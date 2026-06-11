@@ -29,6 +29,10 @@ func _ready() -> void:
 	
 func _fill_store():
 	print("rellenar tienda")
+	
+	# limpiar antes de rellenar
+	for child in vboxcontainer.get_children():
+		child.queue_free()
 
 	if ManagerConfig.world_config == null:
 		var message = Label.new()
@@ -44,10 +48,6 @@ func _fill_store():
 		message.text = "No hay tienda en ese mundo"
 		vboxcontainer.add_child(message)
 		return  
-		
-	# limpiar antes de rellenar
-	for child in vboxcontainer.get_children():
-		child.queue_free()
 		
 	if store.list_store == null:
 		var message = Label.new()

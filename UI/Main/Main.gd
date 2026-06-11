@@ -4,6 +4,13 @@ class_name Main
 @onready var vboxcontainer : VBoxContainer = $ScrollContainer/VBoxContainer
 
 func _ready() -> void:
+	config.current_world_res = ""
+	config.current_world_dir = ""
+	config.current_characters_dir = ""
+	config.current_backgrounds_dir = ""
+	config.current_items_dir = ""
+	config.current_other_dir = ""
+	ManagerConfig.world_config = null # limpiar referencia
 	_create_world_cards()
 
 func _create_world_cards():

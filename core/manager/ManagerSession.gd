@@ -43,6 +43,15 @@ func _notification(what: int) -> void:
 			print("Aplicación cerrándose")
 			is_running = false
 			app_exit_detected.emit()
+			
+			# Limpiar selección de mundo
+			config.current_world_res = ""
+			config.current_world_dir = ""
+			config.current_characters_dir = ""
+			config.current_backgrounds_dir = ""
+			config.current_items_dir = ""
+			config.current_other_dir = ""
+			
 			get_tree().quit()
 
 		NOTIFICATION_APPLICATION_PAUSED:
