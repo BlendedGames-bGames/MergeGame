@@ -1,7 +1,6 @@
-[gd_resource type="Theme" load_steps=8 format=3 uid="uid://dx0p3536exi6y"]
+[gd_resource type="Theme" load_steps=7 format=3 uid="uid://dx0p3536exi6y"]
 
-[ext_resource type="FontFile" uid="uid://biqhvwb8ny5n6" path="res://assets/fonts/ComicNeueSansID.ttf" id="1_xwa3o"]
-[ext_resource type="Texture2D" uid="uid://d05epsmjfawsv" path="res://assets/images/panel-large.png" id="2_sl2bg"]
+[ext_resource type="FontFile" uid="uid://bktt408xlj7y8" path="res://assets/fonts/Nunito-Black.ttf" id="1_sl2bg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pgk5m"]
 
@@ -11,20 +10,21 @@ load_path = "res://.godot/imported/panel-large.png-f86a08f0c3dd39ae81d8d5ce4783f
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sl2bg"]
 texture = SubResource("CompressedTexture2D_sl2bg")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_pgk5m"]
-texture = ExtResource("2_sl2bg")
-texture_margin_left = 6.0
-texture_margin_top = 8.0
-texture_margin_right = 8.0
-texture_margin_bottom = 8.0
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xwa3o"]
+bg_color = Color(0.996078, 0.94902, 0.882353, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.988235, 0.705882, 0.462745, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_sl2bg"]
 
 [resource]
 Button/styles/focus = SubResource("StyleBoxEmpty_pgk5m")
-Label/colors/font_color = Color(0.136826, 0.136826, 0.136826, 1)
+Label/colors/font_color = Color(0.113725, 0.113725, 0.113725, 1)
 Label/font_sizes/font_size = 32
-Label/fonts/font = ExtResource("1_xwa3o")
+Label/fonts/font = ExtResource("1_sl2bg")
 Panel/styles/panel = SubResource("StyleBoxTexture_sl2bg")
-PanelContainer/styles/panel = SubResource("StyleBoxTexture_pgk5m")
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_xwa3o")
 ScrollContainer/styles/focus = SubResource("StyleBoxEmpty_sl2bg")

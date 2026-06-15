@@ -47,35 +47,54 @@ func get_dimensions(tipo: int) -> Dictionary:
 	
 '''Método para obtener los items de la grilla que si se puedan usar para tareas'''
 func get_item_order(tipo) -> Array[ItemBase]:
+	print("ENTRO")
 	var grid = get_grid(tipo)
 	if not grid:
 		return []
+	
 	var items : Array[ItemBase] = []
 	var ids_procesados : Dictionary = {} # Filtro de unicidad
-	# Obtener generadores únicos y válidos
+	
+	# Obtener generadores válidos
 	var gens : Array[ItemGenerator] = []
 	for item in grid.array_items:
 		if item is ItemGenerator and not (item is ItemModifier or item is LimitedGenerator):
 			if not item.get_item_bloqueado() and not item in gens:
 				gens.append(item)
-				
-	# Obtener items de generadores sin repetir
+	# Recolectar todas las categorías de los generadores
+	var categorias : Array[String] = []
 	for g in gens:
-		for gen_item in g.items:
-			var id = gen_item.id
-			# Si el id se repite se pasa de largo
-			if ids_procesados.has(id): 
-				continue
+		for cat in g.category_chain:
+			if not categorias.has(cat):
+				categorias.append(cat)
 				
-			var base_item = get_item_from_config(id)
-			# Validaciones de tipo
-			if base_item and not (base_item is ItemGenerator or base_item is ItemModifier or base_item is LimitedGenerator):
-				# Verificamos que no esté ya en la lista
-				if not items.has(base_item):
+	# Buscar ítems en el catálogo global (item_db es Array[ItemBase])
+	for base_item in ManagerConfig.world_config.item_db:
+		if base_item == null:
+			continue
+		
+		# Validaciones de tipo (evitamos generadores, modificadores, etc.)
+		if not (base_item is ItemGenerator or base_item is ItemModifier or base_item is LimitedGenerator):
+			# Si el ítem pertenece a alguna categoría de la cadena
+			if categorias.has(base_item.tipo):
+				if not ids_procesados.has(base_item.item_id):
 					items.append(base_item)
-					ids_procesados[id] = true # Marcamos como ya obtenido
+					ids_procesados[base_item.item_id] = true
 	return items
-
+	
+	
+'''Método para traer todos los items según un tipo'''
+func get_items_by_type(base_item : ItemBase):
+	var tipo = base_item.get_item_tipo()
+	var grid = ManagerConfig.world_config.item_db
+	if not grid: return false
+	
+	var array_items = []
+	for item in grid:
+		if item and item.get_item_tipo() == tipo:
+			array_items.append(item)
+			
+	return array_items
 	
 '''Método para ver si se puede eliminar un item'''
 func get_index_by_item(tipo: GridType, item_id: String):
@@ -185,8 +204,20 @@ func save_game():
 		return
 	
 	var save := SaveGame.new()
-	save.grid_main_data = main_grid.serialize()
-	save.grid_inventory_data = inv_grid.serialize()
+	var main_serialized = main_grid.serialize()
+	var inv_serialized = inv_grid.serialize()
+
+	# defino a un bug que creo que es por eso, valido antes de guardar
+	if not main_serialized.is_empty():
+		save.grid_main_data = main_serialized
+	else:
+		save.grid_main_data = save.grid_main_data # mantener lo que ya tenía
+
+	if not inv_serialized.is_empty():
+		save.grid_inventory_data = inv_serialized
+	else:
+		save.grid_inventory_data = save.grid_inventory_data
+
 	save.stack_data = ManagerStack.serialize()
 	save.orders_data = Managerorder.serialize()
 	

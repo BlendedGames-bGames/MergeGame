@@ -37,7 +37,6 @@ func load_order(data: OrderData) -> void:
 		if i < slots.size():
 			_fill_slot(i, current_data.items_required[i])
 			
-		
 	check_availability()
 
 func _fill_slot(index: int, item_id: String) -> void:

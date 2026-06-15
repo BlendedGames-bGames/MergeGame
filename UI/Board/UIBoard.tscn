@@ -1,16 +1,17 @@
-[gd_scene load_steps=12 format=3 uid="uid://c1cbpg31luq54"]
+[gd_scene load_steps=13 format=3 uid="uid://c1cbpg31luq54"]
 
 [ext_resource type="Script" uid="uid://d67oltfwyhr2" path="res://ui/board/UIBoard.gd" id="1_lobgg"]
 [ext_resource type="Texture2D" uid="uid://dwu8un6qsptga" path="res://World/World2/assets/background/board.jpg" id="2_we4aq"]
 [ext_resource type="PackedScene" uid="uid://dbg7qcc1moyd4" path="res://ui/components/order/ContentScrollView.tscn" id="3_cp2yj"]
 [ext_resource type="PackedScene" uid="uid://da6i1m00omp67" path="res://ui/board/Grid/Grid.tscn" id="3_eqnha"]
 [ext_resource type="Texture2D" uid="uid://1cxwbtoxpkh3" path="res://assets/images/icon/icon_box1.png" id="5_kgi80"]
-[ext_resource type="Texture2D" uid="uid://chpdpnpokraaw" path="res://assets/images/icon/icon_book1.png" id="5_tpj8f"]
-[ext_resource type="Texture2D" uid="uid://b3v8cvrfeq3s1" path="res://assets/images/icon/icon_book2.png" id="6_kgi80"]
 [ext_resource type="Texture2D" uid="uid://dd7k831kyg7ad" path="res://assets/images/icon/icon_box2.png" id="6_we4aq"]
 [ext_resource type="PackedScene" uid="uid://dkb58r12ar8ut" path="res://ui/board/ItemData/ItemData.tscn" id="7_3jw1a"]
 [ext_resource type="PackedScene" uid="uid://dx8ksmai4k02t" path="res://ui/components/header/Header.tscn" id="7_va83g"]
+[ext_resource type="Texture2D" uid="uid://ds27hx3g1hp4m" path="res://assets/images/icon/book1.png" id="8_we4aq"]
+[ext_resource type="Texture2D" uid="uid://cavwm6rwpq7hi" path="res://assets/images/icon/book2.png" id="9_xkagg"]
 [ext_resource type="PackedScene" uid="uid://b6ndklertjeuk" path="res://ui/inventory/Inventory.tscn" id="11_we4aq"]
+[ext_resource type="PackedScene" uid="uid://cbjedqk1ojyd4" path="res://ui/board/ModalInfoItem/ModalInfoItem.tscn" id="12_xkagg"]
 
 [node name="UIBoard" type="Node2D"]
 script = ExtResource("1_lobgg")
@@ -31,10 +32,10 @@ expand_mode = 5
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 31.0
-offset_top = -324.0
-offset_right = 685.0
-offset_bottom = 518.0
+offset_left = 30.0
+offset_top = -332.0
+offset_right = 684.0
+offset_bottom = 510.0
 grow_vertical = 2
 
 [node name="ContentScrollView" parent="CanvasLayer" instance=ExtResource("3_cp2yj")]
@@ -61,8 +62,10 @@ layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_top = -119.0
-offset_right = 118.0
+offset_left = -6.5
+offset_top = -118.0
+offset_right = 111.5
+offset_bottom = 1.0
 grow_vertical = 0
 size_flags_horizontal = 0
 size_flags_vertical = 4
@@ -71,18 +74,8 @@ texture_hover = ExtResource("6_we4aq")
 stretch_mode = 5
 
 [node name="ItemData" parent="CanvasLayer/BottomBar" instance=ExtResource("7_3jw1a")]
-layout_mode = 1
-anchors_preset = 7
-anchor_left = 0.5
-anchor_top = 1.0
-anchor_right = 0.5
-anchor_bottom = 1.0
-offset_left = -242.5
-offset_top = -101.0
-offset_right = 242.5
-offset_bottom = 0.0
-grow_horizontal = 2
-grow_vertical = 0
+offset_left = 97.0
+offset_right = 627.0
 
 [node name="World" type="TextureButton" parent="CanvasLayer/BottomBar"]
 layout_mode = 1
@@ -91,14 +84,16 @@ anchor_left = 1.0
 anchor_top = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = -119.0
-offset_top = -118.0
-offset_right = 1.0
+offset_left = -107.5
+offset_top = -113.0
+offset_right = -0.5
+offset_bottom = -4.0
 grow_horizontal = 0
 grow_vertical = 0
-texture_normal = ExtResource("5_tpj8f")
-texture_hover = ExtResource("6_kgi80")
-stretch_mode = 5
+texture_normal = ExtResource("8_we4aq")
+texture_hover = ExtResource("9_xkagg")
+ignore_texture_size = true
+stretch_mode = 0
 
 [node name="Header" parent="CanvasLayer" instance=ExtResource("7_va83g")]
 metadata/_edit_use_anchors_ = true
@@ -116,3 +111,6 @@ offset_right = 245.0
 offset_bottom = 242.0
 grow_horizontal = 2
 grow_vertical = 2
+
+[node name="ModalInfoItem" parent="CanvasLayer" instance=ExtResource("12_xkagg")]
+visible = false

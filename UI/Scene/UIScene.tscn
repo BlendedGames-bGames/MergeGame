@@ -1,7 +1,24 @@
-[gd_scene load_steps=7 format=3 uid="uid://dw5jevrrmsf0r"]
+[gd_scene load_steps=11 format=3 uid="uid://dw5jevrrmsf0r"]
 
 [ext_resource type="Script" uid="uid://dcd8vnpcfj4i5" path="res://ui/scene/UIScene.gd" id="1_wdbp7"]
+[ext_resource type="Texture2D" uid="uid://2nu2xepbft2q" path="res://assets/images/image-0061535b-15a2-4fc2-bdfb-afecc33beded.jpg" id="2_c3kn0"]
 [ext_resource type="Texture2D" uid="uid://c6op3r8f8k6q1" path="res://assets/images/flecha.png" id="2_s5t80"]
+[ext_resource type="Texture2D" uid="uid://bxtbpn1qqlq6k" path="res://World/World2/assets/characters/hombre_casado.png" id="3_hmaow"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c3kn0"]
+bg_color = Color(1, 1, 1, 0.843137)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hmaow"]
+bg_color = Color(0.284302, 0.618979, 0.936037, 1)
+border_width_bottom = 10
+border_color = Color(0, 0.443137, 0.717647, 1)
 
 [sub_resource type="Animation" id="Animation_418r2"]
 length = 0.001
@@ -89,36 +106,67 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+texture = ExtResource("2_c3kn0")
 
 [node name="TextureCharacterScene" type="TextureRect" parent="UI/CanvasLayerSceneWorld/Control"]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 7
 anchor_left = 0.5
-anchor_top = 0.5
+anchor_top = 1.0
 anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -253.0
-offset_top = -381.0
-offset_right = 247.0
-offset_bottom = 354.0
+anchor_bottom = 1.0
+offset_left = -358.0
+offset_top = -951.0
+offset_right = 360.0
 grow_horizontal = 2
-grow_vertical = 2
+grow_vertical = 0
+texture = ExtResource("3_hmaow")
 expand_mode = 4
 
 [node name="ContainerDialogue" type="Control" parent="UI/CanvasLayerSceneWorld/Control"]
-visible = false
-anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -298.0
+offset_top = -328.0
+offset_right = 300.0
+offset_bottom = -82.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="PanelContainer" type="PanelContainer" parent="UI/CanvasLayerSceneWorld/Control/ContainerDialogue"]
+custom_minimum_size = Vector2(600, 150)
+layout_mode = 1
+offset_left = -1.0
+offset_top = 61.0
+offset_right = 599.0
+offset_bottom = 249.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_c3kn0")
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/CanvasLayerSceneWorld/Control/ContainerDialogue/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 30
+
+[node name="LabelTextDialogue" type="Label" parent="UI/CanvasLayerSceneWorld/Control/ContainerDialogue/PanelContainer/MarginContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_font_sizes/font_size = 24
+text = "Texto de prueba"
 
 [node name="PanelContainer2" type="PanelContainer" parent="UI/CanvasLayerSceneWorld/Control/ContainerDialogue"]
-custom_minimum_size = Vector2(400, 20)
-layout_mode = 0
-offset_left = 56.0
-offset_top = 837.0
-offset_right = 456.0
-offset_bottom = 901.0
+custom_minimum_size = Vector2(350, 20)
+layout_mode = 1
+offset_left = -1.0
+offset_top = -2.0
+offset_right = 349.0
+offset_bottom = 62.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_hmaow")
 
 [node name="MarginContainer" type="MarginContainer" parent="UI/CanvasLayerSceneWorld/Control/ContainerDialogue/PanelContainer2"]
 layout_mode = 2
@@ -130,34 +178,17 @@ theme_override_constants/margin_bottom = 5
 [node name="LabelCharacterName" type="Label" parent="UI/CanvasLayerSceneWorld/Control/ContainerDialogue/PanelContainer2/MarginContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-
-[node name="PanelContainer" type="PanelContainer" parent="UI/CanvasLayerSceneWorld/Control/ContainerDialogue"]
-custom_minimum_size = Vector2(600, 150)
-layout_mode = 0
-offset_left = 56.0
-offset_top = 886.0
-offset_right = 656.0
-offset_bottom = 1074.0
-
-[node name="MarginContainer" type="MarginContainer" parent="UI/CanvasLayerSceneWorld/Control/ContainerDialogue/PanelContainer"]
-layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-
-[node name="LabelTextDialogue" type="Label" parent="UI/CanvasLayerSceneWorld/Control/ContainerDialogue/PanelContainer/MarginContainer"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 1
-theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 26
+text = "Nombre de prueba"
 
 [node name="ContinueIcon" type="TextureRect" parent="UI/CanvasLayerSceneWorld/Control/ContainerDialogue"]
 unique_name_in_owner = true
 layout_mode = 2
-offset_left = 612.0
-offset_top = 1031.0
-offset_right = 677.0
-offset_bottom = 1093.0
+offset_left = 550.0
+offset_top = 203.0
+offset_right = 615.0
+offset_bottom = 265.0
 grow_horizontal = 0
 grow_vertical = 0
 scale = Vector2(0.5, 0.5)

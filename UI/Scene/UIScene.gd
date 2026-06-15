@@ -59,9 +59,9 @@ func _ready():
 	character_original_pos = texture_character.position
 	continue_icon.visible = false
 	
-	normal_font = load("res://assets/fonts/ComicNeue-Regular.ttf")
-	italic_font = load("res://assets/fonts/ComicNeue-Italic.ttf")
-	bold_font = load("res://assets/fonts/ComicNeue-Bold.ttf")
+	normal_font = load("res://assets/fonts/Nunito-Bold.ttf")
+	italic_font = load("res://assets/fonts/Nunito-BlackItalic.ttf")
+	bold_font = load("res://assets/fonts/Nunito-Black.ttf")
 	
 	original_icon_color = continue_icon.self_modulate
 	
@@ -201,7 +201,6 @@ func _reset_style():
 	label_dialogue.add_theme_font_override("font", normal_font)
 	label_name_character.add_theme_font_override("font", bold_font)
 	label_dialogue.add_theme_color_override("font_color",Color(0.1, 0.1, 0.1, 1))
-	label_name_character.add_theme_color_override("font_color",Color(0.1, 0.1, 0.1, 1))
 	texture_character.visible = true
 	continue_icon.self_modulate = original_icon_color
 

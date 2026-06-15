@@ -21,11 +21,7 @@ var scene_id : int
 func _ready() -> void:
 	btn_start_story.pressed.connect(_on_story)
 	btn_closed_modal.pressed.connect(_closed_modal)
-	slots = [
-		$MarginContainer/VBoxContainer/HBoxContainer/slot1,
-		$MarginContainer/VBoxContainer/HBoxContainer/slot2,
-		$MarginContainer/VBoxContainer/HBoxContainer/slot3
-	]
+	slots = [%Reward1, %Reward2, %Reward3]
 	ManagerApi.api_story.scene_dialogue_loaded.connect(_on_scene_dialogue)
 
 '''Método que recibe la información desde StoryHub'''
@@ -35,6 +31,7 @@ func setup_modal(data: Dictionary):
 		label_name_escena.text = "Error al cargar la escena"
 		label_exp.text = ""
 		label_coin.text = ""
+		btn_start_story.visible = false
 		label_reward.text = ""
 		btn_start_story.disabled = true
 		btn_start_story.visible = false
@@ -46,9 +43,9 @@ func setup_modal(data: Dictionary):
 		label_name_escena.text = name_escena
 		label_exp.text = ""
 		label_coin.text = ""
+		btn_start_story.visible = false
 		label_reward.text = "Espere próximas actualizaciones"
 		btn_start_story.disabled = false
-		btn_start_story.visible = false
 		return
 		
 	print("rellenar la información del modal")
@@ -59,8 +56,9 @@ func setup_modal(data: Dictionary):
 	story_id = int(data["story_id"])
 	scene_id = int(data["scene_id"])
 	label_name_escena.text = name_escena
-	label_exp.text = "EXP: " + str(exp)
-	label_coin.text = "Condición: " + str(coin) + " Coin"
+	label_exp.text = "+ EXP: " + str(exp)
+	label_coin.text = "Condición: " + str(int(coin)) + " Coin"
+	btn_start_story.text = "  COMENZAR +" + str(int(coin))
 	label_reward.text = "Recompensas"
 	# limpiar slots
 	for slot in slots:
@@ -104,8 +102,10 @@ func _on_scene_dialogue(data: Dictionary, ok: bool):
 func show_loading():
 	# Mostrar un mensaje genérico de carga
 	label_name_escena.text = "Cargando..."
+	label_reward.text = ""
 	label_exp.text = ""
 	label_coin.text = ""
+	btn_start_story.visible = false
 	# Limpiar y ocultar slots de recompensas
 	for slot in slots:
 		slot.texture = null
@@ -117,6 +117,7 @@ func show_error():
 	label_name_escena.text = "Error al cargar la escena"
 	label_exp.text = ""
 	label_coin.text = ""
+	btn_start_story.visible = false
 	# Limpiar y ocultar slots de recompensas
 	for slot in slots:
 		slot.texture = null

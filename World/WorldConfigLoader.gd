@@ -171,7 +171,6 @@ func _create_item(item_dict: Dictionary, base_items_icon : String) -> ItemBase:
 	item.slot_index = item_dict.get("slot_index", -1)
 	
 	# Icono
-	
 	item.icono = load_texture_from(base_items_icon, item_dict.get("icono", ""))
 	
 	# Datos especiales para generadores
@@ -179,6 +178,8 @@ func _create_item(item_dict: Dictionary, base_items_icon : String) -> ItemBase:
 		var gen_data = item_dict.get("generator_data", {})
 		item.uses_max = gen_data.get("uses_max", 0)
 		item.cooldown_max = gen_data.get("cooldown_max", 0.0)
+		item.category_chain = gen_data.get("category_chain", [])
+		print("Encontro categoria: ", item.category_chain)
 		item.items = _parse_generator_items(gen_data.get("items", []))
 
 	elif item is LimitedGenerator:

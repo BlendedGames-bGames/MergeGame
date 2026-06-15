@@ -1,39 +1,102 @@
-[gd_scene load_steps=2 format=3 uid="uid://t5h5mfqoif5k"]
+[gd_scene load_steps=15 format=3 uid="uid://t5h5mfqoif5k"]
 
 [ext_resource type="Script" uid="uid://dyinw4dytqx4u" path="res://ui/modalStory/ModalStory.gd" id="1_ksad2"]
+[ext_resource type="Texture2D" uid="uid://c6mp4l0b0qtb" path="res://assets/images/icon/cross-156772_1280.png" id="2_kvyi0"]
+[ext_resource type="Texture2D" uid="uid://trnxudmnmw1l" path="res://assets/images/icon/cicle2.png" id="4_lkp46"]
+[ext_resource type="Texture2D" uid="uid://c8wngqgpvl8q1" path="res://assets/images/icon/icon--coin.png" id="5_wvb1m"]
+[ext_resource type="Texture2D" uid="uid://co0sgue0pc0as" path="res://assets/images/icon/cicle1.png" id="6_ljvva"]
+[ext_resource type="Texture2D" uid="uid://c0nthxtxxgv36" path="res://assets/images/icon/coin.png" id="7_wvb1m"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kvyi0"]
+bg_color = Color(0.995636, 0.950191, 0.881408, 1)
+border_width_left = 10
+border_width_top = 10
+border_width_right = 10
+border_width_bottom = 10
+border_color = Color(0.988235, 0.705882, 0.462745, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wvb1m"]
+bg_color = Color(0.960784, 0.564706, 0.305882, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_01dqs"]
+bg_color = Color(0.552692, 0.956613, 0.308359, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ljvva"]
+bg_color = Color(0.411765, 0.737255, 0.211765, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4hrxx"]
+bg_color = Color(0.313726, 0.639216, 0.14902, 1)
+
+[sub_resource type="Gradient" id="Gradient_ljvva"]
+offsets = PackedFloat32Array(0, 0.615607, 0.930636)
+colors = PackedColorArray(0.281794, 0.46791, 0.128853, 1, 0.305882, 0.631373, 0.141176, 1, 0.411765, 0.745098, 0.207843, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_01dqs"]
+gradient = SubResource("Gradient_ljvva")
+fill_from = Vector2(0.517094, 1)
+fill_to = Vector2(0.512821, 0)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4hrxx"]
+texture = SubResource("GradientTexture2D_01dqs")
 
 [node name="PanelModalStory" type="PanelContainer"]
-offset_right = 325.0
-offset_bottom = 391.0
+custom_minimum_size = Vector2(400, 400)
+offset_right = 500.0
+offset_bottom = 460.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_kvyi0")
 script = ExtResource("1_ksad2")
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 2
-theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 0
+theme_override_constants/margin_bottom = 20
 
 [node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
 layout_mode = 2
 
-[node name="ButtonClosedModalStory" type="Button" parent="MarginContainer/VBoxContainer"]
-unique_name_in_owner = true
+[node name="PanelContainer" type="PanelContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_wvb1m")
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer"]
 layout_mode = 2
 size_flags_horizontal = 8
-text = "cerrar"
-alignment = 2
+theme_override_constants/separation = 80
+alignment = 1
 
-[node name="LabelTitle" type="Label" parent="MarginContainer/VBoxContainer"]
+[node name="LabelTitle" type="Label" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer2"]
 layout_mode = 2
-theme_override_font_sizes/font_size = 32
+size_flags_horizontal = 8
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0.443137, 0.717647, 1)
 text = "TAREAS"
 horizontal_alignment = 1
+
+[node name="ButtonClosedModalStory" type="Button" parent="MarginContainer/VBoxContainer/PanelContainer/MarginContainer/HBoxContainer2"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+size_flags_horizontal = 8
+icon = ExtResource("2_kvyi0")
+flat = true
+icon_alignment = 1
+expand_icon = true
 
 [node name="LabelTitleScene" type="Label" parent="MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.65098, 0.419608, 0.247059, 1)
 theme_override_font_sizes/font_size = 24
 text = "NOMBRE DE LA ESCENA"
 horizontal_alignment = 1
@@ -42,43 +105,73 @@ vertical_alignment = 1
 [node name="LabelReward" type="Label" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
 size_flags_vertical = 0
+theme_override_colors/font_color = Color(0.745098, 0.509804, 0.329412, 1)
 theme_override_font_sizes/font_size = 22
 text = "recompensas"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 20
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer"]
 layout_mode = 2
 theme_override_constants/separation = 10
 alignment = 1
 
-[node name="slot1" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(64, 64)
+[node name="Reward1" type="TextureRect" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 124)
 layout_mode = 2
+texture = ExtResource("4_lkp46")
+expand_mode = 2
 
-[node name="slot2" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(64, 64)
+[node name="Reward2" type="TextureRect" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 124)
 layout_mode = 2
+texture = ExtResource("5_wvb1m")
+expand_mode = 2
 
-[node name="slot3" type="TextureRect" parent="MarginContainer/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(64, 64)
+[node name="Reward3" type="TextureRect" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(124, 124)
 layout_mode = 2
+texture = ExtResource("6_ljvva")
+expand_mode = 2
 
 [node name="LabelExpScene" type="Label" parent="MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+theme_override_colors/font_color = Color(0.65098, 0.419608, 0.247059, 1)
 theme_override_font_sizes/font_size = 22
-text = "EXP: 0"
+text = "+ EXP: 0"
 horizontal_alignment = 1
 
 [node name="ButtonStartStory" type="Button" parent="MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(300, 64)
 layout_mode = 2
-theme_override_font_sizes/font_size = 24
-text = "COMENZAR"
+size_flags_horizontal = 4
+theme_override_colors/font_disabled_color = Color(0.509286, 0.509286, 0.509286, 1)
+theme_override_constants/icon_max_width = 64
+theme_override_font_sizes/font_size = 28
+theme_override_styles/disabled = SubResource("StyleBoxFlat_01dqs")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ljvva")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4hrxx")
+theme_override_styles/normal = SubResource("StyleBoxTexture_4hrxx")
+text = "  COMENZAR +50"
+icon = ExtResource("7_wvb1m")
+icon_alignment = 2
+expand_icon = true
 
 [node name="LabelCoinScene" type="Label" parent="MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
+visible = false
 layout_mode = 2
 theme_override_font_sizes/font_size = 24
 text = "Condición: 0 Coin

@@ -1,231 +1,681 @@
 {
-	"id_world": 2,
-	"name_world": "LA HORA AZUL",
-	"story_id": 4,
-	"texture_world": "mar.jpg",
-	"texture_slot": "slot.png",
-	"texture_slot_inv": "slot.png",
-	"bloqueo_parcial": "tablas_parcial.png",
-	"bloqueo_completo": "caja_bloqueo.png",
-	"texture_main_world": "res_vacio_dia.jpg",
-	"texture_board_world": "board.jpg",
-	"animated_objects": [
-		{
-			"id": "plant",
-			"src": "res://World/World2/assets/animations/planta.tres",
-			"position": [100, 750],
-			"scale": [2, 2],
-			"z_index": 1
-		}
-	],
-	"items": [
-		{
-			"item_id": "energy1",
-			"nombre": "energia I",
-			"tipo": "energy",
-			"nivel": 1,
-			"descripcion": "Una capsula de energia.",
-			"icono": "energy.png",
-			"is_fusion": true,
-			"precio": 100,
-			"bloqueado": false,
-			"bloqueado_completo": false,
-			"slot_index": -1
-		},
-		{
-			"item_id": "energia_100",
-			"nombre": "Caja de energía",
-			"tipo": "energia",
-			"item_tipo": "limited_generator",
-			"generator_data": {
-				"uses_max": 1,
-				"items": [
-					{"id": "energy1", "prob": 1}
-				]
-			},
-			"nivel": 1,
-			"descripcion": "Un solo item, +100 de energía.",
-			"icono": "item_energy.png",
-			"is_fusion": false,
-			"precio": 0,
-			"bloqueado": false,
-			"bloqueado_completo": false,
-			"slot_index": -1
-		},
-		{
-			"item_id": "cafe1",
-			"nombre": "granos de café",
-			"tipo": "cafe",
-			"nivel": 1,
-			"descripcion": "Un grano de café, simple y honesto.",
-			"icono": "cafe/cafe1.png",
-			"is_fusion": true,
-			"precio": 10,
-			"bloqueado": false,
-			"bloqueado_completo": false,
-			"slot_index": -1
-		},
-		{
-			"item_id": "cafe2",
-			"nombre": "granos de café",
-			"tipo": "cafe",
-			"nivel": 2,
-			"descripcion": "Granos de café, acompañados y calientitos.",
-			"icono": "cafe/cafe2.png",
-			"is_fusion": false,
-			"precio": 20,
-			"bloqueado": false,
-			"bloqueado_completo": false,
-			"slot_index": -1
-		},
-		{
-			"item_id": "generator1",
-			"item_tipo": "generator",
-			"nombre": "generador de cafes",
-			"tipo": "generator",
-			"nivel": 1,
-			"descripcion": "Solo produce cafés.",
-			"icono": "cafe/cafe8.png",
-			"is_fusion": false,
-			"precio": 50,
-			"bloqueado": false,
-			"slot_index": -1,
-			"generator_data": {
-				"uses_max": 15,
-				"cooldown_max": 30.0,
-				"items": [
-					{"id": "cafe1", "prob": 0.7},
-					{"id": "cafe2", "prob": 0.3}
-				]
-			}
-		}
-	],
-	"characters": [
-		{
-			"character_id": "alma_chibi",
-			"name": "Alma",
-			"portrait": "alma_chibi.png",
-			"rarity": 2
-		},
-		{
-			"character_id": "elias_chibi",
-			"name": "Elías",
-			"portrait": "elias_chibi.png",
-			"rarity": 3
-		},
-		{
-			"character_id": "nico_chibi",
-			"name": "Elías",
-			"portrait": "nico_chibi.png",
-			"rarity": 3
-		},
-		{
-			"character_id": "vera_chibi",
-			"name": "Elías",
-			"portrait": "vera_chibi.png",
-			"rarity": 3
-		},
-		{
-			"character_id": "mujer",
-			"name": "Mujer casada",
-			"portrait": "mujer_casada.png",
-			"rarity": 3
-		},
-		{
-			"character_id": "hombre",
-			"name": "Hombre casado",
-			"portrait": "hombre_casado.png",
-			"rarity": 3
-		}
-	],
-	"reward_config": {
-		"rewards": [
-			{
-				"chapter": 1,
-				"scene": 1,
-				"rewards_id": ["cafe2", "generator1"],
-				"exp": 150,
-				"coins_required": 10
-			},
-			{
-				"chapter": 1,
-				"scene": 2,
-				"rewards_id": ["cafe1"],
-				"exp": 100,
-				"coins_required": 20
-			},
-			{
-				"chapter": 1,
-				"scene": 3,
-				"rewards_id": ["cafe2"],
-				"exp": 100,
-				"coins_required": 20
-			},
-			{
-				"chapter": 1,
-				"scene": 4,
-				"rewards_id": ["cafe2", "cafe1"],
-				"exp": 100,
-				"coins_required": 20
-			},
-			{
-				"chapter": 1,
-				"scene": 5,
-				"rewards_id": ["cafe2"],
-				"exp": 100,
-				"coins_required": 20
-			},
-			{
-				"chapter": 1,
-				"scene": 6,
-				"rewards_id": ["cafe2", "cafe1", "cafe2"],
-				"exp": 100,
-				"coins_required": 20
-			},
-			{
-				"chapter": 1,
-				"scene": 7,
-				"rewards_id": ["cafe2"],
-				"exp": 120,
-				"coins_required": 10
-			}
+  "id_world": 2,
+  "name_world": "LA HORA AZUL",
+  "story_id": 4,
+  "texture_world": "mar.jpg",
+  "texture_slot": "slot.png",
+  "texture_slot_inv": "slot.png",
+  "bloqueo_parcial": "tablas_parcial.png",
+  "bloqueo_completo": "caja_bloqueo.png",
+  "texture_main_world": "res_vacio_dia.jpg",
+  "items": [
+	{
+	  "item_id": "energy1",
+	  "nombre": "energia I",
+	  "tipo": "energy",
+	  "nivel": 1,
+	  "descripcion": "Una capsula de energia.",
+	  "icono": "energy.png",
+	  "is_fusion": true,
+	  "precio": 100
+	},
+	{
+	  "item_id": "energia_100",
+	  "nombre": "Caja de energía",
+	  "tipo": "box_energy",
+	  "item_tipo": "limited_generator",
+	  "generator_data": {
+		"uses_max": 1,
+		"items": [
+		  {
+			"id": "energy1",
+			"prob": 1
+		  }
 		]
+	  },
+	  "nivel": 1,
+	  "descripcion": "Un solo item, +100 de energía.",
+	  "icono": "item_energy.png",
+	  "is_fusion": false,
+	  "precio": 0
 	},
-	"fusion_config": {
-		"fusion_items": [
-			{
-				"combination": "cafe1+cafe1",
-				"result": "cafe2"
-			}
+	{
+	  "item_id": "cafe1",
+	  "nombre": "granos de café",
+	  "tipo": "cafe",
+	  "nivel": 1,
+	  "descripcion": "Un grano de café, simple y honesto.",
+	  "icono": "cafe/cafe1.png",
+	  "is_fusion": true,
+	  "precio": 10
+	},
+	{
+	  "item_id": "cafe2",
+	  "nombre": "granos de café",
+	  "tipo": "cafe",
+	  "nivel": 2,
+	  "descripcion": "Granos de café, acompañados y calientitos.",
+	  "icono": "cafe/cafe2.png",
+	  "is_fusion": false,
+	  "precio": 20
+	},
+	{
+	  "item_id": "generator1",
+	  "item_tipo": "generator",
+	  "nombre": "generador de cafes",
+	  "tipo": "generator",
+	  "nivel": 1,
+	  "descripcion": "Solo produce cafés.",
+	  "icono": "cafe/cafe8.png",
+	  "is_fusion": false,
+	  "precio": 50,
+	  "generator_data": {
+		"category_chain": ["cafe"],
+		"uses_max": 15,
+		"cooldown_max": 30,
+		"items": [
+		  {
+			"id": "cafe1",
+			"prob": 0.7
+		  },
+		  {
+			"id": "cafe2",
+			"prob": 0.3
+		  }
 		]
+	  }
 	},
-	"grid_main_layout": {
-		"grid_config": [
-			{"slot": 0, "id": "generator1", "bloqueado": false, "bloqueado_completo": false},
-			{"slot": 1, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
-			{"slot": 2, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
-			{"slot": 7, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
-			{"slot": 8, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
-			{"slot": 9, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
-			{"slot": 10, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
-			{"slot": 12, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
-			{"slot": 11, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
-			{"slot": 16, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
-			{"slot": 22, "id": "cafe2", "bloqueado": true, "bloqueado_completo": false},
-			{"slot": 27, "id": "cafe1", "bloqueado": true, "bloqueado_completo": true},
-			{"slot": 32, "id": "energy1", "bloqueado": false, "bloqueado_completo": false},
-			{"slot": 37, "id": "energia_100", "bloqueado": false, "bloqueado_completo": false}
+	{
+	  "item_id": "generator_panaderia1",
+	  "nombre": "Rodillo",
+	  "tipo": "generator_panaderia",
+	  "item_tipo": "generator",
+	  "nivel": 1,
+	  "descripcion": "Herramienta básica para extender la masa con precisión.",
+	  "icono": "generator_panaderia/generator_panaderia1.png",
+	  "generator_data": {
+		"category_chain": ["pan", "masa"],
+		"uses_max": 75,
+		"cooldown_max": 3600,
+		"items": [
+		  {
+			"id": "pan1",
+			"prob": 0.9
+		  },
+		  {
+			"id": "pan2",
+			"prob": 0.1
+		  }
 		]
+	  },
+	  "is_fusion": true,
+	  "precio": 0
 	},
-	"grid_inventory_layout": {
-		"grid_config": []
+	{
+	  "item_id": "generator_panaderia2",
+	  "nombre": "Bolsa de harina",
+	  "tipo": "generator_panaderia",
+	  "item_tipo": "generator",
+	  "nivel": 2,
+	  "descripcion": "Fuente esencial, lista para dar vida a la masa.",
+	  "icono": "generator_panaderia/generator_panaderia2.png",
+	  "generator_data": {
+		"category_chain": ["pan", "masa"],
+		"uses_max": 75,
+		"cooldown_max": 3200,
+		"items": [
+		  {
+			"id": "pan1",
+			"prob": 0.6
+		  },
+		  {
+			"id": "masa1",
+			"prob": 0.3
+		  },
+		  {
+			"id": "pan2",
+			"prob": 0.1
+		  }
+		]
+	  },
+	  "is_fusion": true,
+	  "precio": 0
 	},
-	"store": [
-		{
-			"id": "energia_100",
-			"dimension_id": 2,
-			"cost": 5,
-			"modifiable_mechanic_videogame_id": 34
-		}
+	{
+	  "item_id": "masa1",
+	  "nombre": "Masa de empanada",
+	  "tipo": "masa",
+	  "nivel": 1,
+	  "descripcion": "Base cerrada a mano con forma de empanadilla, lista para hornear.",
+	  "icono": "masa/masa1.png",
+	  "is_fusion": true,
+	  "precio": 1
+	},
+	{
+	  "item_id": "masa2",
+	  "nombre": "Empanadilla",
+	  "tipo": "masa",
+	  "nivel": 2,
+	  "descripcion": "Pequeña y tostada, una empanadilla con relleno.",
+	  "icono": "masa/masa2.png",
+	  "is_fusion": true,
+	  "precio": 2
+	},
+	{
+	  "item_id": "masa3",
+	  "nombre": "Calzone",
+	  "tipo": "masa",
+	  "nivel": 3,
+	  "descripcion": "Masa doblada con abundante relleno, estilo italiano.",
+	  "icono": "masa/masa3.png",
+	  "is_fusion": true,
+	  "precio": 4
+	},
+	{
+	  "item_id": "masa4",
+	  "nombre": "Focaccia rellena",
+	  "tipo": "masa",
+	  "nivel": 4,
+	  "descripcion": "Pan esponjoso con relleno salado en su interior.",
+	  "icono": "masa/masa4.png",
+	  "is_fusion": true,
+	  "precio": 7
+	},
+	{
+	  "item_id": "masa5",
+	  "nombre": "Stromboli",
+	  "tipo": "masa",
+	  "nivel": 5,
+	  "descripcion": "Rollos largos rellenos de embutidos y queso.",
+	  "icono": "masa/masa5.png",
+	  "is_fusion": true,
+	  "precio": 11
+	},
+	{
+	  "item_id": "masa6",
+	  "nombre": "Hornazo",
+	  "tipo": "masa",
+	  "nivel": 6,
+	  "descripcion": "",
+	  "icono": "masa/masa6.png",
+	  "is_fusion": true,
+	  "precio": 16
+	},
+	{
+	  "item_id": "masa7",
+	  "nombre": "Coca rellena",
+	  "tipo": "masa",
+	  "nivel": 7,
+	  "descripcion": "",
+	  "icono": "masa/masa7.png",
+	  "is_fusion": false,
+	  "precio": 24
+	},
+	{
+	  "item_id": "pan1",
+	  "nombre": "Harina",
+	  "tipo": "pan",
+	  "nivel": 1,
+	  "descripcion": "",
+	  "icono": "pan/pan1.png",
+	  "is_fusion": true,
+	  "precio": 1
+	},
+	{
+	  "item_id": "pan2",
+	  "nombre": "Masa de pan",
+	  "tipo": "pan",
+	  "nivel": 2,
+	  "descripcion": "",
+	  "icono": "pan/pan2.png",
+	  "is_fusion": true,
+	  "precio": 2
+	},
+	{
+	  "item_id": "pan3",
+	  "nombre": "Hogaza pequeña",
+	  "tipo": "pan",
+	  "nivel": 3,
+	  "descripcion": "",
+	  "icono": "pan/pan3.png",
+	  "is_fusion": true,
+	  "precio": 4
+	},
+	{
+	  "item_id": "pan4",
+	  "nombre": "Barra de pan",
+	  "tipo": "pan",
+	  "nivel": 4,
+	  "descripcion": "",
+	  "icono": "pan/pan4.png",
+	  "is_fusion": true,
+	  "precio": 7
+	},
+	{
+	  "item_id": "pan5",
+	  "nombre": "Pan rebanado",
+	  "tipo": "pan",
+	  "nivel": 5,
+	  "descripcion": "",
+	  "icono": "pan/pan5.png",
+	  "is_fusion": true,
+	  "precio": 11
+	},
+	{
+	  "item_id": "pan6",
+	  "nombre": "Tostada con mermelada",
+	  "tipo": "pan",
+	  "nivel": 6,
+	  "descripcion": "",
+	  "icono": "pan/pan6.png",
+	  "is_fusion": true,
+	  "precio": 16
+	},
+	{
+	  "item_id": "pan7",
+	  "nombre": "Tostada con huevo",
+	  "tipo": "pan",
+	  "nivel": 7,
+	  "descripcion": "",
+	  "icono": "pan/pan7.png",
+	  "is_fusion": true,
+	  "precio": 24
+	},
+	{
+	  "item_id": "pan8",
+	  "nombre": "Sandwichs",
+	  "tipo": "pan",
+	  "nivel": 8,
+	  "descripcion": "",
+	  "icono": "pan/pan8.png",
+	  "is_fusion": true,
+	  "precio": 36
+	},
+	{
+	  "item_id": "pan9",
+	  "nombre": "Hamburguesa",
+	  "tipo": "pan",
+	  "nivel": 9,
+	  "descripcion": "",
+	  "icono": "pan/pan9.png",
+	  "is_fusion": false,
+	  "precio": 54
+	},
+	{
+	  "item_id": "generator_panaderia3",
+	  "nombre": "Bolsa de ingredientes",
+	  "tipo": "generator_panaderia",
+	  "nivel": 3,
+	  "descripcion": "",
+	  "icono": "generator_panaderia/generator_panaderia3.png",
+	  "is_fusion": true,
+	  "precio": 0
+	},
+	{
+	  "item_id": "generator_panaderia4",
+	  "nombre": "Canasta de masa y panes",
+	  "tipo": "generator_panaderia",
+	  "nivel": 4,
+	  "descripcion": "",
+	  "icono": "generator_panaderia/generator_panaderia4.png",
+	  "is_fusion": true,
+	  "precio": 0
+	}
+  ],
+  "characters": [
+	{
+	  "character_id": "alma_chibi",
+	  "name": "Alma",
+	  "portrait": "alma_chibi.png",
+	  "rarity": 2
+	},
+	{
+	  "character_id": "elias_chibi",
+	  "name": "Elías",
+	  "portrait": "elias_chibi.png",
+	  "rarity": 3
+	},
+	{
+	  "character_id": "nico_chibi",
+	  "name": "Elías",
+	  "portrait": "nico_chibi.png",
+	  "rarity": 3
+	},
+	{
+	  "character_id": "vera_chibi",
+	  "name": "Elías",
+	  "portrait": "vera_chibi.png",
+	  "rarity": 3
+	},
+	{
+	  "character_id": "mujer",
+	  "name": "Mujer casada",
+	  "rarity": 3,
+	  "portrait": "mujer_casada.png"
+	},
+	{
+	  "character_id": "hombre",
+	  "name": "Hombre casado",
+	  "portrait": "hombre_casado.png",
+	  "rarity": 3
+	},
+	{
+	  "character_id": "viejo",
+	  "name": "Viejo",
+	  "rarity": 2,
+	  "portrait": "viejo.png"
+	}
+  ],
+  "animated_objects": [
+	{
+	  "id": "plant",
+	  "src": "res://World/World2/assets/animations/planta.tres",
+	  "position": [
+		100,
+		750
+	  ],
+	  "scale": [
+		2,
+		2
+	  ],
+	  "z_index": 1
+	}
+  ],
+  "grid_main_layout": {
+	"grid_config": [
+	  {
+		"slot": 0,
+		"id": "generator1",
+		"bloqueado": false,
+		"bloqueado_completo": false
+	  },
+	  {
+		"slot": 1,
+		"id": "cafe2",
+		"bloqueado": true,
+		"bloqueado_completo": false
+	  },
+	  {
+		"slot": 2,
+		"id": "cafe2",
+		"bloqueado": true,
+		"bloqueado_completo": false
+	  },
+	  {
+		"slot": 7,
+		"id": "cafe1",
+		"bloqueado": true,
+		"bloqueado_completo": true
+	  },
+	  {
+		"slot": 8,
+		"id": "cafe2",
+		"bloqueado": true,
+		"bloqueado_completo": false
+	  },
+	  {
+		"slot": 9,
+		"id": "cafe1",
+		"bloqueado": true,
+		"bloqueado_completo": true
+	  },
+	  {
+		"slot": 10,
+		"id": "cafe2",
+		"bloqueado": true,
+		"bloqueado_completo": false
+	  },
+	  {
+		"slot": 12,
+		"id": "cafe1",
+		"bloqueado": true,
+		"bloqueado_completo": true
+	  },
+	  {
+		"slot": 11,
+		"id": "cafe2",
+		"bloqueado": true,
+		"bloqueado_completo": false
+	  },
+	  {
+		"slot": 16,
+		"id": "cafe1",
+		"bloqueado": true,
+		"bloqueado_completo": true
+	  },
+	  {
+		"slot": 22,
+		"id": "cafe2",
+		"bloqueado": true,
+		"bloqueado_completo": false
+	  },
+	  {
+		"slot": 27,
+		"id": "cafe1",
+		"bloqueado": true,
+		"bloqueado_completo": true
+	  },
+	  {
+		"slot": 32,
+		"id": "energy1",
+		"bloqueado": false,
+		"bloqueado_completo": false
+	  },
+	  {
+		"slot": 37,
+		"id": "energia_100",
+		"bloqueado": false,
+		"bloqueado_completo": false
+	  },
+	  {
+		"slot": 40,
+		"id": "generator_panaderia1",
+		"bloqueado": false,
+		"bloqueado_completo": false
+	  },
+	  {
+		"slot": 41,
+		"id": "generator_panaderia1",
+		"bloqueado": false,
+		"bloqueado_completo": false
+	  },
+	  {
+		"slot": 42,
+		"id": "masa1",
+		"bloqueado": true,
+		"bloqueado_completo": true
+	  },
+	  {
+		"slot": 43,
+		"id": "masa2",
+		"bloqueado": true,
+		"bloqueado_completo": true
+	  },
+	  {
+		"slot": 44,
+		"id": "pan3",
+		"bloqueado": true,
+		"bloqueado_completo": false
+	  },
+	  {
+		"slot": 45,
+		"id": "pan2",
+		"bloqueado": true,
+		"bloqueado_completo": false
+	  },
+	  {
+		"slot": 46,
+		"id": "pan1",
+		"bloqueado": false,
+		"bloqueado_completo": false
+	  },
+	  {
+		"slot": 47,
+		"id": "generator_panaderia1",
+		"bloqueado": true,
+		"bloqueado_completo": false
+	  }
 	]
+  },
+  "grid_inventory_layout": {
+	"grid_config": []
+  },
+  "store": [
+	{
+	  "id": "energia_100",
+	  "dimension_id": 2,
+	  "cost": 5,
+	  "modifiable_mechanic_videogame_id": 34
+	}
+  ],
+  "fusion_config": {
+	"fusion_items": [
+	  {
+		"combination": "cafe1+cafe1",
+		"result": "cafe2"
+	  },
+	  {
+		"combination": "masa1+masa1",
+		"result": "masa2"
+	  },
+	  {
+		"combination": "masa2+masa2",
+		"result": "masa3"
+	  },
+	  {
+		"combination": "masa3+masa3",
+		"result": "masa4"
+	  },
+	  {
+		"combination": "masa4+masa4",
+		"result": "masa5"
+	  },
+	  {
+		"combination": "masa6+masa6",
+		"result": "masa7"
+	  },
+	  {
+		"combination": "masa5+masa5",
+		"result": "masa6"
+	  },
+	  {
+		"combination": "pan1+pan1",
+		"result": "pan2"
+	  },
+	  {
+		"combination": "pan2+pan2",
+		"result": "pan3"
+	  },
+	  {
+		"combination": "pan3+pan3",
+		"result": "pan4"
+	  },
+	  {
+		"combination": "pan4+pan4",
+		"result": "pan5"
+	  },
+	  {
+		"combination": "pan5+pan5",
+		"result": "pan6"
+	  },
+	  {
+		"combination": "pan6+pan6",
+		"result": "pan7"
+	  },
+	  {
+		"combination": "pan7+pan7",
+		"result": "pan8"
+	  },
+	  {
+		"combination": "pan8+pan8",
+		"result": "pan9"
+	  },
+	  {
+		"combination": "generator_panaderia1+generator_panaderia1",
+		"result": "generator_panaderia2"
+	  },
+	  {
+		"combination": "generator_panaderia2+generator_panaderia2",
+		"result": "generator_panaderia3"
+	  },
+	  {
+		"combination": "generator_panaderia3+generator_panaderia3",
+		"result": "generator_panaderia4"
+	  }
+	]
+  },
+  "reward_config": {
+	"rewards": [
+	  {
+		"chapter": 1,
+		"scene": 1,
+		"rewards_id": [
+		  "cafe2",
+		  "generator_panaderia1"
+		],
+		"exp": 150,
+		"coins_required": 0
+	  },
+	  {
+		"chapter": 1,
+		"scene": 2,
+		"rewards_id": [
+		  "generator_panaderia2",
+		  "pan1"
+		],
+		"exp": 100,
+		"coins_required": 25
+	  },
+	  {
+		"chapter": 1,
+		"scene": 3,
+		"rewards_id": [
+		  "cafe2",
+		   "generator_panaderia2"
+		],
+		"exp": 100,
+		"coins_required": 20
+	  },
+	  {
+		"chapter": 1,
+		"scene": 4,
+		"rewards_id": [
+		  "cafe2",
+		  "cafe1",
+		  "generator_panaderia2"
+		],
+		"exp": 100,
+		"coins_required": 20
+	  },
+	  {
+		"chapter": 1,
+		"scene": 5,
+		"rewards_id": [
+		  "cafe2"
+		],
+		"exp": 100,
+		"coins_required": 20
+	  },
+	  {
+		"chapter": 1,
+		"scene": 6,
+		"rewards_id": [
+		  "cafe2",
+		  "cafe1",
+		  "cafe2"
+		],
+		"exp": 100,
+		"coins_required": 20
+	  },
+	  {
+		"chapter": 1,
+		"scene": 7,
+		"rewards_id": [
+		  "cafe2"
+		],
+		"exp": 120,
+		"coins_required": 10
+	  }
+	]
+  }
 }

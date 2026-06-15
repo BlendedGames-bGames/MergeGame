@@ -1,9 +1,0 @@
-[gd_resource type="Theme" load_steps=3 format=3 uid="uid://d0gm6xl68s7sg"]
-
-[ext_resource type="Texture2D" uid="uid://bwndkic2wh25m" path="res://assets/images/slot.png" id="1_pkh4w"]
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5uphp"]
-texture = ExtResource("1_pkh4w")
-
-[resource]
-PanelContainer/styles/panel = SubResource("StyleBoxTexture_5uphp")

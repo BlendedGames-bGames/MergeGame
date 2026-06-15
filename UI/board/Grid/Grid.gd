@@ -282,6 +282,7 @@ func _handle_generator(item: ItemBase, is_generated: bool) -> ItemBase:
 	# inicialización SIEMPRE que sea generator
 	if item is ItemGenerator or item is LimitedGenerator:
 		item.initialize_runtime()
+	
 	return item
 	
 '''Mpetodo que busca el indice para colocar el item'''
@@ -297,35 +298,54 @@ func _resolve_slot(slot: Slot, is_generated: bool) -> int:
 func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:
 	# Caso: ya estaba seleccionado y se vuelve a hacer click
 	if selected_slot == slot:
+		# Generadores (normal o limitado)
 		if item.is_item_generator() or item is LimitedGenerator:
-			# intentar generar directamente
 			add_item_to_grid(item, slot, false, true)
-			return
+
+			# Revisar qué quedó en el slot después de generar
+			if slot.is_slot_empty():
+				print("Generador se vacio")
+				# El generador desapareció y no hay nada en su lugar
+				slot.set_selected(false)
+				selected_slot = null
+				emit_signal("item_selected", null, null)
+			else:
+				# El generador fue reemplazado por otro ítem
+				print("Generador se reemplazo")
+				selected_slot = slot
+				selected_slot.set_selected(true)
+				emit_signal("item_selected", slot.slot_item, slot)
 			
-		# los objetos de tipo energia suman energía
+			return
+
+		# Objetos de energía (caso particular)
 		if item != null and item.get_item_tipo() == "energy":
 			print("Cayo un objeto energy!")
 			Manageruser.add_energy(item.precio, true)
 			Manageruser.save_global()
-			
-			# se podría hacer efecto de aumento de energia aqui
 			delete_item_to_grid(item.slot_index)
+
+			# limpiar selección porque el ítem se consumió
+			slot.set_selected(false)
+			selected_slot = null
+			emit_signal("item_selected", null, null)
 			return
-			
+
 	else:
-		# Caso normal: cambiar selección, se limpia referencia anterior para colocar la nueva
+		# Caso normal: cambiar selección
 		if selected_slot != null:
 			selected_slot.set_selected(false)
-	
+
 		selected_slot = slot
 		selected_slot.set_selected(true)
 		selected_slot.play_select_feedback()
-		
-	# emitir señal con el item
-	if item != null:
-		emit_signal("item_selected", item, slot)
+
+	# Emitir señal con el estado real del slot
+	if not slot.is_slot_empty():
+		emit_signal("item_selected", slot.slot_item, slot)
 	else:
 		emit_signal("item_selected", null, null)
+
 		
 func _show_grid_full_message():
 	label_aviso.text = "¡La grilla está llena!"

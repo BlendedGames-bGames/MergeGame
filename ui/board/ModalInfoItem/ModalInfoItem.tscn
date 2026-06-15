@@ -1,0 +1,86 @@
+[gd_scene load_steps=4 format=3 uid="uid://cbjedqk1ojyd4"]
+
+[ext_resource type="Script" uid="uid://b6b5i7fr28yx2" path="res://ui/board/ModalInfoItem/ModalInfoItem.gd" id="1_rqpvj"]
+[ext_resource type="Texture2D" uid="uid://c6mp4l0b0qtb" path="res://assets/images/icon/cross-156772_1280.png" id="2_0b7cv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0b7cv"]
+bg_color = Color(0.960784, 0.564706, 0.305882, 1)
+
+[node name="ModalInfoItem" type="PanelContainer"]
+custom_minimum_size = Vector2(330, 394)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -125.0
+offset_top = -125.0
+offset_right = 125.0
+offset_bottom = 125.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_rqpvj")
+
+[node name="TextureRect" type="ColorRect" parent="."]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="PanelInfo" type="PanelContainer" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0b7cv")
+
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelInfo"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelInfo/MarginContainer"]
+layout_mode = 2
+alignment = 1
+
+[node name="LabelInfoTitle" type="Label" parent="VBoxContainer/PanelInfo/MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "INFORMACIÓN"
+
+[node name="ButtonClosedModalInfo" type="Button" parent="VBoxContainer/PanelInfo/MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/icon_max_width = 32
+icon = ExtResource("2_0b7cv")
+flat = true
+
+[node name="LabelNameItem" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.693633, 0.399336, 0.0685177, 1)
+theme_override_font_sizes/font_size = 28
+text = "NOMBRE DEL ITEM"
+horizontal_alignment = 1
+
+[node name="LabelLevelItem" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.694118, 0.4, 0.0666667, 1)
+theme_override_font_sizes/font_size = 24
+text = "(LV 1)"
+horizontal_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="VBoxContainer"]
+layout_mode = 2
+columns = 4
+
+[node name="LabelCanGenerated" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.694118, 0.4, 0.0666667, 1)
+theme_override_font_sizes/font_size = 22
+text = "PUEDE GENERAR"
+horizontal_alignment = 1
+
+[node name="GridContainer2" type="GridContainer" parent="VBoxContainer"]
+layout_mode = 2
+columns = 4

@@ -15,6 +15,7 @@ var panel_store
 @onready var button_inventory : TextureButton = $CanvasLayer/BottomBar/ButtonInventory
 @onready var inv = $CanvasLayer/Inventory
 @onready var background_board = %BackgroundBoard
+@onready var modal_info_item = $CanvasLayer/ModalInfoItem
 
 func _ready() -> void:
 	_init_references()
@@ -94,6 +95,9 @@ func _setup_grids() -> void:
 	button_inventory.pressed.connect(inv._open_inventory)
 	inv.set_tipo_grid(tipo_inv)
 	inv.set_grid_items(grid_inv)
+	
+	itemdata.open_modal_info.connect(modal_info_item.open_modal)
+	itemdata.closed_modal_info.connect(modal_info_item.closed_modal)
 	
 	# Conectar señales entre grillas
 	inv.item_to_grid.connect(board.add_item_to_grid)

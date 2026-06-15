@@ -10,7 +10,6 @@ signal preview_failed(error: String)
 signal redeem_success(data: Array)
 signal redeem_failed(error: String)
 
-
 signal session_success(data: Array) # start
 signal session_end(data: Array) # end
 signal session_failed(error: String) # failed start
@@ -21,7 +20,7 @@ var req_preview := HTTPRequest.new()
 var req_redeem := HTTPRequest.new()
 var req_session := HTTPRequest.new()
 
-# Función auxiliar para crear un HTTPRequest independiente
+
 func _ready():
 	add_child(req_whoami)
 	add_child(req_point)

@@ -61,6 +61,7 @@ func _process(_delta):
 		if dragging:
 			cooldown_bar.visible = false
 			glow_overlay.visible = false
+			_stop_ready_animation()
 			
 		else:
 			update_cooldown_visual()
@@ -100,7 +101,7 @@ func _on_button_up() -> void:
 		# Se envia item a grid para que decida que hacer con el item
 		emit_signal("item_drop_attempt", self, get_global_mouse_position())
 		_cancel_drop()
-	
+		
 '''Método para cancelar un arrastre. Restaura la posición original del ícono'''
 func _cancel_drop() -> void:
 	icono_item.global_position = original_icon_pos
@@ -127,18 +128,18 @@ func update_cooldown_visual() -> void:
 		var remaining = gen.get_remaining_cooldown()
 
 		if remaining > 0:
-			# Está en cooldown → mostrar barra y detener animación
 			cooldown_bar.visible = true
 			cooldown_bar.value = lerp(cooldown_bar.value, remaining / gen.cooldown_max, 0.2)
 			_stop_ready_animation()
 		else:
-			# Cooldown terminado → ocultar barra y arrancar animación
 			cooldown_bar.visible = false
 			cooldown_bar.value = 0.0
-			_start_ready_animation()
+			if !dragging: # <-- condición extra
+				_start_ready_animation()
 	else:
 		cooldown_bar.visible = false
 		_stop_ready_animation()
+
 
 func _start_ready_animation():
 	if ready_generator_tween and ready_generator_tween.is_running():

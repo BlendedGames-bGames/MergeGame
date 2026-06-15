@@ -1,70 +1,111 @@
-[gd_scene load_steps=2 format=3 uid="uid://dkb58r12ar8ut"]
+[gd_scene load_steps=5 format=3 uid="uid://dkb58r12ar8ut"]
 
 [ext_resource type="Script" uid="uid://c0unodppgpvp1" path="res://ui/board/ItemData/ItemData.gd" id="1_wrqni"]
+[ext_resource type="FontFile" uid="uid://b86l8jv8kmoq3" path="res://assets/fonts/Nunito-Bold.ttf" id="2_yovwl"]
+[ext_resource type="Texture2D" uid="uid://c0nthxtxxgv36" path="res://assets/images/icon/coin.png" id="3_ixmc6"]
+[ext_resource type="Texture2D" uid="uid://bg6gyb4ug1ljq" path="res://assets/images/icon/info-symbol-vector-graphics.png" id="4_wpp5h"]
 
 [node name="ItemData" type="Control"]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 485.0
-offset_bottom = 101.0
+offset_right = 430.0
+offset_bottom = 121.0
 script = ExtResource("1_wrqni")
 
 [node name="PanelContainerItem" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(430, 80)
 layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.5
+offset_right = 483.0
+offset_bottom = 59.5
 grow_vertical = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainerItem"]
 layout_mode = 2
 theme_override_constants/margin_left = 10
-theme_override_constants/margin_top = 15
+theme_override_constants/margin_top = 10
 theme_override_constants/margin_right = 10
-theme_override_constants/margin_bottom = 5
 
-[node name="VBoxContainer" type="HBoxContainer" parent="PanelContainerItem/MarginContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainerItem/MarginContainer"]
 layout_mode = 2
+size_flags_vertical = 4
 theme_override_constants/separation = 10
+alignment = 1
 
-[node name="LabelDescriptionItemData" type="Label" parent="PanelContainerItem/MarginContainer/VBoxContainer"]
+[node name="LabelDescriptionItemData" type="Label" parent="PanelContainerItem/MarginContainer/HBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 0
-theme_override_font_sizes/font_size = 22
-text = "Selecciona un item para obtener información"
+size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("2_yovwl")
+theme_override_font_sizes/font_size = 20
+text = "Seleccione un item para obtener más información"
+horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="LabelTimeGeneratorItemData" type="Label" parent="PanelContainerItem/MarginContainer/VBoxContainer"]
+[node name="LabelTimeGeneratorItemData" type="Label" parent="PanelContainerItem/MarginContainer/HBoxContainer"]
 unique_name_in_owner = true
 visible = false
 layout_mode = 2
-size_flags_horizontal = 10
+size_flags_horizontal = 8
 theme_override_font_sizes/font_size = 24
 text = "00:00"
 
-[node name="ButtonSoldItemData" type="Button" parent="PanelContainerItem/MarginContainer/VBoxContainer"]
-unique_name_in_owner = true
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainerItem/MarginContainer/HBoxContainer"]
 visible = false
 layout_mode = 2
-size_flags_horizontal = 10
-theme_override_font_sizes/font_size = 16
-text = "VENDER"
+alignment = 1
 
-[node name="PanelContainerNameItem" type="PanelContainer" parent="."]
-layout_mode = 0
-offset_left = 1.0
-offset_top = -17.0
-offset_right = 253.0
-offset_bottom = 20.0
+[node name="LabelSoldText" type="Label" parent="PanelContainerItem/MarginContainer/HBoxContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Vender"
+horizontal_alignment = 1
 
-[node name="LabelItemNameItemData" type="Label" parent="PanelContainerNameItem"]
+[node name="ButtonSoldItemData" type="Button" parent="PanelContainerItem/MarginContainer/HBoxContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/icon_max_width = 38
+theme_override_font_sizes/font_size = 28
+text = "+1"
+icon = ExtResource("3_ixmc6")
+alignment = 2
+icon_alignment = 2
+
+[node name="PanelContainerNameItem" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+offset_right = 279.0
+offset_bottom = 45.0
+mouse_filter = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="PanelContainerNameItem"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PanelContainerNameItem/MarginContainer"]
+layout_mode = 2
+
+[node name="LabelItemNameItemData" type="Label" parent="PanelContainerNameItem/MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_fonts/font = ExtResource("2_yovwl")
 theme_override_font_sizes/font_size = 20
+text = "Nombre de item (lv 1)"
+
+[node name="ButtonModalInfoItem" type="Button" parent="PanelContainerNameItem/MarginContainer/HBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 8
+theme_override_constants/icon_max_width = 28
+icon = ExtResource("4_wpp5h")
+flat = true
 
 [node name="Timer" type="Timer" parent="."]
 wait_time = 0.8
 autostart = true
 
-[connection signal="button_down" from="PanelContainerItem/MarginContainer/VBoxContainer/ButtonSoldItemData" to="." method="_on_vender_button_down"]
+[connection signal="button_down" from="PanelContainerItem/MarginContainer/HBoxContainer/VBoxContainer/ButtonSoldItemData" to="." method="_on_vender_button_down"]

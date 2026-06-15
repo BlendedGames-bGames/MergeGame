@@ -4,6 +4,7 @@ class_name ItemGenerator
 @export var items: Array[GeneratorProb] = [] 
 @export var uses_max: int
 @export var cooldown_max: float
+@export var category_chain : Array = []
 
 var uses_current: int = 0
 var cooldown_end_time: float = 0.0

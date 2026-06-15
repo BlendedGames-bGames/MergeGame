@@ -49,7 +49,9 @@ theme_override_constants/separation = 20
 
 [node name="ButtonStack" type="Button" parent="MarginContainer/ScrollContainer/HBoxContainer"]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(64, 64)
+custom_minimum_size = Vector2(96, 96)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
+icon_alignment = 1
+expand_icon = true
