@@ -23,10 +23,11 @@ resources_spreadsheet_view/freeze_first_column=true
 
 [application]
 
-config/name="Merge2"
+config/name="Merge&Rest"
+config/version="1.0"
 run/main_scene="uid://btor0xmsivkte"
 config/features=PackedStringArray("4.4", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="uid://brhthpdatg6ht"
 
 [autoload]
 

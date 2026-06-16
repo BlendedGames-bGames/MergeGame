@@ -201,6 +201,10 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 				_commit(update)
 			to_slot.on_slot_clicked()
 			
+			# inicializar si el nuevo item es generador
+			if new_item != null and new_item.is_item_generator():
+				new_item.initialize_runtime()
+			
 			ManagerAudio.play_sfx(preload("res://assets/sound/sfx/floraphonic-marimba-bloop-3-188151.ogg"))
 			
 		"power":

@@ -10,9 +10,9 @@ var panel_store
 @onready var itemdata : ItemData = $CanvasLayer/BottomBar/ItemData
 @onready var contentscrollview : ContentScrollView = $CanvasLayer/ContentScrollView
 @onready var storage = $CanvasLayer/BottomBar/Storage
-@onready var button_world : TextureButton = $CanvasLayer/BottomBar/World
+@onready var button_world : Button = $CanvasLayer/BottomBar/World
 @onready var header : Header = $CanvasLayer/Header
-@onready var button_inventory : TextureButton = $CanvasLayer/BottomBar/ButtonInventory
+@onready var button_inventory : Button = $CanvasLayer/BottomBar/ButtonInventory
 @onready var inv = $CanvasLayer/Inventory
 @onready var background_board = %BackgroundBoard
 @onready var modal_info_item = $CanvasLayer/ModalInfoItem

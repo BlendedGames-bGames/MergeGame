@@ -45,7 +45,7 @@ edge_resistance = 0.4
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 6
-theme_override_constants/separation = 20
+theme_override_constants/separation = 50
 
 [node name="ButtonStack" type="Button" parent="MarginContainer/ScrollContainer/HBoxContainer"]
 unique_name_in_owner = true

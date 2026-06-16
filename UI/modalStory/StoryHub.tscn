@@ -1,11 +1,18 @@
-[gd_scene load_steps=7 format=3 uid="uid://bjrvy266l7d84"]
+[gd_scene load_steps=9 format=3 uid="uid://bjrvy266l7d84"]
 
 [ext_resource type="Script" uid="uid://bda3lfoaxv1c4" path="res://ui/modalStory/StoryHub.gd" id="1_bwh6h"]
+[ext_resource type="Texture2D" uid="uid://njtrgsgl1p1b" path="res://assets/images/icon/book2.png" id="2_0p673"]
 [ext_resource type="PackedScene" uid="uid://dx8ksmai4k02t" path="res://ui/components/header/Header.tscn" id="2_1qxn1"]
-[ext_resource type="Texture2D" uid="uid://dylc0mkxa5clb" path="res://assets/circulo96x97.png" id="2_427i8"]
 [ext_resource type="PackedScene" uid="uid://t5h5mfqoif5k" path="res://ui/modalStory/ModalStory.tscn" id="2_bwh6h"]
+[ext_resource type="Texture2D" uid="uid://x2d2gflrkald" path="res://assets/images/icon/mapa.png" id="5_0p673"]
 [ext_resource type="Texture2D" uid="uid://dlx3qx4bkphkv" path="res://assets/images/icon/icon_board.png" id="5_67bou"]
-[ext_resource type="Texture2D" uid="uid://bwm4fph70moib" path="res://assets/images/icon/icon_map.png" id="6_67bou"]
+[ext_resource type="FontFile" uid="uid://bktt408xlj7y8" path="res://assets/fonts/Nunito-Black.ttf" id="6_ewmts"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_laka6"]
+font = ExtResource("6_ewmts")
+font_size = 28
+outline_size = 8
+outline_color = Color(0.481061, 0.269969, 0.0319431, 1)
 
 [node name="StoryHub" type="Control"]
 layout_mode = 3
@@ -53,10 +60,10 @@ layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -148.0
-offset_top = 334.0
-offset_right = 148.0
-offset_bottom = 375.0
+offset_left = -154.0
+offset_top = 221.0
+offset_right = 157.0
+offset_bottom = 266.0
 grow_horizontal = 2
 text = "ESTADO: INACTIVO"
 
@@ -66,16 +73,37 @@ layout_mode = 1
 anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
-offset_left = 230.0
-offset_top = 260.0
-offset_right = 392.0
-offset_bottom = 364.0
+offset_left = 217.0
+offset_top = 142.0
+offset_right = 417.0
+offset_bottom = 316.225
 grow_vertical = 2
 scale = Vector2(1.5, 1.5)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 0.627451)
+theme_override_constants/icon_max_width = 192
 theme_override_font_sizes/font_size = 56
-text = "LISTO"
-icon = ExtResource("2_427i8")
+icon = ExtResource("2_0p673")
+flat = true
 icon_alignment = 1
+
+[node name="LabelExplor" type="Label" parent="Control/ButtonStartModal"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -22.0
+offset_right = 88.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "VER TAREA"
+label_settings = SubResource("LabelSettings_laka6")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="PanelModalStory" parent="." instance=ExtResource("2_bwh6h")]
 visible = false
@@ -85,10 +113,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -162.5
-offset_top = -195.5
-offset_right = 162.5
-offset_bottom = 195.5
+offset_left = -198.0
+offset_top = -327.0
+offset_right = 234.0
+offset_bottom = 115.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -106,10 +134,30 @@ offset_bottom = -68.0
 grow_horizontal = 0
 grow_vertical = 0
 scale = Vector2(1.5, 1.5)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 0.627451)
 theme_override_font_sizes/font_size = 28
-text = "TABLERO"
 icon = ExtResource("5_67bou")
+flat = true
 icon_alignment = 1
+
+[node name="LabelBoard" type="Label" parent="ButtonToBoard"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -22.0
+offset_right = 88.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "TABLERO"
+label_settings = SubResource("LabelSettings_laka6")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="ButtonToMain" type="Button" parent="."]
 layout_mode = 1
@@ -118,14 +166,35 @@ anchor_top = 1.0
 anchor_bottom = 1.0
 offset_left = 20.0
 offset_top = -156.0
-offset_right = 188.0
+offset_right = 182.0
 offset_bottom = -68.0
 grow_vertical = 0
 scale = Vector2(1.5, 1.5)
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 0.627451)
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 28
-text = "EXPLORAR"
-icon = ExtResource("6_67bou")
+icon = ExtResource("5_0p673")
+flat = true
 icon_alignment = 1
+expand_icon = true
+
+[node name="LabelExplor" type="Label" parent="ButtonToMain"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -22.0
+offset_right = 88.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "EXPLORAR"
+label_settings = SubResource("LabelSettings_laka6")
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="Header" parent="." instance=ExtResource("2_1qxn1")]

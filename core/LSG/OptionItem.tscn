@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://60533x1ru0ge"]
 
-[ext_resource type="Texture2D" uid="uid://dylc0mkxa5clb" path="res://assets/circulo96x97.png" id="1_3iwrd"]
+[ext_resource type="Texture2D" uid="uid://d3nk10u0qse84" path="res://assets/powerup1.png" id="1_3iwrd"]
 
 [node name="OptionItem" type="Button"]
 custom_minimum_size = Vector2(250, 80)

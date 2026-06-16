@@ -166,27 +166,27 @@
 	  "nombre": "Calzone",
 	  "tipo": "masa",
 	  "nivel": 3,
-	  "descripcion": "Masa doblada con abundante relleno, estilo italiano.",
+	  "descripcion": "",
 	  "icono": "masa/masa3.png",
 	  "is_fusion": true,
 	  "precio": 4
 	},
 	{
 	  "item_id": "masa4",
-	  "nombre": "Focaccia rellena",
+	  "nombre": "Stromboli",
 	  "tipo": "masa",
 	  "nivel": 4,
-	  "descripcion": "Pan esponjoso con relleno salado en su interior.",
+	  "descripcion": "Rollos largos rellenos de embutidos y queso.",
 	  "icono": "masa/masa4.png",
 	  "is_fusion": true,
 	  "precio": 7
 	},
 	{
 	  "item_id": "masa5",
-	  "nombre": "Stromboli",
+	  "nombre": "Focaccia",
 	  "tipo": "masa",
 	  "nivel": 5,
-	  "descripcion": "Rollos largos rellenos de embutidos y queso.",
+	  "descripcion": "",
 	  "icono": "masa/masa5.png",
 	  "is_fusion": true,
 	  "precio": 11
@@ -203,7 +203,7 @@
 	},
 	{
 	  "item_id": "masa7",
-	  "nombre": "Coca rellena",
+	  "nombre": "Pizza",
 	  "tipo": "masa",
 	  "nivel": 7,
 	  "descripcion": "",

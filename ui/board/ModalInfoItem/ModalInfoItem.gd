@@ -22,7 +22,7 @@ func open_modal(item: ItemBase)-> void:
 	for child in grid_items_generated.get_children():
 		child.queue_free()
 		
-	if not item.is_item_generator():
+	if not item.is_item_generator() and not item is LimitedGenerator:
 		label_can_generated.visible = false
 	else:
 		label_can_generated.visible = true
