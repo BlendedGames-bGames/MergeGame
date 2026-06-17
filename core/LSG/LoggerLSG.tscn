@@ -1,8 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://ddpqe2ku2m33g"]
+[gd_scene load_steps=8 format=3 uid="uid://ddpqe2ku2m33g"]
 
 [ext_resource type="Script" uid="uid://coout17y44k56" path="res://core/LSG/LoggerLSG.gd" id="1_iipqi"]
+[ext_resource type="Script" uid="uid://dskgd3kd06wj1" path="res://core/LSG/ContainerLogin.gd" id="2_qjri8"]
 [ext_resource type="Texture2D" uid="uid://doh8y8fi3f1ej" path="res://assets/iconoLSG597x595.png" id="2_qq3g2"]
 [ext_resource type="Texture2D" uid="uid://duikfh82rq3ex" path="res://assets/circulo96x96.png" id="3_rxgtb"]
+[ext_resource type="Script" uid="uid://dvk2bhlfole88" path="res://core/LSG/ContainerProfile.gd" id="4_bvl4b"]
 [ext_resource type="Script" uid="uid://sn3250xxtdlj" path="res://core/LSG/ContainterStore.gd" id="4_qq3g2"]
 [ext_resource type="Script" uid="uid://ci3gedsjyy1kq" path="res://ui/main/ScrollContainerV.gd" id="5_rxgtb"]
 
@@ -11,16 +13,15 @@ layout_mode = 3
 anchors_preset = 0
 script = ExtResource("1_iipqi")
 
-[node name="PanelContainerLogin" type="Panel" parent="."]
+[node name="PanelContainerLogin" type="PanelContainer" parent="."]
 custom_minimum_size = Vector2(630, 370)
 layout_mode = 0
 offset_right = 630.0
-offset_bottom = 380.0
+offset_bottom = 396.0
+script = ExtResource("2_qjri8")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainerLogin"]
-layout_mode = 0
-offset_right = 627.0
-offset_bottom = 382.0
+layout_mode = 2
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 30
@@ -95,20 +96,16 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 28
 text = "Iniciar sesión"
 
-[node name="PanelContainerProfile" type="Panel" parent="."]
+[node name="PanelContainerProfile" type="PanelContainer" parent="."]
 visible = false
 custom_minimum_size = Vector2(630, 370)
 layout_mode = 0
-offset_right = 600.0
+offset_right = 630.0
 offset_bottom = 370.0
+script = ExtResource("4_bvl4b")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainerProfile"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 30
@@ -277,22 +274,17 @@ theme_override_constants/margin_top = 25
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 10
 
-[node name="PanelContainerStore" type="Panel" parent="."]
+[node name="PanelContainerStore" type="PanelContainer" parent="."]
 unique_name_in_owner = true
 visible = false
 custom_minimum_size = Vector2(630, 370)
 layout_mode = 0
-offset_right = 600.0
+offset_right = 630.0
 offset_bottom = 370.0
 script = ExtResource("4_qq3g2")
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainerStore"]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
+layout_mode = 2
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 30

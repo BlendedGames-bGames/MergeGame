@@ -1,4 +1,4 @@
-extends Panel
+extends PanelContainer
 class_name ContainerStore
 
 signal go_back
@@ -130,28 +130,44 @@ func _redeem_item(data: Dictionary):
 	if token == "" or ManagerSession.user_data.is_empty():
 		return
 	var player_id = ManagerSession.user_data["id_players"]
-	var item_data = {
-		"modifiable_mechanic_videogame_id": data["modifiable_mechanic_videogame_id"],
-		"point_dimension_id": data["point_dimension_id"],
-		"amount": data["required_amount"], # viene del preview
-		"metadata": {} # dejo vacio por mientras
-	}
-
+	var item_data = {}
+	if ManagerGameSession.current_session_id != -1:
+		item_data = {
+			"modifiable_mechanic_videogame_id": data["modifiable_mechanic_videogame_id"],
+			"point_dimension_id": data["point_dimension_id"],
+			"amount": data["required_amount"], # viene del preview
+			"metadata": {
+				"session_id": ManagerGameSession.current_session_id
+			}
+		}
+	else:
+		item_data = {
+			"modifiable_mechanic_videogame_id": data["modifiable_mechanic_videogame_id"],
+			"point_dimension_id": data["point_dimension_id"],
+			"amount": data["required_amount"], # viene del preview
+			"metadata": {} # dejo vacio
+		}
+		
 	api_core.redeem(token, player_id, item_data)
 
 func _on_redeem_success(data: Dictionary):
-	# Aquí ya puedo entregar el item
 	print("Canjeando ítem:", current_item)
 	if current_item != "":
-		ManagerStack.add_item_stack(current_item) # lo mando al stack
+		ManagerStack.add_item_stack(current_item)
 		ManagerGrids.save_game()
 		emit_signal("item_redeemed")
 		current_item = ""
-		
-		# actualizar puntos
-		var token = ManagerSession.get_token()	
+
+		# actualizar métricas de sesión
+		var spent_amount = data.get("redeemed_amount", 0)
+		Manageruser.total_points_spent += spent_amount
+		Manageruser.redemptions_count += 1
+
+		# refrescar puntos
+		var token = ManagerSession.get_token()
 		var player_id = ManagerSession.user_data["id_players"]
 		api_core.get_points(token, player_id)
+
 
 func _on_redeem_failed(error: String):
 	var dialog = AcceptDialog.new()

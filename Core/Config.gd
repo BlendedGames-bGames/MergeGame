@@ -81,6 +81,7 @@ var rute_core = "https://lsg.diinf.usach.cl/lsg-core-api"
 
 # id de videojuego
 var ID_GAME = 26
+const VERSION = "1.0.0"
 
 var MAIN_ANCHO = 7
 var MAIN_LARGO = 9

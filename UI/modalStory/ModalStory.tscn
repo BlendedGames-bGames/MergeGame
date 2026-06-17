@@ -1,9 +1,8 @@
-[gd_scene load_steps=15 format=3 uid="uid://t5h5mfqoif5k"]
+[gd_scene load_steps=14 format=3 uid="uid://t5h5mfqoif5k"]
 
 [ext_resource type="Script" uid="uid://dyinw4dytqx4u" path="res://ui/modalStory/ModalStory.gd" id="1_ksad2"]
 [ext_resource type="Texture2D" uid="uid://c6mp4l0b0qtb" path="res://assets/images/icon/cross-156772_1280.png" id="2_kvyi0"]
 [ext_resource type="Texture2D" uid="uid://trnxudmnmw1l" path="res://assets/images/icon/cicle2.png" id="4_lkp46"]
-[ext_resource type="Texture2D" uid="uid://c8wngqgpvl8q1" path="res://assets/images/icon/icon--coin.png" id="5_wvb1m"]
 [ext_resource type="Texture2D" uid="uid://co0sgue0pc0as" path="res://assets/images/icon/cicle1.png" id="6_ljvva"]
 [ext_resource type="Texture2D" uid="uid://c0nthxtxxgv36" path="res://assets/images/icon/coin.png" id="7_wvb1m"]
 
@@ -134,7 +133,7 @@ expand_mode = 2
 unique_name_in_owner = true
 custom_minimum_size = Vector2(124, 124)
 layout_mode = 2
-texture = ExtResource("5_wvb1m")
+texture = ExtResource("4_lkp46")
 expand_mode = 2
 
 [node name="Reward3" type="TextureRect" parent="MarginContainer/VBoxContainer/MarginContainer/HBoxContainer"]

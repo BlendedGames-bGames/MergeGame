@@ -94,7 +94,7 @@
 	  "descripcion": "Herramienta básica para extender la masa con precisión.",
 	  "icono": "generator_panaderia/generator_panaderia1.png",
 	  "generator_data": {
-		"category_chain": ["pan", "masa"],
+		"category_chain": ["pan"],
 		"uses_max": 75,
 		"cooldown_max": 3600,
 		"items": [

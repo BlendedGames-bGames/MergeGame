@@ -179,7 +179,6 @@ func _create_item(item_dict: Dictionary, base_items_icon : String) -> ItemBase:
 		item.uses_max = gen_data.get("uses_max", 0)
 		item.cooldown_max = gen_data.get("cooldown_max", 0.0)
 		item.category_chain = gen_data.get("category_chain", [])
-		print("Encontro categoria: ", item.category_chain)
 		item.items = _parse_generator_items(gen_data.get("items", []))
 
 	elif item is LimitedGenerator:

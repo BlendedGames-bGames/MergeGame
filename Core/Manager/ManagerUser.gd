@@ -26,7 +26,11 @@ var pending_actions := 0
 var batch_start_time := ""
 var last_event_time := ""
 
-const LOG_INTERVAL := 600.0 # cada tanto guardar la escritura de datos de logs
+
+# Métricas de sesión
+var total_points_earned : int = 0
+var total_points_spent : int = 0
+var redemptions_count : int = 0
 
 # Energía regenerada (limitada a max_energy)
 var _energy_base : float = 100.0
@@ -82,15 +86,7 @@ var level : int:
 func _ready():
 	load_global()
 	initialize()
-	ManagerSession.app_paused.connect(_flush_energy_log)
-	ManagerSession.app_exit_detected.connect(_flush_energy_log)
-	ManagerSession.session_invalidated.connect(_flush_energy_log)
-	var timer := Timer.new()
-	timer.wait_time = LOG_INTERVAL
-	timer.autostart = true
-	timer.one_shot = false
-	add_child(timer)
-	timer.timeout.connect(_on_log_timeout)
+	ManagerSession.app_paused.connect(_send_energy_log)
 
 func initialize():
 	if initialized: return
@@ -135,11 +131,11 @@ func subtract_energy(amount: float):
 	if ManagerSession.is_logged_in and ManagerSession.is_running:
 		# iniciar lote
 		if pending_energy <= 0:
-			batch_start_time = Time.get_datetime_string_from_system()
+			batch_start_time = _current_iso8601()
 			batch_start_energy = initial_total
 		pending_energy += real_spent
 		pending_actions += 1
-		last_event_time = Time.get_datetime_string_from_system()
+		last_event_time = _current_iso8601()
 
 func add_coin(amount: float):
 	coin += amount
@@ -277,18 +273,19 @@ func _write_log(message: String):
 		file.store_line("[%s] %s" % [timestamp, message])
 		file.close()
 
-func _flush_energy_log():
-
+func _flush_energy_log() -> Dictionary:
 	if pending_energy <= 0:
-		return
+		# No se gastó energía, no hay nada que enviar
+		return {}
 
+	# Guardar valores antes de resetear
 	var flush_energy = pending_energy
 	var flush_actions = pending_actions
-	var flush_start = batch_start_time
-	var flush_end = last_event_time
+	var flush_start = batch_start_time if batch_start_time != "" else _current_iso8601()
+	var flush_end = last_event_time if last_event_time != "" else _current_iso8601()
 	var flush_initial = batch_start_energy
 
-	# reset inmediato
+	# Reset inmediato
 	pending_energy = 0
 	pending_actions = 0
 	batch_start_time = ""
@@ -297,6 +294,7 @@ func _flush_energy_log():
 
 	var final_energy = get_total_energy()
 
+	# Mensaje para log local
 	var message = (
 		"Uso acumulado de energía | "
 		+ "Desde: %s | "
@@ -316,9 +314,73 @@ func _flush_energy_log():
 
 	_write_log(message)
 
-func _on_log_timeout():
-	if not ManagerSession.is_logged_in:
+	# Construir cuerpo JSON para enviar al servidor
+	var raw_log := {
+		"events": [
+			{
+				"type": "energy_used",
+				"timestamp": flush_start,
+				"data": {
+					"amount": flush_energy,
+					"actions": flush_actions,
+					"initial": flush_initial,
+					"final": final_energy
+				}
+			},
+			{
+				"type": "energy_log_end",
+				"timestamp": flush_end,
+				"data": {}
+			}
+		],
+		"summary": {
+			"total_energy_used": flush_energy,
+			"total_actions": flush_actions
+		},
+		"session_start": flush_start,
+		"session_end": flush_end
+	}
+
+	return raw_log
+
+
+func _send_energy_log():
+	print("Se entra a enviar log")
+	var raw_log = _flush_energy_log()
+	if raw_log.is_empty():
+		print("No se gastó energía, no se envía nada al servidor")
 		return
-	if not ManagerSession.is_running:
-		return
-	_flush_energy_log()
+
+	var payload = {
+		"player_id": ManagerSession.user_data.get("id_players", -1),
+		"videogame_id": config.ID_GAME,
+		"session_start": raw_log.get("session_start", _current_iso8601()), # si no hay nada solo se envia la fecha de ahora
+		"session_end": raw_log.get("session_end", _current_iso8601()),
+		"mod_version": config.VERSION,
+		"total_points_earned": total_points_earned,
+		"total_points_spent": total_points_spent,
+		"redemptions_count": redemptions_count,
+		"experiment_tag": "LSG_C1_T1_CV",
+		"raw_log": {
+			"events": raw_log["events"],
+			"summary": raw_log["summary"]
+		}
+	}
+
+	if ManagerSession.user_data.get("id_players", -1) != -1:
+		print("Se cumplen condiciones para enviar a log")
+		ManagerApi.api_core.post_game_log(payload, ManagerSession.get_token())
+
+
+'''Método auxiliar para tener el formato de fecha'''
+func _current_iso8601() -> String:
+	var now = Time.get_datetime_dict_from_system()
+	return "%04d-%02d-%02dT%02d:%02d:%02d" % [
+		now.year, now.month, now.day,
+		now.hour, now.minute, now.second
+	]
+
+func reset_session_metrics():
+	total_points_earned = 0
+	total_points_spent = 0
+	redemptions_count = 0

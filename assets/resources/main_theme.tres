@@ -5,7 +5,6 @@
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_pgk5m"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_sl2bg"]
-load_path = "res://.godot/imported/panel-large.png-f86a08f0c3dd39ae81d8d5ce4783f112.ctex"
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_sl2bg"]
 texture = SubResource("CompressedTexture2D_sl2bg")
