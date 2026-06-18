@@ -63,4 +63,5 @@ func _on_world_selected(world_path: String):
 				ManagerConfig.world_config = loader.load_world(world_data["json"], world_data)
 			break
 
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
 	get_tree().change_scene_to_file("res://ui/modalStory/StoryHub.tscn")

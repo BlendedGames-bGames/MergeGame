@@ -7,6 +7,7 @@ Esto es para representan los generadores con limite de uso, pero también las ca
 
 @export var items: Array[GeneratorProb] = []   # { id : probabilidad } deben de sumar 1
 @export var uses_max: int        # cantidad de veces que se puede generar item antes de desaparecer
+@export var category_chain : Array = []
 
 var uses_current: int = 0
 

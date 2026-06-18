@@ -1,6 +1,7 @@
 extends Control
 class_name ContentScrollView
 
+
 '''Maneja todo el contenido con pedidos, eventos, etc'''
 
 # Señales
@@ -8,6 +9,7 @@ signal task_complete()
 signal remove_task_items_to_grid(slot_index : int)
 signal add_element_to_grid(id_item : String)
 signal remove_element_to_grid(slot_index: int)
+signal open_modal_info_item(item : ItemBase)
 
 var OrderCardScene := preload("res://ui/components/order/OrderCard.tscn")
 
@@ -27,7 +29,12 @@ func _on_order_created(order_data: OrderData) -> void:
 	card.load_order(order_data)
 	# Conectamos la señal de la tarjeta al completar
 	card.order_completed.connect(_on_order_completed)
+	card.open_modal_item.connect(_on_open_modal_item)
 	_play_spawn_animation(card)
+
+
+func _on_open_modal_item(item : ItemBase) -> void:
+	emit_signal("open_modal_info_item", item) # para abrir el modal de info de item
 
 # Para cargar o reiniciar la UI
 func rebuild_orders():

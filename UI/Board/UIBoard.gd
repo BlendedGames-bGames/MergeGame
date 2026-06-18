@@ -15,7 +15,7 @@ var panel_store
 @onready var button_inventory : Button = $CanvasLayer/BottomBar/ButtonInventory
 @onready var inv = $CanvasLayer/Inventory
 @onready var background_board = %BackgroundBoard
-@onready var modal_info_item = $CanvasLayer/ModalInfoItem
+@onready var modal_info_item : ModalInfoItem = $CanvasLayer/ModalInfoItem
 
 func _ready() -> void:
 	_init_references()
@@ -99,6 +99,8 @@ func _setup_grids() -> void:
 	itemdata.open_modal_info.connect(modal_info_item.open_modal)
 	itemdata.closed_modal_info.connect(modal_info_item.closed_modal)
 	
+	contentscrollview.open_modal_info_item.connect(modal_info_item.open_modal)
+	
 	# Conectar señales entre grillas
 	inv.item_to_grid.connect(board.add_item_to_grid)
 	board.item_to_inventory.connect(inv.add_item_to_inventory)
@@ -140,4 +142,5 @@ func _update_stack():
 	
 '''Método para ir a world'''
 func button_to_world():
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
 	get_tree().change_scene_to_file("res://ui/modalStory/StoryHub.tscn")

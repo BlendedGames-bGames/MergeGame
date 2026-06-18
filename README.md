@@ -14,6 +14,9 @@ Se agradece a los siguientes autores por sus contribuciones:
 - Sound Effect by [floraphonic](https://pixabay.com/users/floraphonic-38928062/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=188151)  
   from [Pixabay](https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=188151)
 
+- Sound Effect by [floraphonic](https://pixabay.com/es/users/floraphonic-38928062/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=185287)
+  from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=185287)
+
 - Sound Effect by [u_vdwj1c20kz](https://pixabay.com/es/users/u_vdwj1c20kz-50311970/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=342335)
   from [Pixabay](https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=342335)
 
@@ -22,6 +25,10 @@ Se agradece a los siguientes autores por sus contribuciones:
 
 - Sound Effect by [Universfield] (https://pixabay.com/users/universfield-28281460/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=326133)
   from [Pixabay](https://pixabay.com//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=326133)
+
+- Sound Effect by <a href="https://pixabay.com/es/users/latent-rick-54823268/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=547865">Latent Rick</a> from <a href="https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=547865">Pixabay</a>
+
+- Sound Effect by <a href="https://pixabay.com/es/users/freesound_gamestudio-49769582/?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=394464">Game Studio</a> from <a href="https://pixabay.com/sound-effects//?utm_source=link-attribution&utm_medium=referral&utm_campaign=music&utm_content=394464">Pixabay</a>
 
 ### Fuentes utilizadas
 - Comic Neue (Craig Rozynski, Hrant Papazian)  

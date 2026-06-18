@@ -2,6 +2,7 @@ extends Control
 class_name OrderCard
 
 signal order_completed(data: OrderData)
+signal open_modal_item(item : ItemBase)
 
 var current_data: OrderData
 
@@ -10,13 +11,14 @@ var current_data: OrderData
 var character_id : String = ""
 @onready var label_reward : Label = %LabelRewardCoin
 @onready var btn_deliver : Button = %ButtonCompleteOrder
-@onready var slots : Array[TextureRect]
+@onready var slots : Array
+var items = [] # se guardan los items que llegan
 
 func _ready():
 	slots = [
-		$VBoxContainer/PanelItems/HBoxContainer/TextureItem1,
-		$VBoxContainer/PanelItems/HBoxContainer/TextureItem2,
-		$VBoxContainer/PanelItems/HBoxContainer/TextureItem3
+		$VBoxContainer/PanelItems/HBoxContainer/BtnItem1,
+		$VBoxContainer/PanelItems/HBoxContainer/BtnItem2,
+		$VBoxContainer/PanelItems/HBoxContainer/BtnItem3,
 	]
 	
 	btn_deliver.pressed.connect(_on_deliver_pressed)
@@ -28,22 +30,37 @@ func load_order(data: OrderData) -> void:
 		character_portrait.texture = current_data.customer_texture
 		character_id = current_data.customer_id
 	label_reward.text = str(current_data.reward_coins)
+	
 	# limpiar slots
 	for slot in slots:
-		slot.texture = null
+		slot.icon = null
+		slot.visible = true
 		
+	items.clear()
+	
 	# rellenar iconos
 	for i in range(current_data.items_required.size()):
+		print("Se va a rellenar iconos")
 		if i < slots.size():
 			_fill_slot(i, current_data.items_required[i])
 			
 	check_availability()
 
+'''Método para rellenar el icono'''
 func _fill_slot(index: int, item_id: String) -> void:
 	var item_base = ManagerGrids.get_item_from_config(item_id)
 	if item_base:
-		slots[index].texture = item_base.get_item_icono()
+		print("se rellena: ", item_base.get_item_icono())
+		slots[index].icon = item_base.get_item_icono()
 		slots[index].visible = true
+		items.append(item_base)
+
+		# Conectar el botón al abrir modal
+		slots[index].pressed.connect(func():
+			_open_modal_info_item(item_base))
+
+func _open_modal_info_item(item_base : ItemBase):
+	emit_signal("open_modal_item", item_base)
 
 func check_availability() -> void:
 	if not current_data: return
@@ -52,10 +69,10 @@ func check_availability() -> void:
 	# Feedback visual
 	btn_deliver.visible = can_deliver
 	btn_deliver.disabled = !can_deliver
-	# Si no se puede entregar, oscurecemos un poco la tarjeta
+	# Si no se puede entregar, se oscurece un poco la tarjeta
 	modulate = Color.WHITE if can_deliver else Color(0.7, 0.7, 0.7)
 
 func _on_deliver_pressed() -> void:
-	# Emitimos la señal para que el ScrollView y el ManagerOrder procesen el pago y el borrado
+	# Se emite la señal para que el ScrollView y el ManagerOrder procesen el pago y el borrado
 	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/u_vdwj1c20kz-coin-collision-sound-342335.ogg"))
 	emit_signal("order_completed", current_data)

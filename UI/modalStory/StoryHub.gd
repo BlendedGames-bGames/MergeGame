@@ -15,6 +15,7 @@ var cached_scene_info : Dictionary = {}
 @onready var btn_start : Button
 @onready var label_status: Label = %LabelStatusServer
 @onready var bg_main : TextureRect = $TextureBgMain
+@onready var object_animated : Node2D = $ObjtAnimated
 
 func _ready() -> void:
 	btn_start_modal.pressed.connect(_open_panelstories)
@@ -91,7 +92,9 @@ func _on_scene_data(data: Dictionary, ok: bool):
 		return
 	_update_modal(data)
 	cached_scene_info = data
-	_show_panel()
+	if not panelstories_open:
+		_show_panel()
+
 
 func _open_panelstories():
 	if panelstories_open:
@@ -99,12 +102,15 @@ func _open_panelstories():
 		return
 	if not cached_scene_info.is_empty(): # Si ya hay información se muestra
 		_update_modal(cached_scene_info)
+		ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
 		_show_panel()
 		return
+		
 	if loading_story:
 		return
 	loading_story = true
 	modal_story.show_loading() # se muestra el modal con información nula
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
 	_show_panel()
 	var save = Managernarrative.load_story()
 	if save.current_scene_id == -1:
@@ -120,9 +126,11 @@ func _on_overlay_clicked(event):
 		_closed_panelstories()
 		
 func _to_go_board():
-		get_tree().change_scene_to_file("res://ui/board/UIBoard.tscn")
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
+	get_tree().change_scene_to_file("res://ui/board/UIBoard.tscn")
 		
 func _to_go_main():
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
 	get_tree().change_scene_to_file("res://ui/main/Main.tscn")
 	
 func _show_panel():
@@ -131,6 +139,7 @@ func _show_panel():
 	panelstories_open = true
 
 func _hide_panel():
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
 	modal_story.visible = false
 	area.visible = false
 	panelstories_open = false
@@ -138,7 +147,7 @@ func _hide_panel():
 func _spawn_animated_objects(objects: Array[AnimatedObjectConfig]):
 	print("Entrando a limpiar!")
 	# Limpia objetos previos si ya existían
-	for child in $ObjtAnimated.get_children():
+	for child in object_animated.get_children():
 		if child is AnimatedSprite2D or TextureRect:
 			child.queue_free()
 

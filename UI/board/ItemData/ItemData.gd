@@ -65,6 +65,9 @@ func show_item(item: ItemBase, slot: Slot) -> void:
 	if last_item_selected is LimitedGenerator:
 		text_box = "Toca para obtener recompensas de la caja. "
 	
+	var text_generator = ""
+	if last_item_selected.is_item_generator():
+		text_generator = "Toca el generador para obtener un item. "
 	
 	var text_energy = ""
 	# descripciones de energia
@@ -77,7 +80,7 @@ func show_item(item: ItemBase, slot: Slot) -> void:
 		text_fusion = "FUSIONA este item para obtener uno de mayor nivel"
 	else:
 		text_fusion = "Se ha alcanzado el nivel máximo de fusión"
-	label_description.text = text_box+ text_energy + text_fusion
+	label_description.text = text_box + text_generator + text_energy + text_fusion
 
 '''Método para trasformar segundos a texto'''
 func format_time(seconds: float) -> String:

@@ -25,6 +25,7 @@
 	  "tipo": "box_energy",
 	  "item_tipo": "limited_generator",
 	  "generator_data": {
+		"category_chain": ["energy"],
 		"uses_max": 1,
 		"items": [
 		  {

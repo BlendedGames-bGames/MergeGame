@@ -46,6 +46,9 @@ arreglados en el aspecto visual :v
 # Objetos animados para la pantalla de tarea
 @export var animated_objects: Array[AnimatedObjectConfig] = []
 
+func get_all_items():
+	return item_db
+
 '''Método para traer un item'''
 func get_item_by_id(id: String) -> ItemBase:
 	for item in item_db:

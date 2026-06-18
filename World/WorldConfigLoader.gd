@@ -184,6 +184,7 @@ func _create_item(item_dict: Dictionary, base_items_icon : String) -> ItemBase:
 	elif item is LimitedGenerator:
 		var gen_data = item_dict.get("generator_data", {})
 		item.uses_max = gen_data.get("uses_max", 0)
+		item.category_chain = gen_data.get("category_chain", [])
 		item.items = _parse_generator_items(gen_data.get("items", []))
 	
 	return item

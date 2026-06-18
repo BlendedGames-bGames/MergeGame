@@ -326,6 +326,7 @@ func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:
 		if item != null and item.get_item_tipo() == "energy":
 			print("Cayo un objeto energy!")
 			Manageruser.add_energy(item.precio, true)
+			ManagerAudio.play_sfx(preload("res://assets/sound/sfx/latent-rick-achievement-badge-pop-sound-2-547865.ogg"))
 			Manageruser.save_global()
 			delete_item_to_grid(item.slot_index)
 
