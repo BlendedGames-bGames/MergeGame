@@ -139,7 +139,6 @@ func _show_panel():
 	panelstories_open = true
 
 func _hide_panel():
-	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
 	modal_story.visible = false
 	area.visible = false
 	panelstories_open = false

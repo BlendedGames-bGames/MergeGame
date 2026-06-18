@@ -77,6 +77,7 @@ func _fill_store():
 		
 		
 func _on_item_pressed(s_item):
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
 	var token = ManagerSession.get_token()
 	if token == "" or ManagerSession.user_data.is_empty():
 		return
@@ -97,7 +98,6 @@ func _on_item_pressed(s_item):
 		}
 	current_item = s_item.id	
 	api_core.preview(token, player_id, item_data)
-
 	
 func _on_preview_success(data: Dictionary):
 	print(data)
@@ -125,6 +125,7 @@ func _on_preview_failed(error: String):
 	current_item = ""
 
 func _redeem_item(data: Dictionary):
+	_show_toast("¡Canje exitoso! Revisa la grilla para recogerlo")
 	print("Canjeando ítem con id:", data["modifiable_mechanic_videogame_id"])
 	var token = ManagerSession.get_token()
 	if token == "" or ManagerSession.user_data.is_empty():
@@ -168,12 +169,28 @@ func _on_redeem_success(data: Dictionary):
 		var player_id = ManagerSession.user_data["id_players"]
 		api_core.get_points(token, player_id)
 
-
 func _on_redeem_failed(error: String):
-	var dialog = AcceptDialog.new()
-	dialog.dialog_text = "Error al canjear: " + error
-	add_child(dialog)
-	dialog.popup_centered()
+	_show_toast("Error al canjear: " + error)
 		
 func _go_back(): # regresar a profile
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
 	emit_signal("go_back")
+
+func _show_toast(message: String, duration: float = 2.0) -> void:
+	var toast = Label.new()
+	toast.text = message
+	toast.add_theme_font_size_override("font_size", 28)
+	toast.modulate = Color(1,1,1,0) # empieza transparente
+	toast.anchor_left = 0.5
+	toast.anchor_top = 0.9
+	toast.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	toast.grow_vertical = Control.GROW_DIRECTION_BOTH
+	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	add_child(toast)
+
+	# Animación de aparición y desaparición
+	var tween = create_tween()
+	tween.tween_property(toast, "modulate:a", 1.0, 0.3) # fade in
+	tween.tween_interval(duration)
+	tween.tween_property(toast, "modulate:a", 0.0, 0.5) # fade out
+	tween.finished.connect(func(): toast.queue_free())

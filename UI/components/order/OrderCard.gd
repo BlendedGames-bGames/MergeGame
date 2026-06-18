@@ -40,7 +40,6 @@ func load_order(data: OrderData) -> void:
 	
 	# rellenar iconos
 	for i in range(current_data.items_required.size()):
-		print("Se va a rellenar iconos")
 		if i < slots.size():
 			_fill_slot(i, current_data.items_required[i])
 			
@@ -50,7 +49,6 @@ func load_order(data: OrderData) -> void:
 func _fill_slot(index: int, item_id: String) -> void:
 	var item_base = ManagerGrids.get_item_from_config(item_id)
 	if item_base:
-		print("se rellena: ", item_base.get_item_icono())
 		slots[index].icon = item_base.get_item_icono()
 		slots[index].visible = true
 		items.append(item_base)

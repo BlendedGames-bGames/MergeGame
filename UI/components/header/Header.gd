@@ -132,6 +132,7 @@ func _format_time(seconds: int) -> String:
 	return "%02d:%02d" % [m, s]
 
 func _on_open_profile() -> void:
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
 	if open_lsg == false:
 		logger_instance.visible = true
 	else:

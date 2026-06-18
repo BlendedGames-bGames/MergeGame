@@ -50,7 +50,7 @@ func show_item(item: ItemBase, slot: Slot) -> void:
 	# habilitar botón de vender
 	if last_item_selected.is_item_generator() or last_item_selected is LimitedGenerator \
 	or last_item_selected is ItemModifier or last_item_selected.bloqueado != false or \
-	last_item_selected.bloqueado_completo != false or last_item_selected.get_item_tipo() != "energy":
+	last_item_selected.bloqueado_completo != false or last_item_selected.get_item_tipo() == "energy":
 		vboxcontainer_sold.visible = false
 	
 	else:
@@ -60,6 +60,8 @@ func show_item(item: ItemBase, slot: Slot) -> void:
 		if coin_add != 0:
 			btn_sold.text = " +" + str(int(coin_add))
 			vboxcontainer_sold.visible = true
+		else:
+			vboxcontainer_sold.visible = false
 	
 	var text_box = ""
 	if last_item_selected is LimitedGenerator:
@@ -123,6 +125,10 @@ func _on_vender_button_down() -> void:
 	Manageruser.add_coin(coin_add)
 	Manageruser.save_global()
 	last_slot_selected.empty_slot()
+	panel_name_item.visible = false
+	label_description.text = "Seleccione un item para obtener más información"
+	vboxcontainer_sold.visible = false
+	label_time_item.visible = false
 	
 	emit_signal("item_sold", last_item_selected.get_item_slot_index())
 	emit_signal("update_label_coin")

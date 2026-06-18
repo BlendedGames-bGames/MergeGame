@@ -60,6 +60,7 @@ func _close_profile():
 	print("Dirigiendo a login")
 	
 func _open_store():
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
 	panelprofile.visible = false
 	panellogin.visible = false
 	panelstore.visible = true

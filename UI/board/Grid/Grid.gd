@@ -187,25 +187,59 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 			to_slot.on_slot_clicked()
 			
 		"fusion":
-			#print("CASO FUSION")
 			var new_item = action["items"][0]
 
+			# Vaciar primero el slot de inicio
 			gridItems.delete_item(from_idx)
+			_commit([from_idx])
+
+			# Animación rápida en el destino
+			var tween = to_slot.create_tween()
+			tween.set_trans(Tween.TRANS_SINE)
+			tween.set_ease(Tween.EASE_OUT)
+
+			# Brillo leve (no tan blanco)
+			tween.tween_property(
+				to_slot.icono_item,
+				"modulate",
+				Color(1.15, 1.15, 1.15, 1), # leve resplandor
+				0.08
+			)
+
+			await tween.finished
+
+			# Cambiar el ítem en el destino
 			gridItems.delete_item(to_idx)
 			gridItems.add_item(new_item, to_idx)
-			_commit([from_idx, to_idx])
-			
-			# desbloquear primero vecinos bloqueados si hay
+			_commit([to_idx])
+			to_slot.set_slot(new_item)
+
+			# Volver rápido al color normal
+			var tween2 = to_slot.create_tween()
+			tween2.set_trans(Tween.TRANS_SINE)
+			tween2.set_ease(Tween.EASE_IN_OUT)
+
+			tween2.tween_property(
+				to_slot.icono_item,
+				"modulate",
+				Color(1,1,1,1),
+				0.12
+			)
+
+			await tween2.finished
+
+			# Desbloquear vecinos si corresponde
 			var update = gridItems.desbloquear_bloqueos_completos(to_idx)
 			if not update.is_empty():
 				_commit(update)
 			to_slot.on_slot_clicked()
-			
-			# inicializar si el nuevo item es generador
+
+			# Inicializar si es generador
 			if new_item != null and new_item.is_item_generator():
 				new_item.initialize_runtime()
-			
+
 			ManagerAudio.play_sfx(preload("res://assets/sound/sfx/floraphonic-marimba-bloop-3-188151.ogg"))
+
 			
 		"power":
 			#print("CASO POWER")
@@ -251,7 +285,7 @@ func add_item_to_grid(item: ItemBase, slot: Slot, bloqueo: bool, is_generated: b
 		return
 		
 	# Resolver slot
-	var slot_index := _resolve_slot(slot, is_generated)
+	var slot_index := _resolve_slot(slot, is_generated, item)
 	if slot_index == -1:
 		return
 		
@@ -273,30 +307,52 @@ func _can_generate(item: ItemBase, slot: Slot, is_generated: bool) -> bool:
 func _handle_generator(item: ItemBase, is_generated: bool) -> ItemBase:
 	if not (item.is_item_generator() or item is LimitedGenerator):
 		return item
+
 	if is_generated and gridItems.is_full() != true:
 		var new_item = item.generate_item()
 		if new_item == null:
 			return null
+
 		if item is LimitedGenerator:
+			# Caso: ya no puede generar más → reemplazar en el mismo slot
 			if not item.can_generate():
-				delete_item_to_grid(item.get_item_slot_index())
+				var idx = item.get_item_slot_index()
+				delete_item_to_grid(idx)
+				gridItems.add_item(new_item, idx)
+				Manageruser.subtract_energy(1)
+				Manageruser.save_global()
+				if new_item is ItemGenerator or new_item is LimitedGenerator:
+					new_item.initialize_runtime()
+				return new_item
+
+		# Caso normal: generador o LimitedGenerator con usos restantes
 		Manageruser.subtract_energy(1)
 		Manageruser.save_global()
 		item = new_item
-	# inicialización SIEMPRE que sea generator
+
+	# inicialización SIEMPRE que sea un tipo de generator
 	if item is ItemGenerator or item is LimitedGenerator:
 		item.initialize_runtime()
-	
+
 	return item
 	
 '''Mpetodo que busca el indice para colocar el item'''
-func _resolve_slot(slot: Slot, is_generated: bool) -> int:
-	if is_generated or slot == null:
+func _resolve_slot(slot: Slot, is_generated: bool, item: ItemBase) -> int:
+	if slot == null:
 		return gridItems.get_empty_index()
-	
+
+	# Caso: ítem generado por LimitedGenerator en su último uso
+	if is_generated and item is LimitedGenerator and not item.can_generate():
+		return slot.get_index()
+
+	# Caso general: ítem generado por cualquier generador
+	if is_generated:
+		return gridItems.get_empty_index()
+
+	# Caso normal: mantener índice si está libre
 	var idx = slot.get_index()
 	return idx if gridItems.get_item_by_index(idx) == null else -1
-	
+
 	
 '''Método que recibe un click de un item, la información del item se envia a UIBarInfoItem'''	
 func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:

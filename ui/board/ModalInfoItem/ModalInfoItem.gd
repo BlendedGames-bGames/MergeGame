@@ -15,16 +15,12 @@ func _ready() -> void:
 	btn_closed_modal.pressed.connect(closed_modal)
 	
 func open_modal(item: ItemBase)-> void:
-	print("ABRIR MODAL")
 	var array_items = ManagerGrids.get_items_by_type(item)
 	
 	# limpiar
-	for child in grid_items.get_children():
-		child.queue_free()
-	for child in grid_items_generated.get_children():
-		child.queue_free()
-	for child in grid_items_generated_for.get_children():
-		child.queue_free()
+	_clear_grid(grid_items)
+	_clear_grid(grid_items_generated)
+	_clear_grid(grid_items_generated_for)
 		
 	# Generadores que este item puede producir en caso de ser generador
 	if not item.is_item_generator() and not item is LimitedGenerator:
@@ -34,12 +30,7 @@ func open_modal(item: ItemBase)-> void:
 		for gen_prob in item.items:
 			var item_temp = ManagerConfig.world_config.get_item_by_id(gen_prob.id)
 			if item_temp != null:
-				var item_img = TextureRect.new()
-				item_img.custom_minimum_size = Vector2(96, 96)
-				item_img.texture = item_temp.get_item_icono()
-				item_img.stretch_mode = TextureRect.STRETCH_SCALE
-				item_img.expand_mode = TextureRect.EXPAND_FIT_WIDTH
-				grid_items_generated.add_child(item_img)
+				grid_items_generated.add_child(_make_icon(item_temp.get_item_icono()))
 
 	# Items que pueden generar ESTE item
 	var found_generators = false
@@ -48,12 +39,7 @@ func open_modal(item: ItemBase)-> void:
 			# Revisamos si el tipo del item actual está en las categorías que genera el otro
 			if item.tipo in other_item.category_chain:
 				found_generators = true
-				var gen_img = TextureRect.new()
-				gen_img.custom_minimum_size = Vector2(96, 96)
-				gen_img.texture = other_item.get_item_icono()
-				gen_img.stretch_mode = TextureRect.STRETCH_SCALE
-				gen_img.expand_mode = TextureRect.EXPAND_FIT_WIDTH
-				grid_items_generated_for.add_child(gen_img)
+				grid_items_generated_for.add_child(_make_icon(other_item.get_item_icono()))
 
 	label_can_generated_for.visible = found_generators
 	
@@ -87,7 +73,19 @@ func open_modal(item: ItemBase)-> void:
 
 	self.visible = true
 
+
+func _clear_grid(grid: GridContainer) -> void:
+	for child in grid.get_children():
+		child.queue_free()
+
+func _make_icon(texture: Texture2D) -> TextureRect:
+	var img = TextureRect.new()
+	img.custom_minimum_size = Vector2(96, 96)
+	img.texture = texture
+	img.stretch_mode = TextureRect.STRETCH_SCALE
+	img.expand_mode = TextureRect.EXPAND_FIT_WIDTH
+	return img
+
 			
 func closed_modal():
-	print("CERRAR MODAL")
 	self.visible = false

@@ -14,6 +14,7 @@ func _ready() -> void:
 
 '''Método para iniciar sesión'''
 func _start_login() -> void:
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
 	var password = inputPassword.text
 	var username = inputEmail.text
 	ManagerApi.api_auth.login(username, password)
@@ -44,6 +45,7 @@ func _on_login_failed(error: String) -> void:
 
 '''Método para cerrar sesión'''
 func _logout() -> void:
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
 	print("Cerrando sesión...")
 	ManagerSession.logout()
 	inputEmail.text = ""
