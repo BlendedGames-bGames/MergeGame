@@ -88,59 +88,175 @@
 	},
 	{
 	  "item_id": "generator_panaderia1",
-	  "nombre": "Rodillo",
+	  "nombre": "Astilla de madera",
 	  "tipo": "generator_panaderia",
-	  "item_tipo": "generator",
 	  "nivel": 1,
-	  "descripcion": "Herramienta básica para extender la masa con precisión.",
+	  "descripcion": "",
 	  "icono": "generator_panaderia/generator_panaderia1.png",
-	  "generator_data": {
-		"category_chain": ["pan"],
-		"uses_max": 75,
-		"cooldown_max": 3600,
-		"items": [
-		  {
-			"id": "pan1",
-			"prob": 0.9
-		  },
-		  {
-			"id": "pan2",
-			"prob": 0.1
-		  }
-		]
-	  },
 	  "is_fusion": true,
-	  "precio": 0
 	},
 	{
 	  "item_id": "generator_panaderia2",
-	  "nombre": "Bolsa de harina",
+	  "nombre": "Tabla de madera",
 	  "tipo": "generator_panaderia",
-	  "item_tipo": "generator",
 	  "nivel": 2,
-	  "descripcion": "Fuente esencial, lista para dar vida a la masa.",
+	  "descripcion": "",
 	  "icono": "generator_panaderia/generator_panaderia2.png",
-	  "generator_data": {
-		"category_chain": ["pan", "masa"],
-		"uses_max": 75,
-		"cooldown_max": 3200,
-		"items": [
-		  {
-			"id": "pan1",
-			"prob": 0.6
-		  },
-		  {
-			"id": "masa1",
-			"prob": 0.3
-		  },
-		  {
-			"id": "pan2",
-			"prob": 0.1
-		  }
-		]
-	  },
 	  "is_fusion": true,
-	  "precio": 0
+	},
+	{
+	  "item_id": "generator_panaderia3",
+	  "nombre": "Rodillo",
+	  "tipo": "generator_panaderia",
+	  "nivel": 3,
+	  "descripcion": "",
+	  "icono": "generator_panaderia/generator_panaderia3.png",
+	  "is_fusion": true,
+	},
+	{
+		"item_id": "generator_panaderia4",
+		"nombre": "Tabla de amasar",
+		"tipo": "generator_panaderia",
+		"item_tipo": "generator",
+		"generator_data": {
+			"category_chain": ["pan"],
+			"uses_max": 32,
+			"cooldown_max": 3600,
+			"items": [
+				{
+					"id": "pan1",
+					"prob": 1
+				}
+			]
+		},
+		"nivel": 4,
+		"descripcion": "",
+		"icono": "generator_panaderia/generator_panaderia4.png",
+		"is_fusion": true,
+	},
+	{
+		"item_id": "generator_panaderia5",
+		"nombre": "Canasta con pan",
+		"tipo": "generator_panaderia",
+		"item_tipo": "generator",
+		"nivel": 5,
+		"descripcion": "",
+		"icono": "generator_panaderia/generator_panaderia5.png",
+		"generator_data": {
+			"category_chain": ["pan"],
+			"uses_max": 64,
+			"cooldown_max": 3400,
+			"items": [
+				{
+					"id": "pan1",
+					"prob": 0.6
+				},
+				{
+					"id": "pan2",
+					"prob": 0.4
+				}
+			]
+		},
+		"is_fusion": true,
+	},
+	{
+		"item_id": "generator_panaderia6",
+		"nombre": "Horno pequeño",
+		"tipo": "generator_panaderia",
+		"item_tipo": "generator",
+		"nivel": 6,
+		"descripcion": "",
+		"icono": "generator_panaderia/generator_panaderia6.png",
+		"generator_data": {
+			"category_chain": ["pan", "masa"],
+			"uses_max": 75,
+			"cooldown_max": 3200,
+			"items": [
+				{
+					"id": "pan1",
+					"prob": 0.4
+				},
+				{
+					"id": "pan2",
+					"prob": 0.4
+				},
+				{
+					"id": "masa1",
+					"prob": 0.2
+				}
+			]
+		},
+		"is_fusion": true,
+	},
+	{
+		"item_id": "generator_panaderia7",
+		"nombre": "Horno mediano",
+		"tipo": "generator_panaderia",
+		"item_tipo": "generator",
+		"nivel": 7,
+		"descripcion": "",
+		"icono": "generator_panaderia/generator_panaderia7.png",
+		"generator_data": {
+			"category_chain": ["pan", "masa"],
+			"uses_max": 85,
+			"cooldown_max": 3000,
+			"items": [
+				{
+					"id": "pan1",
+					"prob": 0.25
+				},
+				{
+					"id": "pan2",
+					"prob": 0.25
+				},
+				{
+					"id": "masa1",
+					"prob": 0.25
+				},
+				{
+					"id": "masa1",
+					"prob": 0.25
+				}
+			]
+		},
+		"is_fusion": true,
+	},
+	{
+		"item_id": "generator_panaderia8",
+		"nombre": "Horno avanzado",
+		"tipo": "generator_panaderia",
+		"item_tipo": "generator",
+		"nivel": 8,
+		"descripcion": "",
+		"icono": "generator_panaderia/generator_panaderia8.png",
+		"generator_data": {
+			"category_chain": ["pan", "masa"],
+			"uses_max": 95,
+			"cooldown_max": 2800,
+			"items": [
+				{
+					"id": "pan1",
+					"prob": 0.2
+				},
+				{
+					"id": "pan2",
+					"prob": 0.2
+				},
+				{
+					"id": "masa1",
+					"prob": 0.2
+				},
+				{
+					"id": "masa1",
+					"prob": 0.2
+				},
+				{
+					"id": "pan3",
+					"prob": 0.2
+				}
+			]
+		},
+		"is_fusion": false,
 	},
 	{
 	  "item_id": "masa1",
@@ -592,17 +708,33 @@
 		"result": "pan9"
 	  },
 	  {
-		"combination": "generator_panaderia1+generator_panaderia1",
-		"result": "generator_panaderia2"
-	  },
-	  {
-		"combination": "generator_panaderia2+generator_panaderia2",
-		"result": "generator_panaderia3"
-	  },
-	  {
-		"combination": "generator_panaderia3+generator_panaderia3",
-		"result": "generator_panaderia4"
-	  }
+			"combination": "generator_panaderia1+generator_panaderia1",
+			"result": "generator_panaderia2"
+		},
+		{
+			"combination": "generator_panaderia2+generator_panaderia2",
+			"result": "generator_panaderia3"
+		},
+		{
+			"combination": "generator_panaderia3+generator_panaderia3",
+			"result": "generator_panaderia4"
+		},
+		{
+			"combination": "generator_panaderia4+generator_panaderia4",
+			"result": "generator_panaderia5"
+		},
+		{
+			"combination": "generator_panaderia5+generator_panaderia5",
+			"result": "generator_panaderia6"
+		},
+		{
+			"combination": "generator_panaderia6+generator_panaderia6",
+			"result": "generator_panaderia7"
+		},
+		{
+			"combination": "generator_panaderia7+generator_panaderia7",
+			"result": "generator_panaderia8"
+		}
 	]
   },
   "reward_config": {
@@ -612,7 +744,9 @@
 		"scene": 1,
 		"rewards_id": [
 		  "cafe2",
-		  "generator_panaderia1"
+		  "generator_panaderia1",
+		"generator_panaderia3"
+		
 		],
 		"exp": 150,
 		"coins_required": 0
@@ -622,7 +756,8 @@
 		"scene": 2,
 		"rewards_id": [
 		  "generator_panaderia2",
-		  "pan1"
+		  "pan1",
+		"generator_panaderia3"
 		],
 		"exp": 100,
 		"coins_required": 25
