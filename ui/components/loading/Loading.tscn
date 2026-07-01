@@ -1,0 +1,47 @@
+[gd_scene load_steps=3 format=3 uid="uid://bbbdgppkpa2kv"]
+
+[ext_resource type="Script" uid="uid://dj27hbp0l01qi" path="res://ui/components/loading/Loading.gd" id="1_ft2vp"]
+[ext_resource type="Texture2D" uid="uid://cjm6vysjxr5ip" path="res://assets/images/ChatGPT Image 20 may 2026, 01_51_41 p.m..png" id="2_m36we"]
+
+[node name="Loading" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ft2vp")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_m36we")
+expand_mode = 5
+stretch_mode = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -108.5
+offset_top = -38.0
+offset_right = 108.5
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="StatusLabel" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Cargando mundos..."
+
+[node name="ProgressBar" type="ProgressBar" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32

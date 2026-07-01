@@ -38,22 +38,13 @@ func _init_references():
 	
 '''Método que carga mundo'''
 func _load_world():
-	ManagerConfig.world_loaded.connect(_on_world_loaded)
-
-	# Buscar el world_entry que corresponde al mundo actual
-	var selected_entry: Dictionary = {}
-	for world_data in config.list_worlds:
-		if (world_data.has("res") and world_data["res"] == config.current_world_res) \
-		or (world_data.has("json") and world_data["json"] == config.current_world_res):
-			selected_entry = world_data
-			break
-
-	if selected_entry.is_empty():
-		push_error("No se encontró world_entry para: " + config.current_world_res)
+	# Ya no necesitas buscar entry ni recargar JSON
+	if ManagerConfig.is_world_empty():
+		push_error("No hay world_config asignado en ManagerConfig")
 		return
 
-	# Ahora sí cargar con path + entry
-	ManagerConfig.load_world(config.current_world_res, selected_entry)
+	# Usar directamente el world_config ya cargado
+	_on_world_loaded()
 
 	
 func _on_world_loaded():

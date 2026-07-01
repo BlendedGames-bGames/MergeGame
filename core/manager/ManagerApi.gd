@@ -4,6 +4,7 @@ extends Node
 var api_story : ApiStory
 var api_core : ApiCore
 var api_auth : ApiAuth
+var api_content_game : ApiContentGame
 
 func _ready():
 	api_story = ApiStory.new()
@@ -14,3 +15,6 @@ func _ready():
 	
 	api_auth = ApiAuth.new()
 	add_child(api_auth)
+	
+	api_content_game = ApiContentGame.new()
+	add_child(api_content_game)

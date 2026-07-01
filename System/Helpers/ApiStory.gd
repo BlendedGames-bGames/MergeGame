@@ -9,6 +9,10 @@ signal scene_data_loaded(data: Dictionary, ok: bool) # traer metadata de la esce
 signal scene_dialogue_loaded(data: Dictionary, ok: bool) # traer la escena con el dialogo
 signal status_server(ok: bool)
 
+var baseUrl = "https://modulonarrativa.onrender.com"
+var dialogueBaseUrl = baseUrl + "/api/game"
+
+
 func _ready():
 	add_child(req_info)
 	add_child(req_dialogue)
@@ -20,31 +24,31 @@ func _ready():
 func get_status_server():
 	if req_health.get_http_client_status() == HTTPClient.STATUS_REQUESTING:
 		return
-	var url = "%s/health" % [config.baseUrl]
+	var url = "%s/health" % [baseUrl]
 	req_health.request(url)
 
 func get_start_info(story_id: int):
 	if req_info.get_http_client_status() == HTTPClient.STATUS_REQUESTING:
 		return
-	var url = "%s/story/%s/start/info" % [config.dialogueBaseUrl, story_id]
+	var url = "%s/story/%s/start/info" % [dialogueBaseUrl, story_id]
 	req_info.request(url)
 
 func get_next_info(scene_id: int):
 	if req_info.get_http_client_status() == HTTPClient.STATUS_REQUESTING:
 		return
-	var url = "%s/scene/%s/next/info" % [config.dialogueBaseUrl, scene_id]
+	var url = "%s/scene/%s/next/info" % [dialogueBaseUrl, scene_id]
 	req_info.request(url)
 
 func get_start(story_id: int):
 	if req_dialogue.get_http_client_status() == HTTPClient.STATUS_REQUESTING:
 		return
-	var url = "%s/story/%s/start" % [config.dialogueBaseUrl, story_id]
+	var url = "%s/story/%s/start" % [dialogueBaseUrl, story_id]
 	req_dialogue.request(url)
 
 func get_next(scene_id: int):
 	if req_dialogue.get_http_client_status() == HTTPClient.STATUS_REQUESTING:
 		return
-	var url = "%s/scene/%s/next" % [config.dialogueBaseUrl, scene_id]
+	var url = "%s/scene/%s/next" % [dialogueBaseUrl, scene_id]
 	req_dialogue.request(url)
 
 func _on_info_completed(result, response_code, headers, body):

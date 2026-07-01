@@ -24,6 +24,11 @@ var req_game_log := HTTPRequest.new()
 enum SessionRequestType { NONE, START, END }
 var session_request_type = SessionRequestType.NONE
 
+var rute_core = "https://lsg.diinf.usach.cl/lsg-core-api"
+var rute_auth: String = "https://modulonarrativa.onrender.com/auth"
+var ID_GAME = 26
+const VERSION = "1.0.0"
+
 func _ready():
 	add_child(req_whoami)
 	add_child(req_point)
@@ -53,7 +58,7 @@ func _handle_response(response_code: int, body: PackedByteArray, expected_type: 
 # Requests
 '''Método para verificar si el token sigue válido, además de obtener la info del usuario'''
 func whoami(token: String) -> void:
-	var url = config.rute_auth + "/whoami"
+	var url = rute_auth + "/whoami"
 	var headers = ["Authorization: Bearer %s" % token]
 	var err = req_whoami.request(url, headers, HTTPClient.METHOD_GET)
 	if err != OK:
@@ -61,7 +66,7 @@ func whoami(token: String) -> void:
 
 '''Método para obtener puntos del usuario en cada dimensión'''
 func get_points(token: String, id_players: int) -> void:
-	var url = config.rute_core + "/players/%s/attributes/points" % id_players
+	var url = rute_core + "/players/%s/attributes/points" % id_players
 	var headers = ["Authorization: Bearer %s" % token]
 	var err = req_point.request(url, headers, HTTPClient.METHOD_GET)
 	if err != OK:
@@ -69,7 +74,7 @@ func get_points(token: String, id_players: int) -> void:
 
 '''Método para consultar si se puede realizar el canje de una mecanica'''
 func preview(token: String, id_players: int, item_data: Dictionary) -> void:
-	var url = config.rute_core + "/videogames/%s/players/%s/redeem/preview" % [config.ID_GAME, id_players]
+	var url = rute_core + "/videogames/%s/players/%s/redeem/preview" % [ID_GAME, id_players]
 	var headers = [
 		"Authorization: Bearer %s" % token,
 		"Content-Type: application/json"
@@ -81,7 +86,7 @@ func preview(token: String, id_players: int, item_data: Dictionary) -> void:
 
 '''Método para canjear los puntos en la mecanica'''
 func redeem(token: String, id_players: int, item_data: Dictionary) -> void:
-	var url = config.rute_core + "/videogames/%s/players/%s/redeem" % [config.ID_GAME, id_players]
+	var url = rute_core + "/videogames/%s/players/%s/redeem" % [ID_GAME, id_players]
 	var headers = [
 		"Authorization: Bearer %s" % token,
 		"Content-Type: application/json"
@@ -93,7 +98,7 @@ func redeem(token: String, id_players: int, item_data: Dictionary) -> void:
 
 '''Método para iniciar sesión'''
 func start_session(token:String, id_players:int):
-	var url = config.rute_core + "/videogames/%s/players/%s/sessions" % [config.ID_GAME, id_players]
+	var url = rute_core + "/videogames/%s/players/%s/sessions" % [ID_GAME, id_players]
 	var headers = [
 		"Authorization: Bearer %s" % token,
 		"Content-Type: application/json"
@@ -101,7 +106,7 @@ func start_session(token:String, id_players:int):
 	var body = JSON.stringify({
 		"started_at": Time.get_datetime_string_from_system(true),
 		"session_metrics": {},
-		"plugin_version": config.VERSION,
+		"plugin_version": VERSION,
 		"settings": {}
 	})
 	session_request_type = SessionRequestType.START
@@ -109,7 +114,7 @@ func start_session(token:String, id_players:int):
 
 '''Método para terminar sesión'''
 func end_session(token:String, id_players:int, session_id:int):
-	var url = config.rute_core + "/videogames/%s/players/%s/sessions/%s/end" % [config.ID_GAME, id_players, session_id]
+	var url = rute_core + "/videogames/%s/players/%s/sessions/%s/end" % [ID_GAME, id_players, session_id]
 	var headers = [
 		"Authorization: Bearer %s" % token,
 		"Content-Type: application/json"
@@ -122,7 +127,7 @@ func end_session(token:String, id_players:int, session_id:int):
 
 '''Método para enviar los logs que se hayan realizado durante una sesión'''
 func post_game_log(payload: Dictionary, token: String):
-	var url = config.rute_core + "/game-logs/sessions"
+	var url = rute_core + "/game-logs/sessions"
 	var headers = [
 		"Authorization: Bearer %s" % token,
 		"Content-Type: application/json"

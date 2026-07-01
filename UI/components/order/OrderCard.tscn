@@ -1,11 +1,9 @@
-[gd_scene load_steps=8 format=3 uid="uid://vwhhulh6rkfj"]
+[gd_scene load_steps=6 format=3 uid="uid://vwhhulh6rkfj"]
 
 [ext_resource type="Script" uid="uid://bs8jlha5ri636" path="res://ui/components/order/OrderCard.gd" id="1_32phw"]
-[ext_resource type="Texture2D" uid="uid://b3h7n12aiknof" path="res://World/World1/assets/items/coin/coin1.png" id="2_32phw"]
 [ext_resource type="Texture2D" uid="uid://dc68rrogwn806" path="res://World/World2/assets/characters/alma_chibi.png" id="2_tcogx"]
-[ext_resource type="Texture2D" uid="uid://d3nk10u0qse84" path="res://assets/powerup1.png" id="4_l823b"]
-[ext_resource type="Texture2D" uid="uid://doh8y8fi3f1ej" path="res://assets/iconoLSG597x595.png" id="5_fqdqu"]
-[ext_resource type="Texture2D" uid="uid://duikfh82rq3ex" path="res://assets/circulo96x96.png" id="6_l823b"]
+[ext_resource type="Texture2D" uid="uid://c0nthxtxxgv36" path="res://assets/images/icon/coin.png" id="3_vpv0m"]
+[ext_resource type="Texture2D" uid="uid://trnxudmnmw1l" path="res://assets/images/icon/cicle2.png" id="4_tcogx"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_32phw"]
 
@@ -57,7 +55,7 @@ columns = 2
 
 [node name="LabelRewardTitleCoin" type="TextureRect" parent="VBoxContainer/PanelReward/MarginContainer/GridContainer"]
 layout_mode = 2
-texture = ExtResource("2_32phw")
+texture = ExtResource("3_vpv0m")
 expand_mode = 2
 
 [node name="LabelRewardCoin" type="Label" parent="VBoxContainer/PanelReward/MarginContainer/GridContainer"]
@@ -82,21 +80,21 @@ alignment = 1
 [node name="BtnItem1" type="Button" parent="VBoxContainer/PanelItems/HBoxContainer"]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-icon = ExtResource("4_l823b")
+icon = ExtResource("4_tcogx")
 flat = true
 expand_icon = true
 
 [node name="BtnItem2" type="Button" parent="VBoxContainer/PanelItems/HBoxContainer"]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-icon = ExtResource("5_fqdqu")
+icon = ExtResource("4_tcogx")
 flat = true
 expand_icon = true
 
 [node name="BtnItem3" type="Button" parent="VBoxContainer/PanelItems/HBoxContainer"]
 custom_minimum_size = Vector2(80, 80)
 layout_mode = 2
-icon = ExtResource("6_l823b")
+icon = ExtResource("4_tcogx")
 flat = true
 expand_icon = true
 

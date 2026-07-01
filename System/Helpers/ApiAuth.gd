@@ -12,6 +12,8 @@ signal remaining_failed(bandera: bool)
 signal refresh_success(bandera : bool)
 signal refresh_failed(bandera: bool)
 
+var rute_auth: String = "https://modulonarrativa.onrender.com/auth"
+
 func _ready() -> void:
 	add_child(http_request)
 	add_child(req_token_remaining)
@@ -22,7 +24,7 @@ func _ready() -> void:
 
 '''Método para iniciar sesión'''
 func login(username: String, password: String) -> void:
-	var url = config.rute_auth + "/login"
+	var url = rute_auth + "/login"
 	var headers = ["Content-Type: application/x-www-form-urlencoded"]
 	var body = "grant_type=password&username=%s&password=%s" % [username, password]
 	var err = http_request.request(url, headers, HTTPClient.METHOD_POST, body)
@@ -31,7 +33,7 @@ func login(username: String, password: String) -> void:
 		
 '''Método para verificar cuanto le falta al token para que venza'''
 func remaining_token(token : String):
-	var url = config.rute_auth + "/token/remaining"
+	var url = rute_auth + "/token/remaining"
 	var headers = ["Authorization: Bearer %s" % token]
 	var err = req_token_remaining.request(url, headers, HTTPClient.METHOD_GET)
 	if err != OK:
@@ -39,7 +41,7 @@ func remaining_token(token : String):
 		
 '''Método para refrescar token'''
 func refresh_token(token : String):
-	var url = config.rute_auth + "/token/refresh"
+	var url = rute_auth + "/token/refresh"
 	var headers = ["Authorization: Bearer %s" % token]
 	var err = req_token_refresh.request(url, headers, HTTPClient.METHOD_POST)
 	if err != OK:

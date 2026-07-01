@@ -142,6 +142,8 @@ func _hide_panel():
 	modal_story.visible = false
 	area.visible = false
 	panelstories_open = false
+	loading_story = false 
+	btn_start_modal.release_focus()
 
 func _spawn_animated_objects(objects: Array[AnimatedObjectConfig]):
 	print("Entrando a limpiar!")

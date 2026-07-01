@@ -1,7 +1,13 @@
-[gd_scene load_steps=3 format=3 uid="uid://bj36ydx48j6bp"]
+[gd_scene load_steps=4 format=3 uid="uid://bj36ydx48j6bp"]
 
 [ext_resource type="Script" uid="uid://cvkpe81u62qik" path="res://ui/main/WorldCard.gd" id="1_72st3"]
-[ext_resource type="Texture2D" uid="uid://b82yell2c0271" path="res://World/World1/assets/items/generador1.png" id="1_gxfvn"]
+[ext_resource type="FontFile" uid="uid://bktt408xlj7y8" path="res://assets/fonts/Nunito-Black.ttf" id="2_gvbwq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_k0vei"]
+font = ExtResource("2_gvbwq")
+font_size = 32
+outline_size = 8
+outline_color = Color(0.481061, 0.269969, 0.0319431, 1)
 
 [node name="WorldCard" type="Control"]
 custom_minimum_size = Vector2(500, 200)
@@ -20,7 +26,6 @@ grow_vertical = 2
 [node name="TextureCardWorld" type="TextureRect" parent="PanelContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-texture = ExtResource("1_gxfvn")
 expand_mode = 2
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
@@ -39,8 +44,10 @@ theme_override_constants/separation = 10
 [node name="LabelNameWorld" type="Label" parent="PanelContainer/MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-text = "NOMBRE DEL WORLD"
+text = "NOMBRE DE WORLD"
+label_settings = SubResource("LabelSettings_k0vei")
 horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="HSeparator" type="HSeparator" parent="PanelContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2

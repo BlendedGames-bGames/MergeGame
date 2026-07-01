@@ -77,9 +77,17 @@ func create_order(_tipo) -> void:
 	# Se guarda la dificultad
 	new_order.set_meta("difficulty", difficulty)
 
+	print("ENTRAR A ASIGNAR PERSONAJE")
 	if not ManagerConfig.world_config.list_characters.is_empty():
+		print("LA LISTA DE PERSONAJES NO ESTA VACIO")
 		var random_character : CharacterData = \
 			ManagerConfig.world_config.list_characters.pick_random()
+			
+		if random_character.portrait == null:
+			push_error("El retrato no se cargó para: " + random_character.name)
+		else:
+			print("Hay retrato de: ", random_character.name)
+
 
 		new_order.customer_texture = random_character.portrait
 		new_order.customer_id = random_character.character_id

@@ -25,14 +25,14 @@ resources_spreadsheet_view/freeze_first_column=true
 
 config/name="Merge&Rest"
 config/version="1.0"
-run/main_scene="uid://btor0xmsivkte"
+run/main_scene="uid://bbbdgppkpa2kv"
 config/features=PackedStringArray("4.4", "GL Compatibility")
 config/icon="uid://brhthpdatg6ht"
 
 [autoload]
 
-config="*res://core/Config.gd"
 ManagerApi="*res://core/manager/ManagerApi.gd"
+config="*res://core/Config.gd"
 ManagerGameSession="*res://core/manager/ManagerGameSession.gd"
 Manageruser="*res://core/manager/ManagerUser.gd"
 ManagerConfig="*res://core/manager/ManagerConfig.gd"

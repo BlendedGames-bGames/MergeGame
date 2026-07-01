@@ -193,17 +193,16 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 			gridItems.delete_item(from_idx)
 			_commit([from_idx])
 
-			# Animación rápida en el destino
+			# Desaparecer (fade-out)
 			var tween = to_slot.create_tween()
 			tween.set_trans(Tween.TRANS_SINE)
-			tween.set_ease(Tween.EASE_OUT)
+			tween.set_ease(Tween.EASE_IN)
 
-			# Brillo leve (no tan blanco)
 			tween.tween_property(
 				to_slot.icono_item,
 				"modulate",
-				Color(1.15, 1.15, 1.15, 1), # leve resplandor
-				0.08
+				Color(1, 1, 1, 0),
+				0.18 
 			)
 
 			await tween.finished
@@ -214,19 +213,20 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 			_commit([to_idx])
 			to_slot.set_slot(new_item)
 
-			# Volver rápido al color normal
+			# Aparecer (fade-in)
 			var tween2 = to_slot.create_tween()
 			tween2.set_trans(Tween.TRANS_SINE)
-			tween2.set_ease(Tween.EASE_IN_OUT)
+			tween2.set_ease(Tween.EASE_OUT)
 
 			tween2.tween_property(
 				to_slot.icono_item,
 				"modulate",
 				Color(1,1,1,1),
-				0.12
+				0.15   # un poco más largo para que se note la entrada
 			)
 
 			await tween2.finished
+
 
 			# Desbloquear vecinos si corresponde
 			var update = gridItems.desbloquear_bloqueos_completos(to_idx)
