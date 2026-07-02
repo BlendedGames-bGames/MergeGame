@@ -12,7 +12,7 @@ signal remaining_failed(bandera: bool)
 signal refresh_success(bandera : bool)
 signal refresh_failed(bandera: bool)
 
-var rute_auth: String = "https://modulonarrativa.onrender.com/auth"
+var rute_auth: String = "https://lsg.diinf.usach.cl/lsg-auth"
 
 func _ready() -> void:
 	add_child(http_request)

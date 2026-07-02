@@ -38,7 +38,6 @@ func _init_references():
 	
 '''Método que carga mundo'''
 func _load_world():
-	# Ya no necesitas buscar entry ni recargar JSON
 	if ManagerConfig.is_world_empty():
 		push_error("No hay world_config asignado en ManagerConfig")
 		return

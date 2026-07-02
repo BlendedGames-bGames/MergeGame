@@ -1,6 +1,7 @@
 extends Resource
 class_name WorldConfigLoader
 
+
 """
 Se entrega una estructura de JSON para fowmar el mundo	
 """
@@ -33,13 +34,13 @@ func load_world_with_json(data: Dictionary, world_entry: Dictionary) -> WorldCon
 		world.store_lsg.list_store.append(s_item)
 
 	# Texturas principales
-	world.texture_world = await ManagerApi.api_content_game.load_texture(world_entry["other"] + data.get("texture_world", ""))
-	world.texture_slot = await ManagerApi.api_content_game.load_texture(world_entry["other"] + data.get("texture_slot", ""))
-	world.texture_slot_inv = await ManagerApi.api_content_game.load_texture(world_entry["other"] + data.get("texture_slot_inv", ""))
-	world.bloqueo_parcial = await ManagerApi.api_content_game.load_texture(world_entry["other"] + data.get("bloqueo_parcial", ""))
-	world.bloqueo_completo = await ManagerApi.api_content_game.load_texture(world_entry["other"] + data.get("bloqueo_completo", ""))
-	world.texture_main_world = await ManagerApi.api_content_game.load_texture(world_entry["background"] + data.get("texture_main_world", ""))
-	world.texture_board_world = await ManagerApi.api_content_game.load_texture(world_entry["background"] + data.get("texture_board_world", ""))
+	world.texture_world = ManagerApi.api_content_game.get_texture(world_entry["other"] + data.get("texture_world", ""))
+	world.texture_slot = ManagerApi.api_content_game.get_texture(world_entry["other"] + data.get("texture_slot", ""))
+	world.texture_slot_inv = ManagerApi.api_content_game.get_texture(world_entry["other"] + data.get("texture_slot_inv", ""))
+	world.bloqueo_parcial = ManagerApi.api_content_game.get_texture(world_entry["other"] + data.get("bloqueo_parcial", ""))
+	world.bloqueo_completo = ManagerApi.api_content_game.get_texture(world_entry["other"] + data.get("bloqueo_completo", ""))
+	world.texture_main_world = ManagerApi.api_content_game.get_texture(world_entry["background"] + data.get("texture_main_world", ""))
+	world.texture_board_world = ManagerApi.api_content_game.get_texture(world_entry["background"] + data.get("texture_board_world", ""))
 
 	'''lista de items que tiene el mundo junto con sus caracteristicas'''
 	# Items
@@ -58,7 +59,7 @@ func load_world_with_json(data: Dictionary, world_entry: Dictionary) -> WorldCon
 
 		# Cargar retrato
 		var portrait_url = world_entry["characters"] + char_dict.get("portrait", "")
-		char.portrait = await ManagerApi.api_content_game.load_texture(portrait_url)
+		char.portrait = ManagerApi.api_content_game.get_texture(portrait_url)
 
 		# Validar que no esté vacío
 		if char.character_id != "" and char.name != "" and char.portrait != null:
@@ -167,7 +168,7 @@ func _create_item(item_dict: Dictionary, base_items_icon : String) -> ItemBase:
 	item.slot_index = item_dict.get("slot_index", -1)
 	
 	# Icono
-	item.icono = await ManagerApi.api_content_game.load_texture(base_items_icon + item_dict.get("icono", ""))
+	item.icono = ManagerApi.api_content_game.get_texture(base_items_icon + item_dict.get("icono", ""))
 	
 	# Datos especiales para generadores
 	if item is ItemGenerator:

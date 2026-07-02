@@ -1,7 +1,6 @@
-[gd_scene load_steps=13 format=3 uid="uid://c1cbpg31luq54"]
+[gd_scene load_steps=12 format=3 uid="uid://c1cbpg31luq54"]
 
 [ext_resource type="Script" uid="uid://d67oltfwyhr2" path="res://ui/board/UIBoard.gd" id="1_lobgg"]
-[ext_resource type="Texture2D" uid="uid://dwu8un6qsptga" path="res://World/World2/assets/background/board.jpg" id="2_we4aq"]
 [ext_resource type="PackedScene" uid="uid://dbg7qcc1moyd4" path="res://ui/components/order/ContentScrollView.tscn" id="3_cp2yj"]
 [ext_resource type="PackedScene" uid="uid://da6i1m00omp67" path="res://ui/board/Grid/Grid.tscn" id="3_eqnha"]
 [ext_resource type="Texture2D" uid="uid://cow5wy7p43pah" path="res://assets/images/icon/box.png" id="5_we4aq"]
@@ -31,7 +30,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_we4aq")
 expand_mode = 5
 
 [node name="Grid" parent="CanvasLayer" instance=ExtResource("3_eqnha")]

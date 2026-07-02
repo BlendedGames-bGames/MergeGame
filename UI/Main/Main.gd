@@ -44,7 +44,9 @@ func _on_world_selected(world_config: WorldConfig):
 
 			# Asignar world_config directamente
 			ManagerConfig.world_config = world_config
+			ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
+			get_tree().change_scene_to_file("res://ui/modalStory/StoryHub.tscn")
+			
 			break
 
-	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
-	get_tree().change_scene_to_file("res://ui/modalStory/StoryHub.tscn")
+	

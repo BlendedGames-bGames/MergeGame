@@ -25,7 +25,7 @@ enum SessionRequestType { NONE, START, END }
 var session_request_type = SessionRequestType.NONE
 
 var rute_core = "https://lsg.diinf.usach.cl/lsg-core-api"
-var rute_auth: String = "https://modulonarrativa.onrender.com/auth"
+var rute_auth: String = "https://lsg.diinf.usach.cl/lsg-auth"
 var ID_GAME = 26
 const VERSION = "1.0.0"
 

@@ -7,6 +7,9 @@ var world_config: WorldConfig = null
 
 func load_world(data: Dictionary, world_entry: Dictionary) -> WorldConfig:
 	var loader = WorldConfigLoader.new()
+	
+	await ManagerApi.api_content_game.preload_world_assets(data, world_entry)
+	print("Se descargaron: ", ManagerApi.api_content_game.num_resources, " img")
 	world_config = await loader.load_world_with_json(data, world_entry)
 
 	if world_config == null:

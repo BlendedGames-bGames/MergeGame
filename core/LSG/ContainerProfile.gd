@@ -12,7 +12,7 @@ var puntos = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	puntos = [%LabelPointS,%LabelPointF,%LabelPointA,%LabelPointC,%LabelPointL,%LabelTotalP]
+	puntos = [%LabelPointS,%LabelPointF,%LabelPointA,%LabelPointC,%LabelPointL]
 	
 '''Método para refrescar los puntos de profile'''
 func _on_item_redeemed():
