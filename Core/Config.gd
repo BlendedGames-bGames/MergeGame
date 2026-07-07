@@ -8,9 +8,6 @@ var current_characters_dir: String = ""
 var current_backgrounds_dir: String = ""
 var current_items_dir: String = ""
 var current_other_dir: String = ""
-var baseUrlContent = "https://aracelyu.github.io/game-world-data/"
-
-#const ref1 = preload("res://World/World1/world1.tres")
 
 var MAIN_ANCHO = 7
 var MAIN_LARGO = 9
