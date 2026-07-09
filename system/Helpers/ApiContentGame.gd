@@ -60,6 +60,41 @@ func load_json(url: String) -> Variant:
 
 	return data
 
+'''Método que tra una imagen'''
+func load_image_from_url(url: String) -> Texture2D:
+	var http := HTTPRequest.new()
+	add_child(http)
+
+	var err := http.request(url)
+	if err != OK:
+		push_error("Error iniciando descarga: %s" % err)
+		return null
+
+	var result = await http.request_completed
+	var response_code = result[1]
+	var body = result[3]
+
+	if response_code != 200:
+		push_error("Error HTTP %d al traer imagen: %s" % [response_code, url])
+		return null
+
+	var img := Image.new()
+	var ok := OK
+
+	if url.ends_with(".png"):
+		ok = img.load_png_from_buffer(body)
+	elif url.ends_with(".jpg") or url.ends_with(".jpeg"):
+		ok = img.load_jpg_from_buffer(body)
+	else:
+		ok = FAILED
+
+	if ok == OK:
+		return ImageTexture.create_from_image(img)
+	else:
+		push_error("No se pudo convertir la imagen: " + url)
+		return null
+
+
 
 '''Método para cargar todas las imagenes'''
 func preload_world_assets(data:Dictionary, world_entry:Dictionary):

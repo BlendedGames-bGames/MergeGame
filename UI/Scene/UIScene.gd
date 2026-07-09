@@ -13,6 +13,11 @@ class_name UIScene
 @onready var panel_name : PanelContainer = $UI/CanvasLayerSceneWorld/Control/ContainerDialogue/PanelContainer2
 @onready var panel_text : PanelContainer = $UI/CanvasLayerSceneWorld/Control/ContainerDialogue/PanelContainer
 
+# para mantener cache de imgs
+var cache: Dictionary = {}
+var usage_order: Array = []
+var max_size: int = 100
+
 var ruta_characters = config.current_characters_dir
 var ruta_backgrounds = config.current_backgrounds_dir
 
@@ -265,44 +270,55 @@ func _set_character(beat) -> void:
 		texture_character.texture = null
 		current_character_texture = ""
 		return
-	# si sale el mismo persona no cambiarlo
+
+	# si sale el mismo personaje no cambiarlo
 	if current_character_texture == emotion:
 		return
-	var path = ruta_characters + emotion
-	if ResourceLoader.exists(path):
+
+	var url = ruta_characters + emotion   # ahora es URL remota
+	var tex : Texture2D = await get_texture(url)
+
+	if tex != null:
 		current_character_texture = emotion
-		texture_character.texture = load(path)
+		texture_character.texture = tex
 		texture_character.modulate.a = 0
 		texture_character.position = character_original_pos + Vector2(20, 0)
+
 		var tween = create_tween()
 		tween.parallel().tween_property(texture_character,"modulate:a", 1.0, 0.25)
 		tween.parallel().tween_property(texture_character,"position", character_original_pos, 0.25)
 		await tween.finished
+
 		if scene_finished:
 			return
+
 
 func _set_background(name: String):
 	container_text.visible = false
 	texture_character.visible = false
-	
+
 	if name == "" or name == null:
 		texture_background.texture = null
 		current_background = ""
 		return
-	
+
 	if current_background == name:
 		return
-	
-	var path = ruta_backgrounds + name
-	if ResourceLoader.exists(path):
+
+	var path = config.current_backgrounds_dir + name
+	print("path: ", path)
+	var tex = await get_texture(path) # aquí entra el caché
+	if tex:
 		current_background = name
 		anim_player.play("fade_out")
 		await anim_player.animation_finished
 		if scene_finished:
 			return
-		texture_background.texture = load(path)
+		texture_background.texture = tex
+		print("texture: ", tex)
 		anim_player.play("fade_in")
 		await anim_player.animation_finished
+
 
 func _apply_rewards(save):
 	Manageruser.subtract_coin(save.pending_coins_required)
@@ -344,3 +360,25 @@ func _safe_save_all():
 		ManagerGrids.save_game()
 	else:
 		push_warning("No se guardó juego: grilla principal nula")
+
+'''Método que sirva de caché para img de la escena'''
+func get_texture(url: String) -> Texture2D:
+	print("entrar a get_texture")
+	if cache.has(url):
+		# Actualizar orden de uso
+		usage_order.erase(url)
+		usage_order.append(url)
+		return cache[url]
+
+	var tex : Texture2D = await ManagerApi.api_content_game.load_image_from_url(url)
+	print("tex obtenido: ", tex)
+	if tex:
+		# Si el caché está lleno, eliminar el menos usado
+		if usage_order.size() >= max_size:
+			var oldest = usage_order.pop_front()
+			cache.erase(oldest)
+
+		# Guardar nuevo
+		cache[url] = tex
+		usage_order.append(url)
+	return tex
