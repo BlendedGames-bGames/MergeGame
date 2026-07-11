@@ -40,6 +40,7 @@ func load_world_with_json(data: Dictionary, world_entry: Dictionary) -> WorldCon
 	world.bloqueo_parcial = ManagerApi.api_content_game.get_texture(world_entry["other"] + data.get("bloqueo_parcial", ""))
 	world.bloqueo_completo = ManagerApi.api_content_game.get_texture(world_entry["other"] + data.get("bloqueo_completo", ""))
 	world.texture_main_world = ManagerApi.api_content_game.get_texture(world_entry["background"] + data.get("texture_main_world", ""))
+	world.texture_main_world_name = data.get("texture_main_world", "")
 	world.texture_board_world = ManagerApi.api_content_game.get_texture(world_entry["background"] + data.get("texture_board_world", ""))
 
 	'''lista de items que tiene el mundo junto con sus caracteristicas'''

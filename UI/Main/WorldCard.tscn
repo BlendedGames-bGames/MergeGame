@@ -13,6 +13,8 @@ outline_color = Color(0.481061, 0.269969, 0.0319431, 1)
 custom_minimum_size = Vector2(500, 200)
 layout_mode = 3
 anchors_preset = 0
+offset_right = 500.0
+offset_bottom = 232.0
 script = ExtResource("1_72st3")
 
 [node name="PanelContainer" type="PanelContainer" parent="."]
@@ -26,7 +28,8 @@ grow_vertical = 2
 [node name="TextureCardWorld" type="TextureRect" parent="PanelContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-expand_mode = 2
+expand_mode = 3
+stretch_mode = 6
 
 [node name="MarginContainer" type="MarginContainer" parent="PanelContainer"]
 layout_mode = 2

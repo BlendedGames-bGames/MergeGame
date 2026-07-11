@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://68otoy1a2a3m" path="res://ui/main/Main.gd" id="1_ll3fq"]
 [ext_resource type="PackedScene" uid="uid://dx8ksmai4k02t" path="res://ui/components/header/Header.tscn" id="2_fxkcq"]
 [ext_resource type="Script" uid="uid://ci3gedsjyy1kq" path="res://ui/main/ScrollContainerV.gd" id="2_hvbcn"]
-[ext_resource type="Texture2D" uid="uid://2nu2xepbft2q" path="res://assets/images/image-0061535b-15a2-4fc2-bdfb-afecc33beded.jpg" id="2_jgv4d"]
+[ext_resource type="Texture2D" uid="uid://bv4iqplva3y0a" path="res://assets/images/menu.png" id="2_jgv4d"]
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -23,6 +23,7 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_jgv4d")
 expand_mode = 5
+stretch_mode = 6
 
 [node name="ScrollContainer" type="ScrollContainer" parent="."]
 layout_mode = 1

@@ -166,6 +166,10 @@ func _show_current() -> void:
 	_apply_beat_style(beat)
 	label_name_character.text = beat["character"]
 	label_dialogue.text = ""
+	
+	if beat["type"] == "pensamiento":
+		beat["text"] = "(" + beat["text"] + ")"
+	
 	await _show_text(beat["text"])
 	
 	is_transitioning = false
@@ -227,7 +231,7 @@ func _apply_beat_style(beat):
 		"pensamiento":
 			label_name_character.visible = true
 			panel_name.visible = true
-			label_dialogue.add_theme_font_override("font", italic_font)
+			label_dialogue.add_theme_font_override("font", normal_font)
 			panel_text.self_modulate = Color(1,1,1)
 
 		"narracion":
@@ -254,7 +258,7 @@ func _finish_scene():
 	# Recompensas
 	_apply_rewards(save)
 	# Progreso narrativo
-	_update_progress(save)
+	await _update_progress(save)
 	# Reset de pendientes
 	_reset_pending(save)
 	# guardar
@@ -291,7 +295,6 @@ func _set_character(beat) -> void:
 
 		if scene_finished:
 			return
-
 
 func _set_background(name: String):
 	container_text.visible = false
@@ -335,6 +338,16 @@ func _apply_rewards(save):
 func _update_progress(save):
 	save.current_scene_id = save.pending_scene_id
 	save.story_id = save.pending_story_id
+	
+	if current_background != "" and save.current_background != current_background:
+		save.current_background = current_background
+		
+	var path = config.current_backgrounds_dir + current_background
+	var tex : Texture2D = await ManagerApi.api_content_game.load_image_from_url(path)
+	
+	if tex != null:
+		print("colocar en ", current_background)
+		ManagerConfig.cached_backgrounds[current_background] = tex
 
 func _reset_pending(save):
 	save.pending_exp = 0
@@ -371,7 +384,6 @@ func get_texture(url: String) -> Texture2D:
 		return cache[url]
 
 	var tex : Texture2D = await ManagerApi.api_content_game.load_image_from_url(url)
-	print("tex obtenido: ", tex)
 	if tex:
 		# Si el caché está lleno, eliminar el menos usado
 		if usage_order.size() >= max_size:

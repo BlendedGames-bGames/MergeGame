@@ -16,3 +16,7 @@ class_name SaveStory
 @export var pending_rewards_id : Array[String] = []
 @export var pending_scene_id : int = -1
 @export var pending_story_id : int = -1
+
+#============================
+# Background de escena final
+@export var current_background : String = ""

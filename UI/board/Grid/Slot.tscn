@@ -46,6 +46,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 expand_mode = 3
+stretch_mode = 5
 
 [node name="GlowOverlay" type="TextureRect" parent="ButtonSlot"]
 unique_name_in_owner = true
@@ -95,6 +96,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+expand_mode = 3
+stretch_mode = 6
 
 [node name="BloqueoCompletoItem" type="TextureRect" parent="ButtonSlot"]
 layout_mode = 1
@@ -103,3 +106,5 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+expand_mode = 3
+stretch_mode = 6

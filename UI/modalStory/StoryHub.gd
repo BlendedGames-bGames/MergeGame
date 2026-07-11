@@ -29,11 +29,8 @@ func _ready() -> void:
 	update_modal.connect(modal_story.setup_modal)
 	ManagerApi.api_story.get_status_server()
 	
-	# Cargar la imagen del main y los objetos animados <<<
-	var world : WorldConfig = ManagerConfig.world_config
-	if world != null and world.texture_main_world:
-		bg_main.texture = world.texture_main_world
-	_spawn_animated_objects(world.animated_objects)
+	await set_background_main()
+	
 	
 func _update_modal(scene_info: Dictionary):
 	if scene_info.is_empty():
@@ -73,7 +70,8 @@ func _update_modal(scene_info: Dictionary):
 		"coins_required": (reward_item.coins_required) if reward_item != null else 0,
 		"rewards_id": (reward_item.rewards_id) if reward_item != null else [],
 		"story_id": save.story_id,
-		"scene_id": save.current_scene_id
+		"scene_id": save.current_scene_id,
+		"background": save.current_background
 	}
 	emit_signal("update_modal", payload)
 	# recién guardo la histoia cuando termine de obtener la recompensas
@@ -94,7 +92,6 @@ func _on_scene_data(data: Dictionary, ok: bool):
 	cached_scene_info = data
 	if not panelstories_open:
 		_show_panel()
-
 
 func _open_panelstories():
 	if panelstories_open:
@@ -145,25 +142,45 @@ func _hide_panel():
 	loading_story = false 
 	btn_start_modal.release_focus()
 
-func _spawn_animated_objects(objects: Array[AnimatedObjectConfig]):
-	print("Entrando a limpiar!")
-	# Limpia objetos previos si ya existían
-	for child in object_animated.get_children():
-		if child is AnimatedSprite2D or TextureRect:
-			child.queue_free()
+func set_background_main() -> void:
+	var manager_narrative = ManagerNarrative.new()
+	var save : SaveStory = manager_narrative.load_story()
+	var world : WorldConfig = ManagerConfig.world_config
 
-	# Instancia cada objeto animado
-	for obj in objects:
-		if obj.src.ends_with(".png") or obj.src.ends_with(".jpg"):
-			# es una imagen
-			continue
-		else:
-			print("Colocando objeto!")
-			var anim_sprite = AnimatedSprite2D.new()
-			anim_sprite.sprite_frames = load(obj.src)
-			anim_sprite.position = obj.position
-			print("posicion: ", obj.position)
-			anim_sprite.scale = obj.scale
-			anim_sprite.z_index = obj.z_index
-			anim_sprite.play("default") # nombre de la animación en SpriteFrames
-			bg_main.add_child(anim_sprite)
+	# Fondo por defecto
+	bg_main.texture = world.texture_main_world
+
+	if save.current_background.is_empty():
+		return
+
+	var key := save.current_background
+
+	# Ya está cargado en memoria
+	if ManagerConfig.cached_backgrounds.has(key):
+		bg_main.texture = ManagerConfig.cached_backgrounds[key]
+		return
+
+	# No está en memoria, descargar
+	var path = config.current_backgrounds_dir + key
+	var texture : Texture2D = await ManagerApi.api_content_game.load_image_from_url(path)
+
+	if texture == null:
+		return
+
+	ManagerConfig.cached_backgrounds[key] = texture
+
+	# Si es el mismo fondo que el default, no hacer transición
+	if key == world.texture_main_world_name:
+		bg_main.texture = texture
+		return
+
+	# Es un fondo distinto: hacer transición
+	_fade_to_texture(texture)
+
+func _fade_to_texture(new_tex: Texture2D):
+	if bg_main.texture == new_tex:
+		return # ya está asignada, no hago nada
+	var tween = create_tween()
+	tween.tween_property(bg_main, "modulate:a", 0.0, 0.2)
+	tween.tween_callback(Callable(func(): bg_main.texture = new_tex))
+	tween.tween_property(bg_main, "modulate:a", 1.0, 0.2)

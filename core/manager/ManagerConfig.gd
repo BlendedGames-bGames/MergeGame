@@ -5,6 +5,8 @@ signal world_loaded()
 
 var world_config: WorldConfig = null
 
+var cached_backgrounds : Dictionary = {}
+
 func load_world(data: Dictionary, world_entry: Dictionary) -> WorldConfig:
 	var loader = WorldConfigLoader.new()
 	
