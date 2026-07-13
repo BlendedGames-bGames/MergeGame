@@ -63,7 +63,6 @@ func close_session():
 '''Método que recibe una salida de sesión del servidor exitosa'''
 func _on_logout_requested():
 	print("A _on_logout_requested")
-	await Manageruser._send_energy_log()
 	await close_session()
 	ManagerApi.api_auth.clear_session()
 	ManagerSession.finalize_logout()

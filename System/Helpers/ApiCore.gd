@@ -176,13 +176,11 @@ func _on_session_completed(result, response_code, headers, body):
 	match session_request_type:
 		SessionRequestType.START:
 			if typeof(data) == TYPE_DICTIONARY and data.has("id_session") and data.get("status", "") == "started":
-				Manageruser.reset_session_metrics() # reiniciar métricas al empezar
 				emit_signal("session_success", data)
 			else:
 				emit_signal("session_failed", "Respuesta inesperada: %s" % raw_body)
 		SessionRequestType.END:
 			if typeof(data) == TYPE_DICTIONARY and data.has("id_session") and data.get("status", "") == "ended":
-				Manageruser.reset_session_metrics() # esto es limpieza
 				emit_signal("session_end", data)
 			else:
 				emit_signal("session_failed", "Respuesta inesperada: %s" % raw_body)

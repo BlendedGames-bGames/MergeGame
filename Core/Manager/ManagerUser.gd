@@ -88,8 +88,6 @@ var level : int:
 func _ready():
 	load_global()
 	initialize()
-	ManagerSession.app_paused.connect(_send_energy_log)
-	_setup_minute_timer()
 
 func initialize():
 	if initialized: return
@@ -102,7 +100,7 @@ func add_energy(amount: float, from_gift := false):
 		energy_bonus += amount
 	else:
 		energy_base += amount
-
+	
 func subtract_energy(amount: float):
 	_update_energy()
 	var initial_total = get_total_energy()
@@ -132,13 +130,7 @@ func subtract_energy(amount: float):
 		return
 
 	if ManagerSession.is_logged_in and ManagerSession.is_running:
-		# iniciar lote
-		if pending_energy <= 0:
-			batch_start_time = _current_iso8601()
-			batch_start_energy = initial_total
-		pending_energy += real_spent
-		pending_actions += 1
-		last_event_time = _current_iso8601()
+		ManagerLogger.log_energy_usage(real_spent, initial_total, final_total)
 
 func add_coin(amount: float):
 	coin += amount
@@ -249,144 +241,4 @@ func load_global():
 	exp = save.user_exp
 	# Usar @default si el valor del save es inválido
 	next_energy_time = float(save.user_next_energy_time) if save.user_next_energy_time else 0.0
-	
 	_update_energy()
-
-# --- ESCRIBIR USO DE ENERGIA ---
-func _write_csv_log(row_data: PackedStringArray):
-	var date_str = Time.get_date_string_from_system()
-	var dir_path = "user://game_logs"  # Carpeta personalizada para logs del juego
-	
-	# Crear el directorio si no existe
-	var dir = DirAccess.open("user://")
-	if not dir.dir_exists("game_logs"):
-		dir.make_dir("game_logs")
-	
-	var file_path = "%s/logs_%s.csv" % [dir_path, date_str]
-
-	# Verificar si el archivo ya existe antes de abrirlo para saber si ponemos cabeceras
-	var file_exists = FileAccess.file_exists(file_path)
-	
-	var file = FileAccess.open(file_path, FileAccess.READ_WRITE)
-	if file == null:
-		file = FileAccess.open(file_path, FileAccess.WRITE)
-
-	if file:
-		file.seek_end()
-		# Si el archivo está vacío, escribimos cabeceras claras
-		if file.get_length() == 0:
-			var headers = PackedStringArray([
-				"Registro_Local", 
-				"Sesion_Inicio", 
-				"Sesion_Fin", 
-				"Acciones", 
-				"Energia_Usada", 
-				"Puntos_Ganados", 
-				"Puntos_Gastados", 
-				"Redenciones"
-			])
-			file.store_csv_line(headers)
-		
-		file.store_csv_line(row_data)
-		file.close()
-
-func _capture_log_snapshot() -> Dictionary:
-	# Se recopilan valores actuales
-	var snapshot = {
-		"energy": pending_energy,
-		"actions": pending_actions,
-		"start": batch_start_time if batch_start_time != "" else _current_iso8601(),
-		"end": last_event_time if last_event_time != "" else _current_iso8601(),
-		"initial_energy": batch_start_energy,
-		"final_energy": get_total_energy(),
-		"points_earned": total_points_earned,
-		"points_spent": total_points_spent,
-		"redemptions": redemptions_count
-	}
-
-	# Se guardan en local
-	var row_data = PackedStringArray([
-		Time.get_datetime_string_from_system(),
-		snapshot.start,
-		snapshot.end,
-		str(snapshot.actions),
-		str(snapshot.energy),
-		str(snapshot.points_earned),
-		str(snapshot.points_spent),
-		str(snapshot.redemptions)
-	])
-	_write_csv_log(row_data)
-	
-	return snapshot
-
-func _send_energy_log():
-	# Sin datos no se envian
-	if pending_energy <= 0 and total_points_spent <= 0: return
-
-	# se capturan datos
-	var data = _capture_log_snapshot()
-
-	# Se prepara el payload
-	var payload = {
-		"player_id": ManagerSession.user_data.get("id_players", -1),
-		"videogame_id": config.ID_GAME,
-		"session_start": data.start,
-		"session_end": data.end,
-		"mod_version": str(config.VERSION),
-		"total_points_earned": data.points_earned,
-		"total_points_spent": data.points_spent,
-		"redemptions_count": data.redemptions,
-		"raw_log": {
-			"events": [{"type": "game_metrics", "timestamp": data.start, "data": data}],
-			"summary": {"total_energy_used": data.energy, "total_actions": data.actions}
-		}
-	}
-
-	# Se envia al servidor
-	var http_request = ManagerApi.api_core.post_game_log(payload, ManagerSession.get_token())
-	
-	# revisar respuesta del servidor
-	var response = await http_request.request_completed
-	var response_code = response[1] # Se revisa el código
-
-	# Se válida el resultado para saber si resetear o no
-	if response_code == 201:
-		print("¡Éxito! Limpiando memoria...")
-		_clear_pending_data()
-	else:
-		print("Error al enviar (%s). Datos mantenidos en memoria para reintento." % response_code)
-
-func _clear_pending_data():
-	pending_energy = 0
-	pending_actions = 0
-	batch_start_energy = 0.0 # Importante resetear esto también
-	batch_start_time = ""
-	last_event_time = ""
-	# Reseteamos métricas de sesión tras éxito
-	reset_session_metrics()
-
-'''Método auxiliar para tener el formato de fecha'''
-func _current_iso8601() -> String:
-	var now = Time.get_datetime_dict_from_system()
-	return "%04d-%02d-%02dT%02d:%02d:%02d" % [
-		now.year, now.month, now.day,
-		now.hour, now.minute, now.second
-	]
-
-func reset_session_metrics():
-	total_points_earned = 0
-	total_points_spent = 0
-	redemptions_count = 0
-
-func _setup_minute_timer():
-	minute_timer = Timer.new()
-	minute_timer.wait_time = 60.0 # 1 minuto
-	minute_timer.autostart = true
-	minute_timer.timeout.connect(_on_minute_timer_timeout)
-	add_child(minute_timer)
-
-func _on_minute_timer_timeout():
-	# Si el jugador está logueado y dentro del bucle del juego, intentamos enviar
-	if ManagerSession.is_logged_in and ManagerSession.is_running:
-		print("Timer de 1 minuto: Verificando si hay logs pendientes para enviar...")
-		_send_energy_log()

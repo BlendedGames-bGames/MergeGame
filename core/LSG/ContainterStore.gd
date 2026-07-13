@@ -162,10 +162,11 @@ func _on_redeem_success(data: Dictionary):
 		emit_signal("item_redeemed")
 		current_item = ""
 
-		# actualizar métricas de sesión
+		# enviar al logger la información de gasto
 		var spent_amount = data.get("redeemed_amount", 0)
-		Manageruser.total_points_spent += spent_amount
-		Manageruser.redemptions_count += 1
+		ManagerLogger.total_points_spent += spent_amount
+		ManagerLogger.redemptions_count += 1
+		ManagerLogger.update_save_file()
 
 		# refrescar puntos
 		var token = ManagerSession.get_token()
