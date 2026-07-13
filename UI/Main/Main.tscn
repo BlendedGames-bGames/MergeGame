@@ -1,9 +1,18 @@
-[gd_scene load_steps=5 format=3 uid="uid://btor0xmsivkte"]
+[gd_scene load_steps=9 format=3 uid="uid://btor0xmsivkte"]
 
 [ext_resource type="Script" uid="uid://68otoy1a2a3m" path="res://ui/main/Main.gd" id="1_ll3fq"]
 [ext_resource type="PackedScene" uid="uid://dx8ksmai4k02t" path="res://ui/components/header/Header.tscn" id="2_fxkcq"]
 [ext_resource type="Script" uid="uid://ci3gedsjyy1kq" path="res://ui/main/ScrollContainerV.gd" id="2_hvbcn"]
 [ext_resource type="Texture2D" uid="uid://bv4iqplva3y0a" path="res://assets/images/menu.png" id="2_jgv4d"]
+[ext_resource type="Texture2D" uid="uid://bkqga5wiopbq2" path="res://assets/images/icon/bombilla.png" id="5_hm7ek"]
+[ext_resource type="FontFile" uid="uid://bktt408xlj7y8" path="res://assets/fonts/Nunito-Black.ttf" id="6_dudvg"]
+[ext_resource type="PackedScene" uid="uid://ctqyibcds2nnm" path="res://ui/components/tutorial/Tutorial.tscn" id="7_3aivk"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_e7pw1"]
+font = ExtResource("6_dudvg")
+font_size = 22
+outline_size = 8
+outline_color = Color(0.481061, 0.269969, 0.0319431, 1)
 
 [node name="Main" type="Control"]
 layout_mode = 3
@@ -53,3 +62,48 @@ theme_override_constants/separation = 20
 [node name="Header" parent="." instance=ExtResource("2_fxkcq")]
 layout_mode = 1
 size_flags_horizontal = 3
+
+[node name="ButtonTutorial" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -136.5
+offset_top = -131.0
+offset_right = -4.5
+offset_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_colors/icon_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/icon_normal_color = Color(1, 1, 1, 0.627451)
+theme_override_constants/icon_max_width = 124
+icon = ExtResource("5_hm7ek")
+flat = true
+
+[node name="LabelTutorial" type="Label" parent="ButtonTutorial"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -88.0
+offset_top = -22.5
+offset_right = 88.0
+offset_bottom = 22.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "TUTORIAL"
+label_settings = SubResource("LabelSettings_e7pw1")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Tutorial" parent="." instance=ExtResource("7_3aivk")]
+visible = false
+layout_mode = 1
+offset_left = 63.0
+offset_top = 330.0
+offset_right = 65.0
+offset_bottom = 330.0

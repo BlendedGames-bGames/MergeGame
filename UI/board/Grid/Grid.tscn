@@ -1,12 +1,19 @@
-[gd_scene load_steps=5 format=3 uid="uid://da6i1m00omp67"]
+[gd_scene load_steps=7 format=3 uid="uid://da6i1m00omp67"]
 
 [ext_resource type="Script" uid="uid://0uuabtn0b4aw" path="res://ui/board/Grid/Grid.gd" id="1_0nhro"]
 [ext_resource type="PackedScene" uid="uid://bn3t1g2rx366h" path="res://ui/board/Grid/Slot.tscn" id="2_p1wbd"]
+[ext_resource type="FontFile" uid="uid://bktt408xlj7y8" path="res://assets/fonts/Nunito-Black.ttf" id="3_s8nyg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_thgtn"]
 
 [sub_resource type="Theme" id="Theme_s8nyg"]
 PanelContainer/styles/panel = SubResource("StyleBoxEmpty_thgtn")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ned0n"]
+font = ExtResource("3_s8nyg")
+font_size = 48
+outline_size = 8
+outline_color = Color(0.481061, 0.269969, 0.0319431, 1)
 
 [node name="Grid" type="PanelContainer" node_paths=PackedStringArray("gridContainer")]
 offset_right = 654.0
@@ -208,10 +215,14 @@ layout_mode = 2
 [node name="UISlot63" parent="GridContainer" instance=ExtResource("2_p1wbd")]
 layout_mode = 2
 
+[node name="ColorRect" type="ColorRect" parent="."]
+visible = false
+layout_mode = 2
+color = Color(0, 0, 0, 0.415686)
+
 [node name="LabelAviso" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 2
-size_flags_horizontal = 4
-theme_override_colors/font_color = Color(0.933326, 4.81308e-06, 9.62615e-07, 1)
-theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
-theme_override_font_sizes/font_size = 48
+label_settings = SubResource("LabelSettings_ned0n")
+horizontal_alignment = 1
+vertical_alignment = 1

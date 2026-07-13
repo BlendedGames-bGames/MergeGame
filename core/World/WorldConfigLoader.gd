@@ -68,13 +68,6 @@ func load_world_with_json(data: Dictionary, world_entry: Dictionary) -> WorldCon
 		else:
 			push_warning("Personaje descartado por datos incompletos: " + str(char_dict))
 
-		
-
-	'''lista de objetos animados'''
-	var objs_data = data.get("animated_objects", [])
-	#world.animated_objects = _parse_animated_objects(objs_data)
-
-
 	'''lista de recompensas que se dan mientras se avanza en la historia'''
 	# RewardConfig
 	world.reward_config = RewardConfig.new()
@@ -136,19 +129,19 @@ func _create_item(item_dict: Dictionary, base_items_icon : String) -> ItemBase:
 		"duplicator":
 			item = ItemDuplicator.new()
 			item.target_type = item_dict.get("target_type", "item")
-			item.num_copies = item_dict.get("num_copies", 2)
+			item.copies = int(item_dict.get("num_copies", 2))
 		"divider":
 			item = ItemDivider.new()
 			item.target_type = item_dict.get("target_type", "item")
-			item.divide_factor = item_dict.get("divide_factor", 3)
+			item.pieces = int(item_dict.get("divide_factor", 3))
 		"evolver":
 			item = ItemEvolver.new()
 			item.target_type = item_dict.get("target_type", "item")
-			item.levels_up = item_dict.get("levels_up", 1)
+			item.levels_up = int(item_dict.get("levels_up", 1))
 		"cooldown_reducer":
 			item = ItemCooldownReducer.new()
 			item.target_type = item_dict.get("target_type", "generator")
-			item.reduction = item_dict.get("reduction_time", 30)
+			item.reduction = int(item_dict.get("reduction_time", 2700))
 		"generator":
 			item = ItemGenerator.new()
 		"limited_generator":
@@ -196,14 +189,3 @@ func _parse_generator_items(raw_items: Array) -> Array[GeneratorProb]:
 		probs.append(gp)
 	return probs
 	
-func _parse_animated_objects(data: Array) -> Array[AnimatedObjectConfig]:
-	var result: Array[AnimatedObjectConfig] = []
-	for obj in data:
-		var cfg = AnimatedObjectConfig.new()
-		cfg.id = obj.get("id", "")
-		cfg.src = obj.get("src", "")
-		cfg.position = Vector2(obj.get("position", [0,0])[0], obj.get("position", [0,0])[1])
-		cfg.scale = Vector2(obj.get("scale", [1,1])[0], obj.get("scale", [1,1])[1])
-		cfg.z_index = obj.get("z_index", 0)
-		result.append(cfg)
-	return result

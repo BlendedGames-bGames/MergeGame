@@ -76,13 +76,18 @@ func show_item(item: ItemBase, slot: Slot) -> void:
 	if last_item_selected.tipo == "energy":
 		text_energy = "Toca para obtener " + str(int(last_item_selected.precio)) + " de energía. "
 	
+	var text_cooldown_reduce = ""
+	# descripciones de cuando el item es power up cooldown reduce
+	if last_item_selected is ItemCooldownReducer:
+		text_cooldown_reduce = "Tiene " + format_time(last_item_selected.reduction) + " guardados para reducir."
+	
 	var text_fusion = ""
 	# descripciones según si se puede seguir fusionando
 	if last_item_selected.get_item_is_fusion():
 		text_fusion = "FUSIONA este item para obtener uno de mayor nivel"
 	else:
 		text_fusion = "Se ha alcanzado el nivel máximo de fusión"
-	label_description.text = text_box + text_generator + text_energy + text_fusion
+	label_description.text = text_box + text_generator + text_energy + text_cooldown_reduce + text_fusion
 
 '''Método para trasformar segundos a texto'''
 func format_time(seconds: float) -> String:

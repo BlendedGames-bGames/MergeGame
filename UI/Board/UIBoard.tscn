@@ -13,7 +13,7 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_5tjuu"]
 font = ExtResource("9_xkagg")
-font_size = 24
+font_size = 22
 outline_size = 8
 outline_color = Color(0.481061, 0.269969, 0.0319431, 1)
 
@@ -86,13 +86,13 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -88.0
-offset_top = -22.5
-offset_right = 88.0
-offset_bottom = 22.5
+offset_left = -75.0
+offset_top = -18.0884
+offset_right = 77.0
+offset_bottom = 26.9116
 grow_horizontal = 2
 grow_vertical = 2
-text = "INVENTORY"
+text = "INVENTARIO"
 label_settings = SubResource("LabelSettings_5tjuu")
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -135,7 +135,7 @@ offset_right = 88.0
 offset_bottom = 22.5
 grow_horizontal = 2
 grow_vertical = 2
-text = "BOARD"
+text = "HISTORIA"
 label_settings = SubResource("LabelSettings_5tjuu")
 horizontal_alignment = 1
 vertical_alignment = 1

@@ -73,11 +73,11 @@ theme_override_font_sizes/font_size = 28
 text = "NOMBRE DEL ITEM"
 horizontal_alignment = 1
 
-[node name="LabelLevelItem" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer"]
+[node name="LabelDescriptionItem" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.694118, 0.4, 0.0666667, 1)
-theme_override_font_sizes/font_size = 24
-text = "(LV 1)"
+theme_override_colors/font_color = Color(0.724697, 0.507335, 0.513554, 1)
+theme_override_font_sizes/font_size = 20
+text = "Descripción del item"
 horizontal_alignment = 1
 
 [node name="GridContainer" type="GridContainer" parent="VBoxContainer/MarginContainer/VBoxContainer"]

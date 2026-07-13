@@ -63,7 +63,15 @@ func get_item_by_type_level(tipo: String, nivel: int):
 '''Método para aplicar power up's'''
 func _resolver_power_up(item_a: ItemBase, item_b: ItemBase) -> Array:
 	
-	# no se puede aplicar power ups sobre otro
+	# a la energía no se le aplica nada
+	if item_b.tipo == "energy":
+		return []
+	
+	# cooldown sobre cooldown aumenta el tiempo
+	if item_a is ItemCooldownReducer and item_b is ItemCooldownReducer:
+		return item_a.apply_to(item_b)
+	
+	# no se puede aplicar power ups sobre otro, la anterior fue la única excepción
 	if 	item_a is ItemModifier and item_b is ItemModifier:
 		return []
 		

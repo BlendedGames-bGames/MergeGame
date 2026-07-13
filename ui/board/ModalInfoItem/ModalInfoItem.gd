@@ -7,6 +7,7 @@ class_name ModalInfoItem
 @onready var btn_closed_modal : Button = %ButtonClosedModalInfo
 @onready var label_name : Label = $VBoxContainer/MarginContainer/VBoxContainer/LabelNameItem
 @onready var label_level : Label = $VBoxContainer/MarginContainer/VBoxContainer/LabelLevelItem
+@onready var label_description : Label = $VBoxContainer/MarginContainer/VBoxContainer/LabelDescriptionItem
 @onready var label_can_generated : Label = $VBoxContainer/MarginContainer/VBoxContainer/LabelCanGenerated
 @onready var label_can_generated_for : Label = $VBoxContainer/MarginContainer/VBoxContainer/LabelCanGeneratedFor
 
@@ -44,8 +45,8 @@ func open_modal(item: ItemBase)-> void:
 	label_can_generated_for.visible = found_generators
 	
 	# Info básica
-	label_name.text = item.get_item_nombre()
-	label_level.text = "(LV " + str(item.get_item_nivel()) + ")"
+	label_name.text = item.get_item_nombre() + ". (LV " + str(item.get_item_nivel()) + ")"
+	label_description.text = item.get_item_descripcion()
 	
 	# Cadena de evolución
 	for it in array_items:

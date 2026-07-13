@@ -34,7 +34,7 @@ func _connect_signals():
 	
 '''Método que busca referencias'''
 func _init_references():
-	panel_store = header.get_node("LoggerLSG/PanelContainerStore")
+	panel_store = header.get_node("LoggerLSG/VBoxContainer/PanelContainerStore")
 	
 '''Método que carga mundo'''
 func _load_world():

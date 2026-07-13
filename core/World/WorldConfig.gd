@@ -45,9 +45,6 @@ arreglados en el aspecto visual :v
 
 @export var texture_board_world : Texture2D
 
-# Objetos animados para la pantalla de tarea
-@export var animated_objects: Array[AnimatedObjectConfig] = []
-
 func get_all_items():
 	return item_db
 

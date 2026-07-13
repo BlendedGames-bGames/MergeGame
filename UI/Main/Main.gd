@@ -3,6 +3,9 @@ class_name Main
 
 @onready var vboxcontainer : VBoxContainer = $ScrollContainer/VBoxContainer
 
+@onready var btn_open_tutorial : Button = $ButtonTutorial
+@onready var modal_tutorial : Tutorial = $Tutorial
+
 func _ready() -> void:
 	# Resetear rutas globales
 	config.current_world_res = ""
@@ -14,6 +17,8 @@ func _ready() -> void:
 	ManagerConfig.world_config = null # limpiar referencia
 
 	_create_world_cards()
+	
+	btn_open_tutorial.pressed.connect(_open_tutorial)
 
 func _create_world_cards() -> void:
 	print("Entrar a crear cartas")
@@ -50,3 +55,5 @@ func _on_world_selected(world_config: WorldConfig):
 			break
 
 	
+func _open_tutorial():
+	modal_tutorial.visible = true

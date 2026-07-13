@@ -6,12 +6,14 @@ signal open_store
 signal logout_requested
 
 # referencias nodos
-@onready var panellogin = $PanelContainerLogin
-@onready var panelprofile = $PanelContainerProfile
+@onready var panellogin = %PanelContainerLogin
+@onready var panelprofile = %PanelContainerProfile
 @onready var panelstore = %PanelContainerStore
 
 @onready var button_closed_session = %ButtonClosedSession
 @onready var button_canjear : Button = %ButtonCanjear
+
+@onready var btn_closed_modal_lsg : Button = %ButtonClosedModalLSG
 
 func _ready() -> void:
 	button_closed_session.pressed.connect(panellogin._logout)
@@ -25,6 +27,8 @@ func _ready() -> void:
 	
 	panelprofile.visible = false
 	panelstore.visible = false
+	
+	btn_closed_modal_lsg.pressed.connect(_close_modal_lsg)
 
 	_refresh_ui()
 	
@@ -71,3 +75,6 @@ func _close_store():
 	panelstore.visible = false
 	panelprofile.visible = true
 	print("Cerrando store")
+
+func _close_modal_lsg():
+	self.visible = false

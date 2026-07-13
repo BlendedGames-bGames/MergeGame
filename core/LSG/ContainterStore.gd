@@ -4,8 +4,10 @@ class_name ContainerStore
 signal go_back
 signal item_redeemed() # para actualizar el icono si se canjea en board
 
-@onready var button_goback = $MarginContainer/VBoxContainer3/MarginContainer2/VBoxContainer/ButtonGoback
-@onready var vboxcontainer = %VBoxContainerOptionItem
+@export var main : LoggerLSG
+
+@onready var button_goback : Button = $MarginContainer2/VBoxContainer/ButtonGoback
+@onready var vboxcontainer : VBoxContainer = %VBoxContainerOptionItem
 
 var api_auth: ApiAuth
 var api_core: ApiCore
@@ -15,8 +17,8 @@ var current_item : String = ""# id del item
 func _ready() -> void:
 	print("Entra a container store")
 	# traer la tienda de ese mundo
-	if not get_parent().open_store.is_connected(_fill_store):
-		get_parent().open_store.connect(_fill_store)
+	if not main.open_store.is_connected(_fill_store):
+		main.open_store.connect(_fill_store)
 	button_goback.pressed.connect(_go_back)
 	api_auth = ApiAuth.new()
 	api_core = ApiCore.new()
@@ -68,7 +70,8 @@ func _fill_store():
 		var option = option_item_scene.instantiate()
 		var item_ref = ManagerConfig.world_config.get_item_by_id(s_item.id)
 		if item_ref:
-			option.text = item_ref.nombre + "\nDimensión: " + str(s_item.dimension_id) + "\nCosto: " + str(s_item.cost)
+			option.text = item_ref.nombre + "\nDimensión: " + str(s_item.dimension_id) + "\nCosto: " + str(s_item.cost) \
+			+ "\nDescripción: " + item_ref.descripcion
 			if item_ref.icono:
 				option.icon = item_ref.icono
 		vboxcontainer.add_child(option)

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3nk10u0qse84"
-path="res://.godot/imported/powerup1.png-ffe39cca3edc6bd764c300635cdcc877.ctex"
+uid="uid://behkanbkvxjoh"
+path="res://.godot/imported/13.png-3ca55dddc9ccd3f3e335f8123059553d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/powerup1.png"
-dest_files=["res://.godot/imported/powerup1.png-ffe39cca3edc6bd764c300635cdcc877.ctex"]
+source_file="res://assets/images/tutorial/13.png"
+dest_files=["res://.godot/imported/13.png-3ca55dddc9ccd3f3e335f8123059553d.ctex"]
 
 [params]
 

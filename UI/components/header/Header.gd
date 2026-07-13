@@ -1,7 +1,7 @@
 extends Control
 class_name Header
 
-@onready var btn_profile_lsg : TextureButton = %ButtonProfileLSG
+@onready var btn_profile_lsg : Button = %ButtonProfileLSG
 @onready var label_energy: Label = %LabelEnergy
 @onready var label_energy_time: Label = %LabelEnergyTime
 @onready var label_coin : Label = %LabelCoin
@@ -133,11 +133,9 @@ func _format_time(seconds: int) -> String:
 
 func _on_open_profile() -> void:
 	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
-	if open_lsg == false:
-		logger_instance.visible = true
-	else:
-		_on_close_profile()
-	open_lsg = !open_lsg
+	logger_instance.visible = true
+	
 	
 func _on_close_profile() -> void:
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
 	logger_instance.visible = false

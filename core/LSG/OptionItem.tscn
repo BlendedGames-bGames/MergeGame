@@ -1,6 +1,4 @@
-[gd_scene load_steps=2 format=3 uid="uid://60533x1ru0ge"]
-
-[ext_resource type="Texture2D" uid="uid://d3nk10u0qse84" path="res://assets/powerup1.png" id="1_3iwrd"]
+[gd_scene format=3 uid="uid://60533x1ru0ge"]
 
 [node name="OptionItem" type="Button"]
 custom_minimum_size = Vector2(250, 80)
@@ -10,6 +8,6 @@ theme_override_constants/h_separation = 20
 theme_override_constants/icon_max_width = 64
 text = "NOMBRE DEL ITEM
 DIMENSIÓN: FÍSICA
-PUNTOS: 5"
-icon = ExtResource("1_3iwrd")
+PUNTOS: 5
+DESCRIPCIÓN: -"
 alignment = 0

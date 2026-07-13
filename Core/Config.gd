@@ -13,3 +13,6 @@ var MAIN_ANCHO = 7
 var MAIN_LARGO = 9
 var INV_ANCHO = 5
 var INV_LARGO = 4
+
+var ID_GAME = 26
+var VERSION = 1.0
