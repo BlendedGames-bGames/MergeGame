@@ -136,6 +136,8 @@ func post_game_log(payload: Dictionary, token: String):
 	var err = req_game_log.request(url, headers, HTTPClient.METHOD_POST, body)
 	if err != OK:
 		print("Error al enviar game log: ", err)
+		
+	return req_game_log
 
 # Handlers (reciben las respuestas http)
 func _on_whoami_completed(result, response_code, headers, body):
@@ -189,7 +191,7 @@ func _on_session_completed(result, response_code, headers, body):
 
 func _on_game_log_completed(result, response_code, headers, body):
 	var raw_body = body.get_string_from_utf8()
-	if response_code == 200:
+	if response_code == 200 or response_code == 201:
 		var data = JSON.parse_string(raw_body)
 		print("Log enviado con éxito: ", data)
 	else:

@@ -15,4 +15,4 @@ var INV_ANCHO = 5
 var INV_LARGO = 4
 
 var ID_GAME = 26
-var VERSION = 1.0
+var VERSION = "1.0"

@@ -62,6 +62,8 @@ func _update_slot_ui(index: int) -> void:
 	slot.empty_slot()
 	slot.empty_slot_bloqueo()
 	slot.empty_slot_bloqueo_completo()
+	slot.glow_overlay.visible = false
+	
 	if item != null:
 		slot.set_slot(item)
 		# bloqueo parcial
@@ -227,7 +229,6 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 
 			await tween2.finished
 
-
 			# Desbloquear vecinos si corresponde
 			var update = gridItems.desbloquear_bloqueos_completos(to_idx)
 			if not update.is_empty():
@@ -239,7 +240,7 @@ func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
 				new_item.initialize_runtime()
 
 			ManagerAudio.play_sfx(preload("res://assets/sound/sfx/floraphonic-marimba-bloop-3-188151.ogg"))
-
+			
 			
 		"power":
 			#print("CASO POWER")
