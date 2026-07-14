@@ -116,6 +116,11 @@ func _capture_log_snapshot() -> Dictionary:
 
 '''Método para enviar datos al servidor y guardar en local'''
 func _send_energy_log():
+	
+	if not ManagerSession.is_logged_in or not ManagerSession.is_running:
+		print("Logger: Sesión no activa o no iniciada. Sincronización pausada.")
+		return
+	
 	# Sin datos no se envian
 	if pending_energy <= 0 and total_points_spent <= 0: return
 
