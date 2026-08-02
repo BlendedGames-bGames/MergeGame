@@ -1,6 +1,8 @@
 extends Node
 # ManagerLogger
 
+
+
 # --- VARIABLES DE SESIÓN 
 var total_points_earned : int = 0
 var total_points_spent : int = 0
@@ -15,9 +17,11 @@ var last_event_time := ""
 
 var current_total_energy := 0.0
 
+var logger_activate: bool = true # indica si el logger esta activado o no
+
 func _ready():
 	load_save_data()
-	_setup_timer()
+	_setup_timer() # así bloqueo el logger
 
 func _setup_timer():
 	var timer = Timer.new()
@@ -118,22 +122,21 @@ func _capture_log_snapshot() -> Dictionary:
 func _send_energy_log():
 	
 	if not ManagerSession.is_logged_in or not ManagerSession.is_running:
-		print("Logger: Sesión no activa o no iniciada. Sincronización pausada.")
 		return
 	
-	# Sin datos no se envian
-	if pending_energy <= 0 and total_points_spent <= 0: return
+	if pending_energy <= 0 and total_points_spent <= 0:
+		return
 
-	# se capturan datos
+	# Formatear en JSON los datos recopilados
 	var data = _capture_log_snapshot()
 
 	# Se prepara el payload
 	var payload = {
 		"player_id": ManagerSession.user_data.get("id_players", -1),
-		"videogame_id": config.ID_GAME,
+		"videogame_id": ManagerApi.api_core.ID_GAME,
 		"session_start": data.start,
 		"session_end": data.end,
-		"mod_version": str(config.VERSION),
+		"mod_version": str(ManagerApi.api_core.VERSION),
 		"total_points_earned": data.points_earned,
 		"total_points_spent": data.points_spent,
 		"redemptions_count": data.redemptions,
@@ -168,7 +171,7 @@ func _clear_pending_data():
 	# Reseteamos métricas de sesión tras éxito
 	reset_session_metrics()
 	
-	ManagerLogger.update_save_file() # también en el save se actualiza
+	update_save_file() # también en el save se actualiza
 	
 '''Método auxiliar para tener el formato de fecha'''
 func _current_iso8601() -> String:

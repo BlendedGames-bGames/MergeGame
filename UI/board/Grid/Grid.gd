@@ -6,6 +6,7 @@ signal grid_updated # para avisar a TaskView que revise los items de la grills
 signal item_selected(item: ItemBase, slot: Slot) # señal para el item seleccionado enviarlo a UIBarInfoItem
 signal item_to_inventory(item: ItemBase) # señal para enviar el item al inventario
 signal stack_complete(bandera :bool) # verdadero si se logro, falso si no
+signal item_about_to_be_deleted(slot_index: int)
 
 # Otras variables
 var gridItems : GridItems # contenedor para la lista de items
@@ -38,7 +39,7 @@ func _init_grid() -> void:
 	if gridItems != null:
 		var dims = ManagerGrids.get_dimensions(tipo)
 		var area = dims.ancho * dims.largo
-		if gridItems.gridItems.size() == 0:
+		if gridItems.get_griditems().is_empty():
 			gridItems.create_items_array(area)
 	
 func set_inventory_button(node: Control):
@@ -50,49 +51,75 @@ func set_grid_items(data: GridItems):
 func set_tipo_grid(data: ManagerGrids.GridType):
 	tipo = data
 	
-'''Método para actualizar slot's de UI según índice'''
+'''Método para actualizar slots de UI según índice'''
 func _update_slot_ui(index: int) -> void:
 	if index < 0 or index >= slots.size():
 		print("Índice fuera de rango: %s" % index)
 		return
-	var slot = slots[index]
-	var item = gridItems.get_item_by_index(index)
-	# limpiar
+
+	var slot: Slot = slots[index]
+	var item: ItemBase = gridItems.get_item_by_index(index)
+
+	# Limpiar completamente el estado visual anterior.
 	slot.crown_overlay.visible = false
+
 	slot.empty_slot()
 	slot.empty_slot_bloqueo()
 	slot.empty_slot_bloqueo_completo()
+
 	slot.glow_overlay.visible = false
-	
-	if item != null:
-		slot.set_slot(item)
-		# bloqueo parcial
-		if item.get_item_bloqueado():
-			slot.set_slot_bloqueo()
-		# bloqueo completo
-		if item.get_item_bloqueado_completo():
-			slot.set_slot_bloqueo_completo()
-			
-		# corona
-		if not item.get_item_is_fusion(): # se alcanzó máximo
-			slot.crown_overlay.visible = true
-		else:
-			slot.crown_overlay.visible = false
+	slot.glow_overlay.texture = null
+
+	if item == null:
+		return
+
+	# Asignar el ítem actual al slot.
+	slot.set_slot(item)
+
+	# Bloqueo parcial.
+	if item.get_item_bloqueado():
+		slot.set_slot_bloqueo()
+
+	# Bloqueo completo.
+	if item.get_item_bloqueado_completo():
+		slot.set_slot_bloqueo_completo()
+
+	# Mostrar corona cuando el ítem alcanzó su nivel máximo.
+	slot.crown_overlay.visible = not item.get_item_is_fusion()
+
+	# Brillo de los generadores.
+	if item is LimitedGenerator:
+		print("limited: ", item.nombre)
+
+		if not item.category_chain.is_empty():
+			slot.glow_overlay.texture = preload(
+				"res://assets/images/icon/glow_box.png"
+			)
+			slot.glow_overlay.visible = true
+
+	elif item is ItemGenerator:
+		print("generator: ", item.nombre)
+
+		if not item.category_chain.is_empty():
+			slot.glow_overlay.texture = preload(
+				"res://assets/images/icon/glow_battery.png"
+			)
+			slot.glow_overlay.visible = true
 	
 '''Método para sincronizar UI y guardar'''
-func _commit(indices: Array):
+func _commit(indices: Array, request_persistence: bool = true) -> void:
 	for i in indices:
 		if typeof(i) == TYPE_INT:
 			_update_slot_ui(i)
 		elif i is Slot:
 			_update_slot_ui(i.get_index())
-
-	emit_signal("grid_updated")
-	ManagerGrids.request_save()
+	grid_updated.emit()
+	if request_persistence:
+		ManagerGrids.request_save()
 	
-'''Método para sincronizar datos de todos los slots al comenzar'''
+'''Método para sincronizar UI y guardar'''
 func sync_ui() -> void:
-	_commit(slots)
+	_commit(slots, false)
 	_sync_generators()
 	
 '''Actualiza estado de los generadores según tiempo'''
@@ -122,7 +149,7 @@ func stack_add_item(id_item : String):
 	emit_signal("stack_complete", true)
 	
 '''Método que recibe la señal de slot. Identifica en donde termino el arrastre'''
-func on_item_drop_attempt(from_slot: Slot, mouse_pos: Vector2) -> void:
+func on_item_drop_attempt(from_slot: Slot, mouse_pos: Vector2, duration_ms: int) -> void:
 	# Si termino en un inventario se envia el item allá
 	if _is_mouse_over_inventory(mouse_pos):
 		var item = from_slot.get_slot_item()
@@ -133,7 +160,7 @@ func on_item_drop_attempt(from_slot: Slot, mouse_pos: Vector2) -> void:
 	if target_slot == null or target_slot == from_slot:
 		return
 		
-	_on_item_drop(from_slot, target_slot)
+	_on_item_drop(from_slot, target_slot, duration_ms)
 	
 '''Método que verifica cual fue el slot destino del arrastre'''
 func _get_slot_under_mouse(mouse_pos: Vector2) -> Slot:
@@ -154,205 +181,323 @@ func _is_mouse_over_inventory(mouse_pos: Vector2) -> bool:
 func add_item_to_inventory(item: ItemBase) -> void:
 	delete_item_to_grid(item.get_item_slot_index()) 
 	emit_signal("item_to_inventory", item)
-	ManagerGrids.request_save()
 		
-'''Método para eliminar un item de la grilla''' 
+'''Método para eliminar un ítem de la grilla'''
 func delete_item_to_grid(slot_index: int) -> void:
+	# Se emite antes de eliminarlo para que el índice del ítem seleccionado todavía sea válido.
+	item_about_to_be_deleted.emit(slot_index)
+	_clear_selection_if_matches(slot_index)
 	gridItems.delete_item(slot_index)
-	_commit([slot_index]) # como la posición ya es null cuando se actualiza se quita el icono
+	# Como la posición ahora es null, se elimina su representación visual.
+	_commit([slot_index])
 
-'''Método que maneja la mécanica de merge'''
-func _on_item_drop(from_slot: Slot, to_slot: Slot) -> void:
+'''Método que maneja la mecánica de merge'''
+func _on_item_drop(
+	from_slot: Slot,
+	to_slot: Slot,
+	duration_ms: int = 300
+) -> Dictionary:
+	if from_slot == null or to_slot == null:
+		return {"type": "none"}
 
-	var from_idx = from_slot.get_index()
-	var to_idx = to_slot.get_index()
+	var from_idx := from_slot.get_index()
+	var to_idx := to_slot.get_index()
+	var from_item := from_slot.get_slot_item()
+	var to_item := to_slot.get_slot_item()
 
-	var from_item = from_slot.get_slot_item()
-	var to_item = to_slot.get_slot_item()
+	if from_item == null:
+		return {"type": "none"}
 
-	var action = gridLogic.resolve_drop(
+	var action := gridLogic.resolve_drop(
 		from_item,
 		to_item,
-		to_slot.get_slot_bloqueo() != null,             # bloqueo parcial
-		to_slot.get_slot_bloqueo_completo() != null # bloqueo completo
+		to_slot.get_slot_bloqueo() != null,
+		to_slot.get_slot_bloqueo_completo() != null
 	)
 
-	match action["type"]:
+	var action_type := String(action.get("type", "none"))
+
+	if action_type in ["move", "fusion", "swap"]:
+		ManagerBenchmark.record_grid_action(
+			from_idx,
+			to_idx,
+			action_type,
+			duration_ms,
+			String(from_item.get_item_id()),
+			String(to_item.get_item_id()) if to_item != null else ""
+		)
+
+	match action_type:
 		"none":
-			return
-			
+			return {"type": "none"}
+
 		"move":
-			#print("CASO VACIO")
 			gridItems.delete_item(from_idx)
 			gridItems.add_item(from_item, to_idx)
 			_commit([from_idx, to_idx])
 			to_slot.on_slot_clicked()
-			
-		"fusion":
-			var new_item = action["items"][0]
 
-			# Vaciar primero el slot de inicio
+		"fusion":
+			var new_item: ItemBase = action["items"][0]
+
 			gridItems.delete_item(from_idx)
 			_commit([from_idx])
 
-			# Desaparecer (fade-out)
-			var tween = to_slot.create_tween()
+			var tween := to_slot.create_tween()
 			tween.set_trans(Tween.TRANS_SINE)
 			tween.set_ease(Tween.EASE_IN)
-
 			tween.tween_property(
 				to_slot.icono_item,
 				"modulate",
 				Color(1, 1, 1, 0),
-				0.18 
+				0.18
 			)
-
 			await tween.finished
 
-			# Cambiar el ítem en el destino
 			gridItems.delete_item(to_idx)
 			gridItems.add_item(new_item, to_idx)
 			_commit([to_idx])
 			to_slot.set_slot(new_item)
 
-			# Aparecer (fade-in)
-			var tween2 = to_slot.create_tween()
+			var tween2 := to_slot.create_tween()
 			tween2.set_trans(Tween.TRANS_SINE)
 			tween2.set_ease(Tween.EASE_OUT)
-
 			tween2.tween_property(
 				to_slot.icono_item,
 				"modulate",
-				Color(1,1,1,1),
-				0.15   # un poco más largo para que se note la entrada
+				Color(1, 1, 1, 1),
+				0.15
 			)
-
 			await tween2.finished
 
-			# Desbloquear vecinos si corresponde
-			var update = gridItems.desbloquear_bloqueos_completos(to_idx)
+			var update := gridItems.desbloquear_bloqueos_completos(to_idx)
 			if not update.is_empty():
 				_commit(update)
+
 			to_slot.on_slot_clicked()
 
-			# Inicializar si es generador
-			if new_item != null and new_item.is_item_generator():
+			if new_item != null and _is_generator_item(new_item):
 				new_item.initialize_runtime()
 
 			ManagerAudio.play_sfx(preload("res://assets/sound/sfx/floraphonic-marimba-bloop-3-188151.ogg"))
-			
-			
+
 		"power":
-			#print("CASO POWER")
+			# Se conserva, pero no forma parte del escenario grabado.
 			var items = action["items"]
 			gridItems.delete_item(from_idx)
 			gridItems.delete_item(to_idx)
 			_commit([from_idx, to_idx])
-			add_item_to_grid(items[0], to_slot, false, false) # el primer item va en el slot de destino
+
+			add_item_to_grid(items[0], to_slot, false, false)
 			to_slot.on_slot_clicked()
-			for i in range(1, items.size()):
-				add_item_to_grid(items[i], null, false, false) 
-			emit_signal("grid_updated")
-			ManagerGrids.request_save()
-			
+
+			for index in range(1, items.size()):
+				add_item_to_grid(items[index], null, false, false)
+
+			grid_updated.emit()
+
 		"blocked":
-			#print("HAY BLOQUEO")
-			return
-			
+			return {"type": "blocked"}
+
 		"swap":
-			#print("CASO INTERCAMBIO")
 			gridItems.set_item_array(from_idx, to_item)
 			gridItems.set_item_array(to_idx, from_item)
 			_commit([from_idx, to_idx])
 			to_slot.on_slot_clicked()
-	
-'''Método para añadir un item'''
-func add_item_to_grid(item: ItemBase, slot: Slot, bloqueo: bool, is_generated: bool) -> void:
+
+	return {"type": action_type}
+
+
+'''Método para añadir un ítem'''
+func add_item_to_grid(
+	item: ItemBase,
+	slot: Slot,
+	bloqueo: bool,
+	is_generated: bool
+) -> Dictionary:
+	if item == null:
+		return {"ok": false, "error": "El ítem recibido es nulo"}
+
+	# Las generaciones tienen un flujo separado.
+	if is_generated and _is_generator_item(item):
+		return _generate_from_generator(item, slot, bloqueo, true)
+
 	if gridItems.is_full():
 		_show_grid_full_message()
-		
-	if gridItems.is_full() and not is_generated:
-		ManagerStack.add_item_stack(item.get_item_id()) # el item es de stack
+		ManagerStack.add_item_stack(item.get_item_id())
 		ManagerStack.emit_signal("update_icon_stack")
-		return
-		
-	# Validaciones de generador
-	if not _can_generate(item, slot, is_generated):
-		return
-		
-	# Procesar generador (puede cambiar el item)
-	item = _handle_generator(item, is_generated)
-	if item == null:
-		return
-		
-	# Resolver slot
-	var slot_index := _resolve_slot(slot, is_generated, item)
-	if slot_index == -1:
-		return
-		
+		return {"ok": false, "error": "La grilla está llena"}
+
+	var slot_index := -1
+
+	if slot == null:
+		slot_index = gridItems.get_empty_index()
+	else:
+		var requested_index := slot.get_index()
+		if gridItems.get_item_by_index(requested_index) == null:
+			slot_index = requested_index
+
+	if slot_index < 0:
+		return {"ok": false, "error": "No se encontró un slot disponible"}
+
 	if not gridItems.add_item(item, slot_index):
-		return
-		
+		return {"ok": false, "error": "GridItems rechazó el ítem"}
+
 	item.set_item_bloqueado(bloqueo)
-	_commit([slot_index])
-	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/floraphonic-multi-pop-2-188167.ogg"))
 	
-func _can_generate(item: ItemBase, slot: Slot, is_generated: bool) -> bool:
-	if not (item.is_item_generator() and is_generated): return true
-	if selected_slot == null: return false
-	if selected_slot != slot: return false
-	if not item.can_generate(): return false
-	return true
-	
-'''Método que maneja la lógica de los items generados por generadores'''
-func _handle_generator(item: ItemBase, is_generated: bool) -> ItemBase:
-	if not (item.is_item_generator() or item is LimitedGenerator):
-		return item
-
-	if is_generated and gridItems.is_full() != true:
-		var new_item = item.generate_item()
-		if new_item == null:
-			return null
-
-		if item is LimitedGenerator:
-			# Caso: ya no puede generar más → reemplazar en el mismo slot
-			if not item.can_generate():
-				var idx = item.get_item_slot_index()
-				delete_item_to_grid(idx)
-				gridItems.add_item(new_item, idx)
-				Manageruser.subtract_energy(1)
-				Manageruser.save_global()
-				if new_item is ItemGenerator or new_item is LimitedGenerator:
-					new_item.initialize_runtime()
-				return new_item
-
-		# Caso normal: generador o LimitedGenerator con usos restantes
-		Manageruser.subtract_energy(1)
-		Manageruser.save_global()
-		item = new_item
-
-	# inicialización SIEMPRE que sea un tipo de generator
-	if item is ItemGenerator or item is LimitedGenerator:
+	# si es generador
+	if _is_generator_item(item):
 		item.initialize_runtime()
 
-	return item
-	
-'''Mpetodo que busca el indice para colocar el item'''
-func _resolve_slot(slot: Slot, is_generated: bool, item: ItemBase) -> int:
+	_commit([slot_index])
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/floraphonic-multi-pop-2-188167.ogg"))
+
+	return {
+		"ok": true,
+		"slot_index": slot_index,
+		"item_id": String(item.get_item_id())
+	}
+
+
+func _can_generate(
+	item: ItemBase,
+	slot: Slot,
+	require_selection: bool = true
+) -> bool:
+	if not _is_generator_item(item):
+		return false
+
 	if slot == null:
-		return gridItems.get_empty_index()
+		return false
 
-	# Caso: ítem generado por LimitedGenerator en su último uso
-	if is_generated and item is LimitedGenerator and not item.can_generate():
-		return slot.get_index()
+	# Un generador ubicado en un slot con bloqueo parcial
+	# o completo no puede producir ítems.
+	if _is_generator_slot_blocked(slot):
+		return false
 
-	# Caso general: ítem generado por cualquier generador
-	if is_generated:
-		return gridItems.get_empty_index()
+	if require_selection:
+		if selected_slot == null or selected_slot != slot:
+			return false
 
-	# Caso normal: mantener índice si está libre
-	var idx = slot.get_index()
-	return idx if gridItems.get_item_by_index(idx) == null else -1
+	if not item.can_generate():
+		return false
+
+	if gridItems.is_full():
+		return false
+
+	return true
+
+# La eliminación y la inserción se realizan una sola vez.
+func _generate_from_generator(
+	generator: ItemBase,
+	generator_slot_node: Slot,
+	bloqueo: bool,
+	record_action: bool
+) -> Dictionary:
+	if generator_slot_node == null:
+		return {
+			"ok": false,
+			"error": "El slot del generador es nulo"
+		}
+
+	if _is_generator_slot_blocked(generator_slot_node):
+		return {
+			"ok": false,
+			"type": "blocked",
+			"error": "El generador se encuentra en un slot bloqueado"
+		}
+
+	if not _can_generate(generator, generator_slot_node, true):
+		return {
+			"ok": false,
+			"error": "El generador no puede generar en este momento"
+		}
+
+	var generator_slot := generator_slot_node.get_index()
+	var generator_item_id := String(generator.get_item_id())
+
+	# Solo se ejecuta después de validar el bloqueo.
+	var generated_item: ItemBase = generator.generate_item()
+
+	if generated_item == null:
+		return {
+			"ok": false,
+			"error": "El generador devolvió null"
+		}
+
+	var replaced_generator: bool = (
+		generator is LimitedGenerator
+		and not generator.can_generate()
+	)
+
+	var target_slot := generator_slot
+
+	if not replaced_generator:
+		target_slot = gridItems.get_empty_index()
+
+	if target_slot < 0:
+		return {
+			"ok": false,
+			"error": "No existe un slot destino"
+		}
+
+	if replaced_generator:
+		gridItems.delete_item(generator_slot)
+
+	if not gridItems.add_item(generated_item, target_slot):
+		if replaced_generator:
+			gridItems.add_item(generator, generator_slot)
+
+		return {
+			"ok": false,
+			"error": "No se pudo insertar el ítem generado"
+		}
+
+	generated_item.set_item_bloqueado(bloqueo)
+	_consume_generator_energy()
+
+	if _is_generator_item(generated_item):
+		generated_item.initialize_runtime()
+
+	_commit([target_slot])
+
+	if record_action:
+		ManagerBenchmark.record_generator_action(
+			generator_slot,
+			generator_item_id,
+			String(generated_item.get_item_id()),
+			target_slot,
+			replaced_generator
+		)
+
+	ManagerAudio.play_sfx(
+		preload(
+			"res://assets/sound/sfx/floraphonic-multi-pop-2-188167.ogg"
+		)
+	)
+
+	return {
+		"ok": true,
+		"generator_slot": generator_slot,
+		"generator_item_id": generator_item_id,
+		"generated_item_id": String(generated_item.get_item_id()),
+		"target_slot": target_slot,
+		"replaced_generator": replaced_generator
+	}
+
+
+func _consume_generator_energy() -> void:
+	Manageruser.subtract_energy(1)
+
+	# No persiste energía ni estado global de las pruebas.
+	if not ManagerBenchmark.should_skip_game_save():
+		Manageruser.save_global()
+
+
+func _is_generator_item(item: ItemBase) -> bool:
+	if item == null:
+		return false
+	return item.is_item_generator() or item is LimitedGenerator
 
 	
 '''Método que recibe un click de un item, la información del item se envia a UIBarInfoItem'''	
@@ -385,12 +530,9 @@ func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:
 			Manageruser.add_energy(item.precio, true)
 			ManagerAudio.play_sfx(preload("res://assets/sound/sfx/latent-rick-achievement-badge-pop-sound-2-547865.ogg"))
 			Manageruser.save_global()
+			
+			# eliminar ítem y limpiar selección
 			delete_item_to_grid(item.slot_index)
-
-			# limpiar selección porque el ítem se consumió
-			slot.set_selected(false)
-			selected_slot = null
-			emit_signal("item_selected", null, null)
 			return
 
 	else:
@@ -408,6 +550,17 @@ func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:
 	else:
 		emit_signal("item_selected", null, null)
 
+	
+func _clear_selection_if_matches(slot_index: int) -> void:
+	if selected_slot == null:
+		return
+
+	if selected_slot != slots[slot_index]:
+		return
+
+	selected_slot.set_selected(false)
+	selected_slot = null
+	item_selected.emit(null, null)
 		
 func _show_grid_full_message():
 	label_aviso.text = "¡La grilla está llena!"
@@ -426,4 +579,181 @@ func _show_grid_full_message():
 	tween.tween_property(label_aviso, "position:y", 180, 0.6)
 	tween.finished.connect(func():
 		label_aviso.visible = false
+	)
+
+# ================================================================
+# MÉTODOS UTILIZADOS POR ManagerBenchmark DURANTE EL REPLAY
+# ================================================================
+func benchmark_replay_drag(
+	from_slot_index: int,
+	to_slot_index: int,
+	duration_ms: int
+) -> Dictionary:
+	if (
+		from_slot_index < 0
+		or from_slot_index >= slots.size()
+		or to_slot_index < 0
+		or to_slot_index >= slots.size()
+	):
+		return {"ok": false, "error": "Índice de slot fuera de rango"}
+
+	var from_slot: Slot = slots[from_slot_index]
+	var to_slot: Slot = slots[to_slot_index]
+
+	if from_slot.is_slot_empty():
+		return {"ok": false, "error": "El slot de origen está vacío"}
+
+	# Simula el tiempo que duró el arrastre original.
+	await get_tree().create_timer(
+		float(max(duration_ms, 1)) / 1000.0,
+		true,
+		false,
+		true
+	).timeout
+
+	var result := await _on_item_drop(from_slot, to_slot, duration_ms)
+	var result_type := String(result.get("type", "none"))
+
+	if result_type not in ["move", "fusion", "swap"]:
+		return {
+			"ok": false,
+			"error": "El drop produjo una acción no reproducible: %s" % result_type,
+			"result_type": result_type
+		}
+
+	return {"ok": true, "result_type": result_type}
+
+
+func benchmark_replay_generate(action: Dictionary) -> Dictionary:
+	var generator_slot := int(action.get("generator_slot", -1))
+	var target_slot := int(action.get("target_slot", -1))
+	var expected_generator_id := String(action.get("generator_item_id", ""))
+	var expected_generated_id := String(action.get("generated_item_id", ""))
+	var expected_replacement := bool(action.get("replaced_generator", false))
+
+	if (
+		generator_slot < 0
+		or generator_slot >= slots.size()
+		or target_slot < 0
+		or target_slot >= slots.size()
+	):
+		return {"ok": false, "error": "Índice de generación fuera de rango"}
+
+	var generator: ItemBase = gridItems.get_item_by_index(generator_slot)
+	if generator == null:
+		return {"ok": false, "error": "No existe generador en el slot esperado"}
+	if String(generator.get_item_id()) != expected_generator_id:
+		return {"ok": false, "error": "El ID del generador no coincide"}
+	if not _is_generator_item(generator):
+		return {"ok": false, "error": "El ítem esperado no es generador"}
+	if not generator.can_generate():
+		return {"ok": false, "error": "El generador todavía no puede generar"}
+
+	if (
+		not expected_replacement
+		and gridItems.get_item_by_index(target_slot) != null
+	):
+		return {"ok": false, "error": "El slot destino grabado ya está ocupado"}
+
+	# Mantiene usos, cooldowns y estado interno. El resultado se descarta.
+	var discarded_random_item: ItemBase = generator.generate_item()
+	if discarded_random_item == null:
+		return {
+			"ok": false,
+			"error": "El generador real devolvió null durante replay"
+		}
+
+	var actual_replacement :bool= (
+		generator is LimitedGenerator
+		and not generator.can_generate()
+	)
+
+	if actual_replacement != expected_replacement:
+		return {
+			"ok": false,
+			"error": "El estado de usos del LimitedGenerator no coincide con la grabación"
+		}
+
+	# Fuerza exactamente el resultado guardado en el JSON.
+	var forced_item := _create_benchmark_item(expected_generated_id)
+	if forced_item == null:
+		return {
+			"ok": false,
+			"error": "No se pudo crear el ítem grabado: %s" % expected_generated_id
+		}
+
+	if expected_replacement:
+		if target_slot != generator_slot:
+			return {
+				"ok": false,
+				"error": "El reemplazo debe ocurrir en el slot del generador"
+			}
+		gridItems.delete_item(generator_slot)
+
+	if not gridItems.add_item(forced_item, target_slot):
+		return {"ok": false, "error": "No se pudo insertar el ítem forzado"}
+
+	forced_item.set_item_bloqueado(false)
+	_consume_generator_energy()
+
+	if _is_generator_item(forced_item):
+		forced_item.initialize_runtime()
+
+	_commit([target_slot])
+
+	ManagerAudio.play_sfx(
+		preload(
+			"res://assets/sound/sfx/floraphonic-multi-pop-2-188167.ogg"
+		)
+	)
+
+	return {
+		"ok": true,
+		"generated_item_id": String(forced_item.get_item_id()),
+		"target_slot": target_slot,
+		"replaced_generator": expected_replacement
+	}
+
+
+func _create_benchmark_item(item_id: String) -> ItemBase:
+	var configured_item = ManagerGrids.get_item_from_config(item_id)
+	if configured_item == null:
+		return null
+
+	# Evita reutilizar el mismo Resource entre iteraciones.
+	if configured_item is Resource:
+		var duplicated = configured_item.duplicate(true)
+		if duplicated is ItemBase:
+			return duplicated
+
+	if configured_item is ItemBase:
+		return configured_item
+
+	return null
+
+
+'''Método para reiniciar la grilla visual'''
+func reset_for_benchmark() -> void:
+	selected_slot = null
+
+	for slot in slots:
+		slot.dragging = false
+		slot.is_click = true
+
+		slot.icono_item.z_index = 0
+		slot.set_selected(false)
+
+		if slot.ready_generator_tween:
+			slot.ready_generator_tween.kill()
+			slot.ready_generator_tween = null
+
+	sync_ui()
+
+func _is_generator_slot_blocked(slot: Slot) -> bool:
+	if slot == null:
+		return true
+
+	return (
+		slot.get_slot_bloqueo() != null
+		or slot.get_slot_bloqueo_completo() != null
 	)

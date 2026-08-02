@@ -38,10 +38,15 @@ func _update_modal(scene_info: Dictionary):
 	
 	var save : SaveStory = Managernarrative.save_story_data
 	var world : WorldConfig = ManagerConfig.world_config
-	var reward_item : RewardConfigItem = world.reward_config.get_reward(
-		scene_info["chapter_number"], 
-		scene_info["scene_number"]
-		)
+	var reward_item = null
+	
+	if scene_info.has("chapter_number") and scene_info.has("scene_number"):
+		reward_item = world.reward_config.get_reward(
+			scene_info["chapter_number"],
+			scene_info["scene_number"]
+			)
+	else:
+		print("scene_info no contiene chapter_number o scene_number")
 		
 	if reward_item == null:
 		var payload := {
@@ -49,8 +54,8 @@ func _update_modal(scene_info: Dictionary):
 			"exp": 0,
 			"coins_required": 0,
 			"rewards_id": [],
-			"story_id": int(scene_info["story_id"]),
-			"scene_id": int(scene_info["scene_id"]),
+			"story_id": -1,
+			"scene_id": -1,
 			"end_story": true   # flag especial
 		}
 		emit_signal("update_modal", payload)

@@ -3,12 +3,20 @@ extends Node
 
 signal order_created(data: OrderData)
 
-var list_order : Array[OrderData] = []
-const MAX_ORDERS = 6
-const REFILL_THRESHOLD = 1
+var list_order: Array[OrderData] = []
 
-'''Rango de niveles de tareas'''
-const MAX_HARD_ORDERS = 1
+const MAX_ORDERS := 6
+
+# Se conserva por compatibilidad con otros scripts que pudieran consultarlo.
+const REFILL_THRESHOLD := 1
+
+# Máximo de órdenes difíciles simultáneas.
+const MAX_HARD_ORDERS := 1
+
+# Evitan ciclos infinitos cuando no existen suficientes combinaciones.
+const MAX_CREATE_ATTEMPTS := 30
+const MAX_REFILL_ATTEMPTS := 12
+
 
 enum OrderDifficulty {
 	EASY,
@@ -17,189 +25,549 @@ enum OrderDifficulty {
 }
 
 
+# ============================================================
+# CREACIÓN DE ÓRDENES
+# ============================================================
+
 func create_order(_tipo) -> void:
 	if ManagerConfig.world_config == null:
-		push_error("World config no cargado")
+		push_error("World config no cargado.")
 		return
 
 	if list_order.size() >= MAX_ORDERS:
 		return
 
-	var possible_items : Array[ItemBase] = ManagerGrids.get_item_order(_tipo)
+	var raw_items: Array = ManagerGrids.get_item_order(_tipo)
+	var possible_items := _get_valid_unique_items(raw_items)
+
 	if possible_items.is_empty():
-		push_warning("No hay ítems disponibles para crear una orden.")
+		push_warning(
+			"No hay ítems válidos de nivel 3 o superior para crear una orden."
+		)
 		return
 
-	var difficulty := get_random_difficulty()
-	var candidates := get_candidates(possible_items, difficulty)
+	# Se realizan varios intentos para encontrar una combinación
+	# que todavía no se encuentre activa.
+	for attempt in range(MAX_CREATE_ATTEMPTS):
+		var difficulty := _get_available_random_difficulty(
+			possible_items
+		)
 
-	# Si no hay candidatos para esa dificultad se usan todos los disponibles.
-	if candidates.is_empty():
-		candidates = possible_items.duplicate()
-		
-	candidates.shuffle()
-	
-	# Más ítems en fácil, menos en difícil.
-	var num_items := 1
+		if difficulty < 0:
+			push_warning(
+				"No existen categorías de dificultad disponibles."
+			)
+			return
+
+		var candidates := get_candidates(
+			possible_items,
+			difficulty
+		)
+
+		if candidates.is_empty():
+			continue
+
+		candidates.shuffle()
+
+		var num_items := _get_order_item_count(
+			difficulty,
+			candidates.size()
+		)
+
+		if num_items <= 0:
+			continue
+
+		var selected_ids: Array[String] = []
+		var total_price := 0
+
+		for index in range(num_items):
+			var item_data: ItemBase = candidates[index]
+			var item_id := String(item_data.get_item_id())
+
+			# Los candidatos ya son únicos, pero se mantiene
+			# esta validación defensiva.
+			if selected_ids.has(item_id):
+				continue
+
+			selected_ids.append(item_id)
+			total_price += int(item_data.get_item_precio())
+
+		if selected_ids.is_empty():
+			continue
+
+		if is_duplicate_order(selected_ids):
+			continue
+
+		var new_order := OrderData.new()
+
+		new_order.items_required = selected_ids
+		new_order.difficulty = difficulty
+		new_order.reward_coins = _calculate_reward(
+			total_price,
+			difficulty
+		)
+
+		_assign_random_character(new_order)
+
+		list_order.append(new_order)
+		order_created.emit(new_order)
+		return
+
+	push_warning(
+		"No fue posible crear una orden diferente después de %d intentos."
+		% MAX_CREATE_ATTEMPTS
+	)
+
+
+# ============================================================
+# DUPLICADOS
+# ============================================================
+
+func is_duplicate_order(selected_ids: Array[String]) -> bool:
+	var normalized_selected := _normalize_order_ids(
+		selected_ids
+	)
+
+	for order in list_order:
+		if order == null:
+			continue
+
+		var normalized_existing := _normalize_order_ids(
+			order.items_required
+		)
+
+		if normalized_existing == normalized_selected:
+			return true
+
+	return false
+
+
+func _normalize_order_ids(ids: Array[String]) -> Array[String]:
+	var normalized: Array[String] = []
+
+	for item_id in ids:
+		normalized.append(String(item_id))
+
+	# De esta forma:
+	# ["item_a", "item_b"] y ["item_b", "item_a"]
+	# se consideran la misma orden.
+	normalized.sort()
+
+	return normalized
+
+
+# ============================================================
+# DIFICULTAD
+# ============================================================
+
+func count_hard_orders() -> int:
+	var count := 0
+
+	for order in list_order:
+		if (
+			order != null
+			and order.difficulty == OrderDifficulty.HARD
+		):
+			count += 1
+
+	return count
+
+
+# Se conserva el método público anterior.
+# Puede utilizarse desde otros scripts sin pasar parámetros.
+func get_random_difficulty() -> int:
+	var available: Array[int] = [
+		OrderDifficulty.EASY,
+		OrderDifficulty.MEDIUM
+	]
+
+	if count_hard_orders() < MAX_HARD_ORDERS:
+		available.append(OrderDifficulty.HARD)
+
+	return _pick_weighted_difficulty(available)
+
+
+func _get_available_random_difficulty(
+	items: Array[ItemBase]
+) -> int:
+	var available: Array[int] = []
+
+	if not get_candidates(
+		items,
+		OrderDifficulty.EASY
+	).is_empty():
+		available.append(OrderDifficulty.EASY)
+
+	if not get_candidates(
+		items,
+		OrderDifficulty.MEDIUM
+	).is_empty():
+		available.append(OrderDifficulty.MEDIUM)
+
+	# La dificultad difícil solamente se incluye cuando todavía
+	# no existe otra orden difícil activa.
+	if (
+		count_hard_orders() < MAX_HARD_ORDERS
+		and not get_candidates(
+			items,
+			OrderDifficulty.HARD
+		).is_empty()
+	):
+		available.append(OrderDifficulty.HARD)
+
+	if available.is_empty():
+		return -1
+
+	return _pick_weighted_difficulty(available)
+
+
+func _pick_weighted_difficulty(
+	available: Array[int]
+) -> int:
+	if available.is_empty():
+		return -1
+
+	if available.size() == 1:
+		return available[0]
+
+	var total_weight := 0.0
+
+	for difficulty in available:
+		total_weight += _get_difficulty_weight(difficulty)
+
+	var roll := randf() * total_weight
+	var accumulated := 0.0
+
+	for difficulty in available:
+		accumulated += _get_difficulty_weight(difficulty)
+
+		if roll <= accumulated:
+			return difficulty
+
+	return available.back()
+
+
+func _get_difficulty_weight(difficulty: int) -> float:
 	match difficulty:
 		OrderDifficulty.EASY:
-			num_items = min(randi_range(2, 3), candidates.size())
-			
+			return 0.70
+
 		OrderDifficulty.MEDIUM:
-			num_items = min(randi_range(1, 2), candidates.size())
+			return 0.25
 
 		OrderDifficulty.HARD:
-			num_items = 1
+			return 0.05
 
-	var selected_ids : Array[String] = []
-	var total_price := 0
+	return 0.0
 
-	for i in range(num_items):
-		var item_data : ItemBase = candidates[i]
-		selected_ids.append(item_data.get_item_id())
-		total_price += item_data.get_item_precio()
 
-	# Bonus de recompensa por dificultad
+# ============================================================
+# CANDIDATOS E ÍTEMS
+# ============================================================
+
+func get_candidates(
+	items: Array[ItemBase],
+	difficulty: int
+) -> Array[ItemBase]:
+	var result: Array[ItemBase] = []
+
+	for item in items:
+		if item == null:
+			continue
+
+		# Las órdenes no solicitan ítems de nivel 1 o 2.
+		if item.nivel < 3:
+			continue
+
+		match difficulty:
+			OrderDifficulty.EASY:
+				if item.precio <= 11:
+					result.append(item)
+
+			OrderDifficulty.MEDIUM:
+				if item.precio > 11 and item.precio <= 29:
+					result.append(item)
+
+			OrderDifficulty.HARD:
+				if item.precio > 29:
+					result.append(item)
+
+	return result
+
+
+func _get_valid_unique_items(raw_items: Array) -> Array[ItemBase]:
+	var result: Array[ItemBase] = []
+	var registered_ids: Dictionary = {}
+
+	for value in raw_items:
+		if not value is ItemBase:
+			continue
+
+		var item: ItemBase = value
+
+		if item.nivel < 3:
+			continue
+
+		var item_id := String(item.get_item_id())
+
+		if item_id.is_empty():
+			continue
+
+		if registered_ids.has(item_id):
+			continue
+
+		registered_ids[item_id] = true
+		result.append(item)
+
+	return result
+
+
+func _get_order_item_count(
+	difficulty: int,
+	candidate_count: int
+) -> int:
+	if candidate_count <= 0:
+		return 0
+
+	var requested_items := 1
+
 	match difficulty:
 		OrderDifficulty.EASY:
-			total_price *= 1.0
+			# Las órdenes fáciles pueden contener entre uno
+			# y tres ítems de menor nivel.
+			requested_items = randi_range(1, 3)
+
 		OrderDifficulty.MEDIUM:
-			total_price *= 1.15
+			requested_items = randi_range(1, 2)
+
 		OrderDifficulty.HARD:
-			total_price *= 1.30
+			# Se solicita un solo ítem porque su nivel y precio
+			# ya representan una dificultad mayor.
+			requested_items = 1
 
-	var new_order := OrderData.new()
-
-	new_order.items_required = selected_ids
-	new_order.reward_coins = roundi(total_price)
-
-	# Se guarda la dificultad
-	new_order.set_meta("difficulty", difficulty)
-
-	if not ManagerConfig.world_config.list_characters.is_empty():
-		var random_character : CharacterData = \
-			ManagerConfig.world_config.list_characters.pick_random()
-			
-		#if random_character.portrait == null:
-		#	push_error("El retrato no se cargó para: " + random_character.name)
-		#else:
-		#	print("Hay retrato de: ", random_character.name)
+	return mini(requested_items, candidate_count)
 
 
-		new_order.customer_texture = random_character.portrait
-		new_order.customer_id = random_character.character_id
+func _calculate_reward(
+	total_price: int,
+	difficulty: int
+) -> int:
+	var multiplier := 1.0
 
-	else:
-		new_order.customer_texture = null
-		new_order.customer_id = ""
+	match difficulty:
+		OrderDifficulty.EASY:
+			multiplier = 1.0
 
-	list_order.append(new_order)
-	emit_signal("order_created", new_order)
+		OrderDifficulty.MEDIUM:
+			multiplier = 1.15
+
+		OrderDifficulty.HARD:
+			multiplier = 1.30
+
+	return roundi(float(total_price) * multiplier)
+
+
+func _assign_random_character(order: OrderData) -> void:
+	order.customer_texture = null
+	order.customer_id = ""
+
+	if ManagerConfig.world_config == null:
+		return
+
+	if ManagerConfig.world_config.list_characters.is_empty():
+		return
+
+	var random_character: CharacterData = (
+		ManagerConfig.world_config
+		.list_characters
+		.pick_random()
+	)
+
+	if random_character == null:
+		return
+
+	order.customer_texture = random_character.portrait
+	order.customer_id = random_character.character_id
+
+
+# ============================================================
+# FINALIZACIÓN Y REPOSICIÓN
+# ============================================================
 
 func remove_order(order: OrderData) -> void:
+	if order == null:
+		return
+
 	list_order.erase(order)
+
 
 func reset() -> void:
 	list_order.clear()
 
+
 func complete_order(order: OrderData) -> void:
-	#  Dar la recompensa
-	if Manageruser:
+	if order == null:
+		return
+
+	# Evita recompensar dos veces una orden ya eliminada.
+	if not list_order.has(order):
+		push_warning(
+			"Se intentó completar una orden que ya no está activa."
+		)
+		return
+
+	if Manageruser != null:
 		Manageruser.add_coin(order.reward_coins)
+
 	remove_order(order)
-	if list_order.size() <= REFILL_THRESHOLD:
-		refill_orders()
-	ManagerGrids.save_game() # guardar estado de grilla
-	Manageruser.save_global() # guardar monedas ganadas
-	
-func refill_orders() -> void:
-	var attempts := 0
-	var max_attempts := MAX_ORDERS * 3
-	while list_order.size() < MAX_ORDERS and attempts < max_attempts:
-		var before = list_order.size()
-		create_order(ManagerGrids.GridType.MAIN)
-		# Si no se creó nada, contar intento
-		if list_order.size() == before:
-			attempts += 1
-		else:
-			attempts = 0
+
+	# La reposición se administra solamente desde este manager.
+	# Se intenta recuperar el máximo de órdenes activas.
+	refill_orders(false)
+
 	ManagerGrids.save_game()
-	
+
+	if Manageruser != null:
+		Manageruser.save_global()
+
+
+func refill_orders(save_after: bool = true) -> void:
+	var failed_attempts := 0
+
+	while (
+		list_order.size() < MAX_ORDERS
+		and failed_attempts < MAX_REFILL_ATTEMPTS
+	):
+		var previous_size := list_order.size()
+
+		create_order(ManagerGrids.GridType.MAIN)
+
+		if list_order.size() == previous_size:
+			failed_attempts += 1
+		else:
+			failed_attempts = 0
+
+	if (
+		list_order.size() < MAX_ORDERS
+		and failed_attempts >= MAX_REFILL_ATTEMPTS
+	):
+		push_warning(
+			"No existen suficientes combinaciones diferentes "
+			+ "para completar las %d órdenes."
+			% MAX_ORDERS
+		)
+
+	if save_after:
+		ManagerGrids.save_game()
+
+
+# ============================================================
+# GUARDADO Y CARGA
+# ============================================================
+
 func serialize() -> Array:
-	var data : Array = []
+	var data: Array = []
+
 	for order in list_order:
-		var dict = {
+		if order == null:
+			continue
+
+		var order_dict := {
 			"items_required": order.items_required,
 			"reward_coins": order.reward_coins,
 			"customer_id": order.customer_id,
 			"difficulty": order.difficulty
 		}
-		data.append(dict)
+
+		data.append(order_dict)
+
 	return data
+
 
 func deserialize(data: Array) -> void:
 	list_order.clear()
-	for dict in data:
-		var new_order = OrderData.new()
-		new_order.items_required = dict.get("items_required", [])
-		new_order.reward_coins = dict.get("reward_coins", 0)
-		new_order.difficulty = dict.get("difficulty", OrderDifficulty.EASY)
-		
-		# obtener el personaje
-		var id = dict.get("customer_id", null)
-		if id != "":
-			var character = ManagerConfig.world_config.get_character_by_id(id)
-			if character != null:
-				new_order.customer_texture = character.portrait
-				new_order.customer_id = id
-			else:
-				new_order.customer_texture = null
-				new_order.customer_id = ""
 
-		list_order.append(new_order)
+	for entry in data:
+		if list_order.size() >= MAX_ORDERS:
+			break
 
+		if not (entry is Dictionary):
+			continue
 
-'''Funciones auxiliares para generar lista de items'''
+		var order_dict: Dictionary = entry
+		var required_items: Array[String] = []
 
-'''Método que cuenta la cantidad de ordendes dificiles de la lista'''
-func count_hard_orders() -> int:
-	var count := 0
-	for order in list_order:
-		if order.has_meta("difficulty"):
-			if order.get_meta("difficulty") == OrderDifficulty.HARD:
-				count += 1
-	return count
+		for raw_id in order_dict.get("items_required", []):
+			if required_items.size() >= 3:
+				break
 
-'''Método que elige la dificultad según valor aleatorio'''
-func get_random_difficulty() -> int:
-	var hard_orders := count_hard_orders()
-	# Si ya hay un pedido difícil activo no se genera otro.
-	if hard_orders >= MAX_HARD_ORDERS:
-		var roll = randf()
-		if roll < 0.75:
-			return OrderDifficulty.EASY
-		return OrderDifficulty.MEDIUM
-	# Distribución normal
-	var roll = randf()
-	if roll < 0.70:
-		return OrderDifficulty.EASY
-	elif roll < 0.95:
-		return OrderDifficulty.MEDIUM
-	return OrderDifficulty.HARD
+			var item_id := String(raw_id)
 
-'''Método que consigue los candidatos de la tarea según la lista de items,
-Esto se hace según el precio'''
-func get_candidates(items:Array[ItemBase],difficulty:int) -> Array[ItemBase]:
-	var result:Array[ItemBase] = []
-	for item in items:
+			if item_id.is_empty():
+				continue
+
+			# Evita repetir un mismo identificador dentro de
+			# una orden cargada.
+			if required_items.has(item_id):
+				continue
+
+			required_items.append(item_id)
+
+		if required_items.is_empty():
+			continue
+
+		# También evita cargar órdenes repetidas de partidas antiguas.
+		if is_duplicate_order(required_items):
+			continue
+
+		var difficulty := int(
+			order_dict.get(
+				"difficulty",
+				OrderDifficulty.EASY
+			)
+		)
+
 		match difficulty:
 			OrderDifficulty.EASY:
-				if item.precio <= 11: # hasta nivel 5
-					result.append(item)
+				pass
+
 			OrderDifficulty.MEDIUM:
-				if item.precio > 11 and item.precio <= 36: # entre 6 y 8
-					result.append(item)
+				pass
+
 			OrderDifficulty.HARD:
-				if item.precio > 36: # más de 8
-					result.append(item)
-	return result
+				# Si una partida antigua contiene varias órdenes
+				# difíciles, las adicionales pasan a dificultad media.
+				if count_hard_orders() >= MAX_HARD_ORDERS:
+					difficulty = OrderDifficulty.MEDIUM
+
+			_:
+				difficulty = OrderDifficulty.EASY
+
+		var new_order := OrderData.new()
+
+		new_order.items_required = required_items
+		new_order.reward_coins = int(
+			order_dict.get("reward_coins", 0)
+		)
+		new_order.difficulty = difficulty
+		new_order.customer_texture = null
+		new_order.customer_id = ""
+
+		var customer_id := String(
+			order_dict.get("customer_id", "")
+		)
+
+		if (
+			not customer_id.is_empty()
+			and ManagerConfig.world_config != null
+		):
+			var character = (
+				ManagerConfig.world_config
+				.get_character_by_id(customer_id)
+			)
+
+			if character != null:
+				new_order.customer_texture = character.portrait
+				new_order.customer_id = customer_id
+
+		list_order.append(new_order)

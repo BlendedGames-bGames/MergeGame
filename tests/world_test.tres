@@ -1,0 +1,149 @@
+[gd_resource type="Resource" script_class="WorldConfig" load_steps=23 format=3 uid="uid://b6181pnve6cf1"]
+
+[ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://items/ItemBase.gd" id="1_6mwh1"]
+[ext_resource type="Script" uid="uid://c5msf3pcm12ru" path="res://core/Fusion/FusionItem.gd" id="1_gpc5x"]
+[ext_resource type="Script" uid="uid://dtbhwvt0gwqox" path="res://resource/CharacterData.gd" id="2_7qksu"]
+[ext_resource type="Script" uid="uid://b406whs00a580" path="res://items/generators/GeneratorProb.gd" id="2_bngum"]
+[ext_resource type="Script" uid="uid://qdj4rkdhgmqj" path="res://core/World/WorldConfig.gd" id="3_bngum"]
+[ext_resource type="Script" uid="uid://c47selptss5pr" path="res://items/generators/ItemGenerator.gd" id="3_ie3ih"]
+[ext_resource type="Script" uid="uid://buvflakvlvfn4" path="res://core/Fusion/FusionConfig.gd" id="3_ierio"]
+[ext_resource type="Script" uid="uid://dpjfhqpjc3pst" path="res://resource/grid/GridSlotConfig.gd" id="4_q2ip3"]
+[ext_resource type="Script" uid="uid://bfp8a5ngpgua8" path="res://resource/grid/GridConfig.gd" id="5_kqevs"]
+
+[sub_resource type="Resource" id="Resource_w1vth"]
+script = ExtResource("1_6mwh1")
+nombre = "item_b"
+tipo = "item"
+nivel = 2
+descripcion = ""
+is_fusion = true
+precio = 0.0
+bloqueado = false
+bloqueado_completo = false
+item_id = ""
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"
+
+[sub_resource type="Resource" id="Resource_ddkvo"]
+script = ExtResource("1_gpc5x")
+combination = "item_a+item_a"
+result = SubResource("Resource_w1vth")
+metadata/_custom_type_script = "uid://c5msf3pcm12ru"
+
+[sub_resource type="Resource" id="Resource_ierio"]
+script = ExtResource("1_6mwh1")
+nombre = "item_c"
+tipo = "item"
+nivel = 3
+descripcion = ""
+is_fusion = false
+precio = 0.0
+bloqueado = false
+bloqueado_completo = false
+item_id = ""
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"
+
+[sub_resource type="Resource" id="Resource_q2ip3"]
+script = ExtResource("1_gpc5x")
+combination = "item_b+item_b"
+result = SubResource("Resource_ierio")
+metadata/_custom_type_script = "uid://c5msf3pcm12ru"
+
+[sub_resource type="Resource" id="Resource_uj2n4"]
+script = ExtResource("3_ierio")
+fusion_items = Array[ExtResource("1_gpc5x")]([SubResource("Resource_ddkvo"), SubResource("Resource_q2ip3")])
+metadata/_custom_type_script = "uid://buvflakvlvfn4"
+
+[sub_resource type="Resource" id="Resource_vb8e3"]
+script = ExtResource("5_kqevs")
+grid_config = Array[ExtResource("4_q2ip3")]([])
+metadata/_custom_type_script = "uid://bfp8a5ngpgua8"
+
+[sub_resource type="Resource" id="Resource_nrjm4"]
+script = ExtResource("5_kqevs")
+grid_config = Array[ExtResource("4_q2ip3")]([])
+metadata/_custom_type_script = "uid://bfp8a5ngpgua8"
+
+[sub_resource type="Resource" id="Resource_6mwh1"]
+script = ExtResource("1_6mwh1")
+nombre = "item_a"
+tipo = "item"
+nivel = 1
+descripcion = ""
+is_fusion = true
+precio = 0.0
+bloqueado = false
+bloqueado_completo = false
+item_id = "item_a"
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"
+
+[sub_resource type="Resource" id="Resource_7qksu"]
+script = ExtResource("1_6mwh1")
+nombre = "item_b"
+tipo = "item"
+nivel = 2
+descripcion = ""
+is_fusion = true
+precio = 0.0
+bloqueado = false
+bloqueado_completo = false
+item_id = "item_b"
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"
+
+[sub_resource type="Resource" id="Resource_bngum"]
+script = ExtResource("1_6mwh1")
+nombre = "item_c"
+tipo = "item"
+nivel = 3
+descripcion = ""
+is_fusion = false
+precio = 0.0
+bloqueado = false
+bloqueado_completo = false
+item_id = "item_c"
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"
+
+[sub_resource type="Resource" id="Resource_sm4k3"]
+script = ExtResource("2_bngum")
+id = "item_a"
+prob = 0.5
+metadata/_custom_type_script = "uid://b406whs00a580"
+
+[sub_resource type="Resource" id="Resource_w58sy"]
+script = ExtResource("2_bngum")
+id = "item_b"
+prob = 0.5
+metadata/_custom_type_script = "uid://b406whs00a580"
+
+[sub_resource type="Resource" id="Resource_gpc5x"]
+script = ExtResource("3_ie3ih")
+items = Array[ExtResource("2_bngum")]([SubResource("Resource_sm4k3"), SubResource("Resource_w58sy")])
+uses_max = 0
+cooldown_max = 0.0
+category_chain = []
+nombre = ""
+tipo = ""
+nivel = 0
+descripcion = ""
+is_fusion = false
+precio = 0.0
+bloqueado = false
+bloqueado_completo = false
+item_id = ""
+metadata/_custom_type_script = "uid://c47selptss5pr"
+
+[resource]
+script = ExtResource("3_bngum")
+item_db = Array[ExtResource("1_6mwh1")]([SubResource("Resource_6mwh1"), SubResource("Resource_7qksu"), SubResource("Resource_bngum"), SubResource("Resource_gpc5x")])
+grid_main_layout = SubResource("Resource_nrjm4")
+grid_inventory_layout = SubResource("Resource_vb8e3")
+fusion_config = SubResource("Resource_uj2n4")
+grid_main_ancho = 7
+grid_main_largo = 9
+grid_inventory_ancho = 5
+grid_inventory_largo = 4
+id_world = 1
+name_world = ""
+list_characters = Array[ExtResource("2_7qksu")]([])
+story_id = 1
+texture_main_world_name = ""
+metadata/_custom_type_script = "uid://qdj4rkdhgmqj"

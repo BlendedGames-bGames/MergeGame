@@ -4,33 +4,27 @@ class_name ContainerStore
 signal go_back
 signal item_redeemed() # para actualizar el icono si se canjea en board
 
-@export var main : LoggerLSG
+@export var main : StoreLSG
 
-@onready var button_goback : Button = $MarginContainer2/VBoxContainer/ButtonGoback
+@onready var button_goback : Button = %ButtonGoback
 @onready var vboxcontainer : VBoxContainer = %VBoxContainerOptionItem
-
-var api_auth: ApiAuth
-var api_core: ApiCore
 
 var current_item : String = ""# id del item
 
 func _ready() -> void:
-	print("Entra a container store")
+	#print("Entra a container store")
 	# traer la tienda de ese mundo
 	if not main.open_store.is_connected(_fill_store):
 		main.open_store.connect(_fill_store)
 	button_goback.pressed.connect(_go_back)
-	api_auth = ApiAuth.new()
-	api_core = ApiCore.new()
-	add_child(api_core)
-	add_child(api_auth)
-	api_core.preview_success.connect(_on_preview_success)
-	api_core.preview_failed.connect(_on_preview_failed)
-	api_core.redeem_success.connect(_on_redeem_success)
-	api_core.redeem_failed.connect(_on_redeem_failed)
+	
+	ManagerApi.api_core.preview_success.connect(_on_preview_success)
+	ManagerApi.api_core.preview_failed.connect(_on_preview_failed)
+	ManagerApi.api_core.redeem_success.connect(_on_redeem_success)
+	ManagerApi.api_core.redeem_failed.connect(_on_redeem_failed)
 	
 func _fill_store():
-	print("rellenar tienda")
+	#print("rellenar tienda")
 	
 	# limpiar antes de rellenar
 	for child in vboxcontainer.get_children():
@@ -70,7 +64,11 @@ func _fill_store():
 		var option = option_item_scene.instantiate()
 		var item_ref = ManagerConfig.world_config.get_item_by_id(s_item.id)
 		if item_ref:
-			option.text = item_ref.nombre + "\nDimensión: " + str(s_item.dimension_id) + "\nCosto: " + str(s_item.cost) \
+			var text_dimension = ""
+			if s_item.dimension_id == 2:
+				text_dimension = "FÍSICA"
+			
+			option.text = item_ref.nombre + "\nDimensión: " + text_dimension + "\nCosto: " + str(s_item.cost) \
 			+ "\nDescripción: " + item_ref.descripcion
 			if item_ref.icono:
 				option.icon = item_ref.icono
@@ -100,11 +98,9 @@ func _on_item_pressed(s_item):
 			"amount": s_item.cost
 		}
 	current_item = s_item.id	
-	api_core.preview(token, player_id, item_data)
+	ManagerApi.api_core.preview(token, player_id, item_data)
 	
 func _on_preview_success(data: Dictionary):
-	print(data)
-
 	if data.get("can_redeem", false):
 		var dialog = ConfirmationDialog.new()
 		dialog.dialog_text = "Puedes canjear este ítem.\n¿Desea canjear?"
@@ -129,7 +125,7 @@ func _on_preview_failed(error: String):
 
 func _redeem_item(data: Dictionary):
 	_show_toast("¡Canje exitoso! Revisa la grilla para recogerlo")
-	print("Canjeando ítem con id:", data["modifiable_mechanic_videogame_id"])
+	#print("Canjeando ítem con id:", data["modifiable_mechanic_videogame_id"])
 	var token = ManagerSession.get_token()
 	if token == "" or ManagerSession.user_data.is_empty():
 		return
@@ -152,26 +148,26 @@ func _redeem_item(data: Dictionary):
 			"metadata": {} # dejo vacio
 		}
 		
-	api_core.redeem(token, player_id, item_data)
+	ManagerApi.api_core.redeem(token, player_id, item_data)
 
 func _on_redeem_success(data: Dictionary):
-	print("Canjeando ítem:", current_item)
+	#print("Canjeando ítem:", current_item)
 	if current_item != "":
 		ManagerStack.add_item_stack(current_item)
-		ManagerGrids.save_game()
+		ManagerStack.save_stack_only()
 		emit_signal("item_redeemed")
 		current_item = ""
 
 		# enviar al logger la información de gasto
 		var spent_amount = data.get("redeemed_amount", 0)
-		ManagerLogger.total_points_spent += spent_amount
-		ManagerLogger.redemptions_count += 1
-		ManagerLogger.update_save_file()
+		
+		if  ManagerLogger.logger_activate:
+			ManagerLogger.log_points(0, spent_amount, 1)
 
 		# refrescar puntos
 		var token = ManagerSession.get_token()
 		var player_id = ManagerSession.user_data["id_players"]
-		api_core.get_points(token, player_id)
+		ManagerApi.api_core.get_points(token, player_id)
 
 func _on_redeem_failed(error: String):
 	_show_toast("Error al canjear: " + error)
@@ -181,20 +177,37 @@ func _go_back(): # regresar a profile
 	emit_signal("go_back")
 
 func _show_toast(message: String, duration: float = 2.0) -> void:
+	var container = PanelContainer.new()
+	container.anchor_left = 0.5
+	container.anchor_top = 0.9
+	container.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	container.grow_vertical = Control.GROW_DIRECTION_BOTH
+	container.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	add_child(container)
+
+	# Fondo negro semitransparente
+	var stylebox = StyleBoxFlat.new()
+	stylebox.bg_color = Color8(0, 0, 0, 106) # "0000006a"
+	stylebox.corner_radius_top_left = 8
+	stylebox.corner_radius_top_right = 8
+	stylebox.corner_radius_bottom_left = 8
+	stylebox.corner_radius_bottom_right = 8
+	container.add_theme_stylebox_override("panel", stylebox)
+
+	# Texto blanco
 	var toast = Label.new()
 	toast.text = message
 	toast.add_theme_font_size_override("font_size", 28)
+	toast.autowrap_mode = TextServer.AUTOWRAP_WORD
 	toast.modulate = Color(1,1,1,0) # empieza transparente
-	toast.anchor_left = 0.5
-	toast.anchor_top = 0.9
-	toast.grow_horizontal = Control.GROW_DIRECTION_BOTH
-	toast.grow_vertical = Control.GROW_DIRECTION_BOTH
 	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	add_child(toast)
+	toast.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	toast.add_theme_color_override("font_color", Color.WHITE)
+	container.add_child(toast)
 
 	# Animación de aparición y desaparición
 	var tween = create_tween()
 	tween.tween_property(toast, "modulate:a", 1.0, 0.3) # fade in
 	tween.tween_interval(duration)
 	tween.tween_property(toast, "modulate:a", 0.0, 0.5) # fade out
-	tween.finished.connect(func(): toast.queue_free())
+	tween.finished.connect(func(): container.queue_free())

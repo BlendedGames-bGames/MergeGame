@@ -3,6 +3,7 @@ class_name OrderCard
 
 signal order_completed(data: OrderData)
 signal open_modal_item(item : ItemBase)
+signal closed_modal_item()
 
 var current_data: OrderData
 
@@ -26,10 +27,12 @@ func _ready():
 
 func load_order(data: OrderData) -> void:
 	current_data = data
-	if current_data.customer_texture:
+	if current_data.customer_texture and character_portrait:
 		character_portrait.texture = current_data.customer_texture
 		character_id = current_data.customer_id
-	label_reward.text = str(current_data.reward_coins)
+		
+	if label_reward:
+		label_reward.text = str(current_data.reward_coins)
 	
 	# limpiar slots
 	for slot in slots:
@@ -59,18 +62,24 @@ func _fill_slot(index: int, item_id: String) -> void:
 
 func _open_modal_info_item(item_base : ItemBase):
 	emit_signal("open_modal_item", item_base)
+	
+func _closed_modal_info_item():
+	emit_signal("closed_modal_item")
 
 func check_availability() -> void:
 	if not current_data: return
 	# Llamamos a la función del ManagerGrids que creamos antes
 	var can_deliver = ManagerGrids.has_required_items(current_data.items_required)
 	# Feedback visual
-	btn_deliver.visible = can_deliver
-	btn_deliver.disabled = !can_deliver
+	if btn_deliver:
+		btn_deliver.visible = can_deliver
+		btn_deliver.disabled = !can_deliver
+
 	# Si no se puede entregar, se oscurece un poco la tarjeta
 	modulate = Color.WHITE if can_deliver else Color(0.7, 0.7, 0.7)
 
 func _on_deliver_pressed() -> void:
 	# Se emite la señal para que el ScrollView y el ManagerOrder procesen el pago y el borrado
 	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/u_vdwj1c20kz-coin-collision-sound-342335.ogg"))
+	_closed_modal_info_item()
 	emit_signal("order_completed", current_data)

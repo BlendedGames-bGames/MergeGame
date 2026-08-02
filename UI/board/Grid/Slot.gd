@@ -4,7 +4,7 @@ class_name Slot
 # Señales
 signal item_clicked(item: ItemBase, slot: Slot) # cuando se clickea un item
 signal item_to_grid(item: ItemBase)
-signal item_drop_attempt(from_slot: Slot, mouse_pos: Vector2)
+signal item_drop_attempt(from_slot: Slot, mouse_pos: Vector2, duration_ms: int)
 
 # Otras variables
 var slot_item : ItemBase; # item del slot
@@ -36,6 +36,8 @@ var icono_bloqueo_completo : Texture2D
 var tex_slot : Texture2D
 @onready var texture_slot : TextureRect = $TextureRectSlot
 
+var drag_started_ms := 0
+
 func _ready() -> void:
 	button.button_down.connect(_on_button_down)
 	button.button_up.connect(_on_button_up)
@@ -57,18 +59,17 @@ func _process(_delta):
 				target_pos,
 				0.35
 			)
-	if slot_item is ItemGenerator:
+	if slot_item is ItemGenerator or slot_item is LimitedGenerator:
 		if dragging:
 			cooldown_bar.visible = false
 			glow_overlay.visible = false
 			_stop_ready_animation()
-			
 		else:
 			update_cooldown_visual()
-			
 	else:
 		cooldown_bar.visible = false
 		cooldown_bar.value = 0.0
+
 		
 	if slot_item is ItemBase and not slot_item.get_item_is_fusion():
 		if dragging:
@@ -80,6 +81,8 @@ func _process(_delta):
 func _on_button_down() -> void:
 	if is_slot_empty() or get_slot_bloqueo() != null or get_slot_bloqueo_completo() != null:
 		return
+				
+	drag_started_ms = Time.get_ticks_msec()
 				
 	click_start_pos = get_global_mouse_position()
 	is_click = true
@@ -98,8 +101,9 @@ func _on_button_up() -> void:
 	
 	# Si realmente fue drag
 	if !is_click:
+		var duration_ms := int(Time.get_ticks_msec() - drag_started_ms)
 		# Se envia item a grid para que decida que hacer con el item
-		emit_signal("item_drop_attempt", self, get_global_mouse_position())
+		emit_signal("item_drop_attempt", self, get_global_mouse_position(), duration_ms)
 		_cancel_drop()
 		
 '''Método para cancelar un arrastre. Restaura la posición original del ícono'''
@@ -136,6 +140,13 @@ func update_cooldown_visual() -> void:
 			cooldown_bar.value = 0.0
 			if !dragging: # <-- condición extra
 				_start_ready_animation()
+	elif slot_item is LimitedGenerator:
+		# solo animación porque no ocupa progress bar
+		cooldown_bar.visible = false
+		cooldown_bar.value = 0.0
+		if !dragging:
+			_start_ready_animation()
+			
 	else:
 		cooldown_bar.visible = false
 		_stop_ready_animation()
@@ -146,18 +157,18 @@ func _start_ready_animation():
 		return # ya está corriendo
 	if bloqueo_item_completo.texture != null or bloqueo_item.texture != null:
 		return # no se puede ver mientras esta bloqueado
-	%GlowOverlay.visible = true
+	glow_overlay.visible = true
 	ready_generator_tween = create_tween()
 	ready_generator_tween.set_loops()
-	ready_generator_tween.tween_property(%GlowOverlay, "modulate:a", 0.8, 0.6) # aparece con transparencia suave
-	ready_generator_tween.tween_property(%GlowOverlay, "modulate:a", 0.5, 1.0) # mantiene brillo tenue más tiempo
-	ready_generator_tween.tween_property(%GlowOverlay, "modulate:a", 0.1, 1.2) # se desvanece lentamente sin desaparecer
+	ready_generator_tween.tween_property(glow_overlay, "modulate:a", 0.8, 0.6) # aparece con transparencia suave
+	ready_generator_tween.tween_property(glow_overlay, "modulate:a", 0.5, 1.0) # mantiene brillo tenue más tiempo
+	ready_generator_tween.tween_property(glow_overlay, "modulate:a", 0.1, 1.2) # se desvanece lentamente sin desaparecer
 
 func _stop_ready_animation():
 	if ready_generator_tween:
 		ready_generator_tween.kill()
 		ready_generator_tween = null
-	%GlowOverlay.visible = false
+	glow_overlay.visible = false
 	
 func set_texture_slot():
 	texture_slot.texture = tex_slot

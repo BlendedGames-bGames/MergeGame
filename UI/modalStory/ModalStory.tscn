@@ -29,6 +29,10 @@ bg_color = Color(0.411765, 0.737255, 0.211765, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4hrxx"]
 bg_color = Color(0.313726, 0.639216, 0.14902, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
 
 [sub_resource type="Gradient" id="Gradient_ljvva"]
 offsets = PackedFloat32Array(0, 0.615607, 0.930636)

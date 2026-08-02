@@ -8,9 +8,9 @@ signal level_up(new_level)
 signal exp_changed(new_exp)
 
 # VARIABLES con Setters para automatizar señales y límites
-@export var max_energy : float = 100.0
+@export var max_energy : float = 200.0
 @export var ENERGY_RECOVERY : float = 1.0
-@export var ENERGY_RECOVERY_TIME : int = 120 
+@export var ENERGY_RECOVERY_TIME : int = 60 # 1 minuto 
 
 var minute_timer : Timer # para enviar el tiempo
 
@@ -35,7 +35,7 @@ var total_points_spent : int = 0
 var redemptions_count : int = 0
 
 # Energía regenerada (limitada a max_energy)
-var _energy_base : float = 100.0
+var _energy_base : float = 200.0
 
 var energy_base : float:
 	get:
@@ -129,7 +129,7 @@ func subtract_energy(amount: float):
 	if real_spent <= 0:
 		return
 
-	if ManagerSession.is_logged_in and ManagerSession.is_running:
+	if ManagerSession.is_logged_in and ManagerSession.is_running and ManagerLogger.logger_activate:
 		ManagerLogger.log_energy_usage(real_spent, initial_total, final_total)
 
 func add_coin(amount: float):
@@ -201,6 +201,9 @@ func time_to_next_energy() -> int:
 # --- SISTEMA DE GUARDADO ---
 
 func save_global():
+	if ManagerBenchmark.should_skip_game_save():
+		return true
+	
 	var filename = "user://savegame_global.tres"
 	var save := SaveGlobal.new()
 	save.user_level = level
@@ -222,12 +225,21 @@ func save_global():
 	else:
 		push_error("Error al guardar datos globales: %s" % str(err))
 
+func load_global() -> void:
+	var filename := "user://savegame_global.tres"
 
-func load_global():
-	var save = load("user://savegame_global.tres") as SaveGlobal
+	if not FileAccess.file_exists(filename):
+		reset_global_to_default()
+		return
+
+	var save := ResourceLoader.load(
+		filename,
+		"",
+		ResourceLoader.CACHE_MODE_IGNORE
+	) as SaveGlobal
 	
 	if not save:
-		energy_base = 100.0
+		energy_base = 200.0
 		energy_bonus = 0.0
 		coin = 0.0
 		level = 1
@@ -242,3 +254,17 @@ func load_global():
 	# Usar @default si el valor del save es inválido
 	next_energy_time = float(save.user_next_energy_time) if save.user_next_energy_time else 0.0
 	_update_energy()
+
+
+func reset_global_to_default() -> void:
+	level = 1
+	energy_base = 200.0
+	energy_bonus = 0.0
+	coin = 0.0
+	exp = 0.0
+	next_energy_time = 0.0
+	_update_energy()
+	print(
+		"Estado global reiniciado. Energía total: ",
+		energy_base + energy_bonus
+	)

@@ -11,7 +11,7 @@ class_name Tutorial
 
 var img = {}
 var current_index : int = 1
-var max_index : int = 22
+var max_index : int = 24
 
 func _ready() -> void:
 	# Generar el diccionario dinámicamente

@@ -30,3 +30,27 @@ func serialize() -> Array:
 
 func deserialize(data: Array) -> void:
 	stack_items = data.duplicate()
+
+func save_stack_only() -> bool:
+	if ManagerBenchmark.should_skip_game_save():
+		return false
+
+	var id_world := ManagerConfig.get_id_world()
+	if id_world == null or id_world == -1:
+		push_error("No hay id_world válido para guardar stack")
+		return false
+
+	var save := ManagerGrids._load_or_create_save(id_world)
+
+	# Solo se reemplaza esta sección.
+	# Las demás permanecen como estaban en el archivo.
+	save.stack_data = ManagerStack.serialize()
+
+	var filename := ManagerGrids._get_save_filename(id_world)
+	var err := ResourceSaver.save(save, filename)
+
+	if err != OK:
+		push_error("Error al guardar stack: %s" % str(err))
+		return false
+
+	return true

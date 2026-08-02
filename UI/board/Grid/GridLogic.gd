@@ -10,6 +10,7 @@ func resolve_drop(from_item, to_item, to_blocked_parcial: bool, to_blocked_compl
 		# mover normal solo si no está bloqueado parcial ni completo
 		if to_blocked_completo or to_blocked_parcial:
 			return {"type": "blocked"}
+			
 		return {"type": "move"}
 		
 	# intentar fusionar primero
@@ -22,12 +23,10 @@ func resolve_drop(from_item, to_item, to_blocked_parcial: bool, to_blocked_compl
 			"type": result["type"],
 			"items": result["items"]
 		}
-		
 	# si no hubo fusión
 	if to_blocked_completo:
 		return {"type": "blocked"}
 	if to_blocked_parcial:
 		return {"type": "blocked"} # no permitimos swap en parcial
-		
 	# intercambio normal
 	return {"type": "swap"}

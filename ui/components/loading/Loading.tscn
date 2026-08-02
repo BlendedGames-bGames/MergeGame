@@ -6,7 +6,7 @@
 
 [sub_resource type="LabelSettings" id="LabelSettings_ua3gf"]
 font = ExtResource("3_wdw7q")
-font_size = 64
+font_size = 88
 outline_size = 8
 outline_color = Color(0.481061, 0.269969, 0.0319431, 1)
 

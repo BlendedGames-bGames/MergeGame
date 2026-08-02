@@ -6,7 +6,6 @@ var api_core : ApiCore
 var api_auth : ApiAuth
 var api_content_game : ApiContentGame
 
-var performance_test : PerformanceTest
 
 func _ready():
 	api_story = ApiStory.new()
@@ -21,6 +20,3 @@ func _ready():
 	api_content_game = ApiContentGame.new()
 	add_child(api_content_game)
 	
-	 # Inicializar logger de rendimiento
-	performance_test = PerformanceTest.new()
-	#add_child(performance_test)

@@ -129,7 +129,7 @@ func _create_item(item_dict: Dictionary, base_items_icon : String) -> ItemBase:
 		"duplicator":
 			item = ItemDuplicator.new()
 			item.target_type = item_dict.get("target_type", "item")
-			item.copies = int(item_dict.get("num_copies", 2))
+			item.copies = int(item_dict.get("num_copies", 1))
 		"divider":
 			item = ItemDivider.new()
 			item.target_type = item_dict.get("target_type", "item")

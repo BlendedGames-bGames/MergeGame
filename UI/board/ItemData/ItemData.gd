@@ -30,11 +30,8 @@ func _ready():
 	
 '''Método para mostrar información del item'''
 func show_item(item: ItemBase, slot: Slot) -> void:
-	if item == null: # se oculta todo
-		panel_name_item.visible = false
-		label_description.text = "Seleccione un item para obtener más información"
-		vboxcontainer_sold.visible = false
-		label_time_item.visible = false
+	if item == null:
+		_clear_selection()
 		return
 	
 	last_item_selected = item
@@ -91,10 +88,10 @@ func show_item(item: ItemBase, slot: Slot) -> void:
 
 '''Método para trasformar segundos a texto'''
 func format_time(seconds: float) -> String:
-	var total_seconds := int(ceil(seconds))
-	var minutes := total_seconds / 60
+	var total_seconds := maxi(0, int(ceil(seconds)))
+	var minutes := int(total_seconds / 60)
 	var secs := total_seconds % 60
-	return str(minutes).pad_zeros(2) + ":" + str(secs).pad_zeros(2)
+	return "%02d:%02d" % [minutes, secs]
 
 '''Método para mostrar el tiempo de generador en caso de que este en enfriamiento'''
 func _on_timer_timeout() -> void:
@@ -139,6 +136,36 @@ func _on_vender_button_down() -> void:
 	emit_signal("update_label_coin")
 	emit_signal("grid_updated")  # revisar su ya no es necesario colocarlo, puesto que item_sold va a deleteitem
 
+
+'''Limpia la selección si el ítem eliminado era el seleccionado'''
+func clear_selection_if_deleted(slot_index: int) -> void:
+	if last_item_selected == null:
+		return
+
+	if last_item_selected.get_item_slot_index() != slot_index:
+		return
+
+	_clear_selection()
+
+
+'''Elimina las referencias y restablece la interfaz'''
+func _clear_selection() -> void:
+	# Cerrar el modal en caso de que estuviera abierto.
+	if is_open:
+		closed_modal_info.emit()
+		is_open = false
+
+	last_item_selected = null
+	last_slot_selected = null
+
+	panel_name_item.visible = false
+	label_item_name.text = ""
+	label_description.text = (
+		"Seleccione un item para obtener más información"
+	)
+	vboxcontainer_sold.visible = false
+	label_time_item.text = ""
+	label_time_item.visible = false
 
 '''Método para abrir el modal que muestra la información del item'''
 func _open_modal_info_item():

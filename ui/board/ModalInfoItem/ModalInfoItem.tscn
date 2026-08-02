@@ -65,43 +65,55 @@ theme_override_constants/margin_bottom = 5
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/MarginContainer"]
 layout_mode = 2
+alignment = 1
 
 [node name="LabelNameItem" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(314, 39)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.693633, 0.399336, 0.0685177, 1)
 theme_override_font_sizes/font_size = 28
 text = "NOMBRE DEL ITEM"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="LabelDescriptionItem" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(314, 29)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.724697, 0.507335, 0.513554, 1)
 theme_override_font_sizes/font_size = 20
 text = "Descripción del item"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="GridContainer" type="GridContainer" parent="VBoxContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
+size_flags_vertical = 3
 columns = 4
 
 [node name="LabelCanGenerated" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(314, 31)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.694118, 0.4, 0.0666667, 1)
 theme_override_font_sizes/font_size = 22
 text = "PUEDE GENERAR"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="GridContainer2" type="GridContainer" parent="VBoxContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
+size_flags_vertical = 3
 columns = 4
 
 [node name="LabelCanGeneratedFor" type="Label" parent="VBoxContainer/MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(314, 31)
 layout_mode = 2
 theme_override_colors/font_color = Color(0.694118, 0.4, 0.0666667, 1)
 theme_override_font_sizes/font_size = 22
 text = "GENERADO POR"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="GridContainer3" type="GridContainer" parent="VBoxContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
+size_flags_vertical = 3
 columns = 4

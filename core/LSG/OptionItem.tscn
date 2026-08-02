@@ -1,13 +1,46 @@
-[gd_scene format=3 uid="uid://60533x1ru0ge"]
+[gd_scene load_steps=3 format=3 uid="uid://60533x1ru0ge"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3iwrd"]
+bg_color = Color(0.637071, 0.54252, 0.448472, 1)
+border_width_left = 5
+border_width_top = 5
+border_width_right = 5
+border_width_bottom = 5
+border_color = Color(0.637985, 0.495582, 0.504212, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fp0w4"]
+bg_color = Color(0.490015, 0.406944, 0.326463, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.465092, 0.346825, 0.354056, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
 
 [node name="OptionItem" type="Button"]
-custom_minimum_size = Vector2(250, 80)
+custom_minimum_size = Vector2(550, 80)
 offset_right = 158.0
 offset_bottom = 72.0
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_constants/h_separation = 20
-theme_override_constants/icon_max_width = 64
+theme_override_constants/icon_max_width = 96
+theme_override_font_sizes/font_size = 20
+theme_override_styles/hover = SubResource("StyleBoxFlat_3iwrd")
+theme_override_styles/normal = SubResource("StyleBoxFlat_fp0w4")
 text = "NOMBRE DEL ITEM
 DIMENSIÓN: FÍSICA
 PUNTOS: 5
 DESCRIPCIÓN: -"
 alignment = 0
+autowrap_mode = 3

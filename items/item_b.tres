@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="ItemDivider" load_steps=3 format=3 uid="uid://boeayyugbirc8"]
+
+[ext_resource type="Texture2D" uid="uid://c6op3r8f8k6q1" path="res://assets/images/flecha.png" id="1_77thb"]
+[ext_resource type="Script" uid="uid://bnrdtskrhmb16" path="res://items/powerUps/ItemDivider.gd" id="1_xpasp"]
+
+[resource]
+script = ExtResource("1_xpasp")
+pieces = 3
+target_type = "item"
+nombre = "Power up Divisor"
+tipo = "divider"
+nivel = 1
+descripcion = "Separa en tres de nivel inferio un ítem"
+icono = ExtResource("1_77thb")
+is_fusion = false
+precio = 0.0
+bloqueado = false
+bloqueado_completo = false
+item_id = "divider1"
+metadata/_custom_type_script = "uid://bnrdtskrhmb16"

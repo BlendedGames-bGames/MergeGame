@@ -25,8 +25,7 @@ func _on_login_success(data_no_player: Dictionary, data_player: Dictionary) -> v
 	if token == "":
 		print("Login sin token válido")
 		return
-
-	print("Token recibido:", token)
+		
 	inputEmail.text = ""
 	inputPassword.text = ""
 
@@ -42,6 +41,7 @@ func _on_login_success(data_no_player: Dictionary, data_player: Dictionary) -> v
 func _on_login_failed(error: String) -> void:
 	print("Login fallido:", error)
 	ManagerSession.set_token("")
+	_show_toast("No se pudo iniciar sesión. Verifica tu usuario y contraseña.")
 
 '''Método para cerrar sesión'''
 func _logout() -> void:
@@ -50,3 +50,39 @@ func _logout() -> void:
 	ManagerSession.logout()
 	inputEmail.text = ""
 	inputPassword.text = ""
+
+func _show_toast(message: String, duration: float = 2.0) -> void:
+	var container = PanelContainer.new()
+	container.anchor_left = 0.5
+	container.anchor_top = 0.9
+	container.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	container.grow_vertical = Control.GROW_DIRECTION_BOTH
+	container.set_anchors_preset(Control.PRESET_CENTER_BOTTOM)
+	add_child(container)
+
+	# Fondo negro semitransparente
+	var stylebox = StyleBoxFlat.new()
+	stylebox.bg_color = Color8(0, 0, 0, 106) # "0000006a"
+	stylebox.corner_radius_top_left = 8
+	stylebox.corner_radius_top_right = 8
+	stylebox.corner_radius_bottom_left = 8
+	stylebox.corner_radius_bottom_right = 8
+	container.add_theme_stylebox_override("panel", stylebox)
+
+	# Texto blanco
+	var toast = Label.new()
+	toast.text = message
+	toast.add_theme_font_size_override("font_size", 28)
+	toast.autowrap_mode = TextServer.AUTOWRAP_WORD
+	toast.modulate = Color(1,1,1,0) # empieza transparente
+	toast.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	toast.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	toast.add_theme_color_override("font_color", Color.WHITE)
+	container.add_child(toast)
+
+	# Animación de aparición y desaparición
+	var tween = create_tween()
+	tween.tween_property(toast, "modulate:a", 1.0, 0.3) # fade in
+	tween.tween_interval(duration)
+	tween.tween_property(toast, "modulate:a", 0.0, 0.5) # fade out
+	tween.finished.connect(func(): container.queue_free())

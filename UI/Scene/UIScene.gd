@@ -241,31 +241,32 @@ func _apply_beat_style(beat):
 			panel_text.self_modulate = Color(0,0,0,0.6) # negro con 70% opacidad
 			continue_icon.self_modulate = Color(1,1,1,1) # blanco sólido
 
-func _finish_scene():
+func _finish_scene() -> void:
 	if scene_finished:
 		return
 
 	scene_finished = true
 	changing_scene = true
 	set_process_input(false)
-	print("Finalizando escena...")
 
 	var save = Managernarrative.save_story_data
 	if save == null:
 		push_error("No hay datos de historia para finalizar")
+		scene_finished = false
+		changing_scene = false
+		set_process_input(true)
 		return
 
-	# Recompensas
 	_apply_rewards(save)
-	# Progreso narrativo
 	await _update_progress(save)
-	# Reset de pendientes
 	_reset_pending(save)
-	# guardar
+
 	_safe_save_all()
 
 	await get_tree().process_frame
-	get_tree().change_scene_to_file("res://ui/modalStory/StoryHub.tscn")
+	get_tree().change_scene_to_file(
+		"res://ui/modalStory/StoryHub.tscn"
+	)
 
 
 func _set_character(beat) -> void:
@@ -357,8 +358,7 @@ func _reset_pending(save):
 	save.pending_scene_id = -1
 	save.pending_story_id = -1
 
-func _safe_save_all():
-	# Validar antes de guardar
+func _safe_save_all() -> void:
 	if Managernarrative.save_story_data != null:
 		Managernarrative.save_story()
 	else:
@@ -369,10 +369,8 @@ func _safe_save_all():
 	else:
 		push_warning("No se guardó global: Manageruser nulo")
 
-	if ManagerGrids.get_grid(ManagerGrids.GridType.MAIN) != null:
-		ManagerGrids.save_game()
-	else:
-		push_warning("No se guardó juego: grilla principal nula")
+	# ManagerStack serializa, pero ManagerGrids escribe el archivo.
+	ManagerStack.save_stack_only()
 
 '''Método que sirva de caché para img de la escena'''
 func get_texture(url: String) -> Texture2D:

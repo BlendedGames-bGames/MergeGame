@@ -22,7 +22,7 @@ func _on_item_redeemed():
 
 '''Método para rellenar el profile de datos'''
 func _on_profile_ready(data: Dictionary, token: String):
-	print("Profile abierto")
+	#print("Profile abierto")
 	username.text = data["name"]
 	ManagerApi.api_core.get_points(token, data["id_players"])
 	
@@ -50,11 +50,11 @@ func _on_points_success(data: Array) -> void:
 			"Social": puntos_social = attr["snapshot_points"]
 
 	# actualizar labels
-	puntos[0].text = str(puntos_social)
-	puntos[1].text = str(puntos_fisico)
-	puntos[2].text = str(puntos_afectivo)
-	puntos[3].text = str(puntos_mental)
-	puntos[4].text = str(puntos_linguistico)
+	puntos[0].text = str(int(puntos_social))
+	puntos[1].text = str(int(puntos_fisico))
+	puntos[2].text = str(int(puntos_afectivo))
+	puntos[3].text = str(int(puntos_mental))
+	puntos[4].text = str(int(puntos_linguistico))
 
 	# calcular delta de puntos ganados
 	var new_total = puntos_afectivo + puntos_fisico + puntos_linguistico + puntos_mental + puntos_social

@@ -27,23 +27,22 @@ func _get_fusion_key(item_a: ItemBase, item_b: ItemBase) -> String:
 
 '''Método que verifica si se pueden fusionar dos item's'''
 func is_fusion(item_a: ItemBase, item_b: ItemBase) -> Dictionary:
-	# Primero se revisan las combinaciones de power up's 
-	var power_results = _resolver_power_up(item_a, item_b) # item_a es de 'from' y item_b es de 'to'
+	# Revisar si aplican reglas de power up's 
+	var power_results = _resolver_power_up(item_a, item_b)
 	if power_results.size() > 0:
 		return {
 			"type": "power",
 			"items": power_results
 		}
 	
-	# Validación base de si se puede fusionar
+	# Validación base de fusión
 	if not item_a.get_item_is_fusion() or not item_b.get_item_is_fusion():
 		return {}
 	
-	# Revisar sistema de fusión
+	# Revisar si aplican reglas de fusión
 	var key = _get_fusion_key(item_a, item_b)
 	var fusion_rules = ManagerConfig.world_config.get_fusion_rules()
 	if fusion_rules.has(key):
-		print("FUSIÓN")
 		return {
 			"type": "fusion",
 			"items": [fusion_rules[key]] 

@@ -5,13 +5,22 @@ enum GridType {
 	INVENTORY
 }
 
-var save_pending := false
+
+var save_timer: Timer
+var is_loading_game: bool = false
 
 # Definición de grids
 var grids := {
 	GridType.MAIN: {"instance": null},
 	GridType.INVENTORY: {"instance": null},
 }
+
+func _ready() -> void:
+	save_timer = Timer.new()
+	save_timer.one_shot = true
+	save_timer.wait_time = 1.0
+	save_timer.timeout.connect(_on_save_timer_timeout)
+	add_child(save_timer)
 
 '''Método para inicializar todos los valores de la grilla a nulos'''
 func reset_grids():
@@ -83,23 +92,34 @@ func get_item_order(tipo) -> Array[ItemBase]:
 	return items
 	
 	
-'''Método para traer todos los items según un tipo'''
+"""Método para traer todos los items según un tipo, ordenados y sin duplicados"""
 func get_items_by_type(base_item : ItemBase):
 	var tipo = base_item.get_item_tipo()
 	var grid = ManagerConfig.world_config.item_db
-	if not grid: return false
+	if not grid: 
+		return []
 	
 	var array_items = []
+	var seen_ids = {}
+	
 	for item in grid:
 		if item and item.get_item_tipo() == tipo:
-			array_items.append(item)
-			
+			if not seen_ids.has(item.get_item_id()):
+				seen_ids[item.get_item_id()] = true
+				array_items.append(item)
+	
+	# Ordenar por nivel
+	array_items.sort_custom(func(a, b):
+		return a.get_item_nivel() < b.get_item_nivel()
+	)
+	
 	return array_items
+
 	
 '''Método para ver si se puede eliminar un item'''
 func get_index_by_item(tipo: GridType, item_id: String):
 	var grid = get_grid(tipo)
-	if not grid: return false
+	if not grid: return -1
 
 	# Buscamos el ítem
 	var item =  grid. get_item_by_id(item_id)
@@ -178,86 +198,169 @@ func populate_grid_from_config(tipo: int) -> void:
 		grid.add_item(new_item, slot)
 		#print("Agregado item ", new_item.nombre, " en slot ", slot, " con bloqueo parcial: ", new_item.bloqueado, " y con bloqueo completo: ", new_item.bloqueado_completo)
 
+'''Método para reiniciar grilla'''
+func reset_grids_from_config() -> bool:
+	cancel_pending_save()
+
+	if ManagerConfig.is_world_empty():
+		push_error(
+			"No existe WorldConfig seleccionado"
+		)
+		return false
+
+	for grid_type in [
+		GridType.MAIN,
+		GridType.INVENTORY
+	]:
+		var grid_items: GridItems = get_grid(grid_type)
+
+		if grid_items == null:
+			return false
+
+		var dimensions = get_dimensions(grid_type)
+		var area := int(dimensions.ancho * dimensions.largo)
+		grid_items.create_items_array(area)
+		populate_grid_from_config(grid_type)
+
+	return true
+
+func cancel_pending_save() -> void:
+	if save_timer != null and not save_timer.is_stopped():
+		save_timer.stop()
 
 '''Método para obtener los items de config'''
 func get_item_from_config(id: String) -> ItemBase:
 	var array_item = ManagerConfig.get_items()
-	for item in array_item:
-		if item.item_id == id:
-			return item
+	for item_template: ItemBase in array_item:
+		if item_template.item_id == id:
+			var new_item := item_template.duplicate(true) as ItemBase
+			return new_item
 	return null
 	
-'''Método para salvar progreso de la grilla'''
-func save_game():
-	var id_world = ManagerConfig.get_id_world()
-	if id_world == null or id_world == -1:
-		push_error("No hay id_world válido para guardar juego")
-		return
+'''Método que recupera un save'''
+func _get_save_filename(id_world: int) -> String:
+	return "user://savegame_world_%s.tres" % str(id_world)
+
+'''Método que identifica si se tiene que cargar o guardar'''
+func _load_or_create_save(id_world: int) -> SaveGame:
+	var filename := _get_save_filename(id_world)
+
+	if FileAccess.file_exists(filename):
+		var loaded = ResourceLoader.load(
+			filename,
+			"",
+			ResourceLoader.CACHE_MODE_IGNORE
+		)
+
+		if loaded is SaveGame:
+			return loaded
+		push_warning("El archivo existente no es un SaveGame válido")
+	var new_save := SaveGame.new()
+	new_save.world_id = id_world
+	return new_save
 	
+'''Método para salvar progreso de la grilla'''
+func save_game() -> bool:
+	if ManagerBenchmark.should_skip_game_save():
+		return false
+
+	var id_world : int = ManagerConfig.get_id_world()
+	if id_world == -1:
+		push_error("No hay id_world válido para guardar juego")
+		return false
+
 	var main_grid = get_grid(GridType.MAIN)
 	var inv_grid = get_grid(GridType.INVENTORY)
+
 	if main_grid == null or inv_grid == null:
 		push_error("No hay grillas válidas para guardar")
-		return
-	if main_grid.array_items.is_empty() and inv_grid.array_items.is_empty():
-		push_warning("Intento de guardar con grillas vacías, cancelado")
-		return
-	
-	var save := SaveGame.new()
-	var main_serialized = main_grid.serialize()
-	var inv_serialized = inv_grid.serialize()
+		return false
 
-	# defino a un bug que creo que es por eso, valido antes de guardar
-	if not main_serialized.is_empty():
-		save.grid_main_data = main_serialized
-	else:
-		save.grid_main_data = save.grid_main_data # mantener lo que ya tenía
+	var main_serialized: Array = main_grid.serialize()
+	var inv_serialized: Array = inv_grid.serialize()
 
-	if not inv_serialized.is_empty():
-		save.grid_inventory_data = inv_serialized
-	else:
-		save.grid_inventory_data = save.grid_inventory_data
+	# Se carga el SaveGame anterior, no se crea uno vacío.
+	var save := _load_or_create_save(id_world)
 
+	save.world_id = id_world
+	save.grid_main_data = main_serialized
+	save.grid_inventory_data = inv_serialized
 	save.stack_data = ManagerStack.serialize()
 	save.orders_data = Managerorder.serialize()
-	
-	var filename = "user://savegame_world_%s.tres" % str(id_world)
-	var err = ResourceSaver.save(save, filename)
-	if err == OK:
-		print("Juego guardado:", filename)
-	else:
+
+	# Cuando tengas un método de serialización para las tareas:
+	# save.task_data = ManagerTask.serialize()
+
+	var filename := _get_save_filename(id_world)
+	var err := ResourceSaver.save(save, filename)
+
+	if err != OK:
 		push_error("Error al guardar juego: %s" % str(err))
+		return false
+
+	print("Juego guardado: ", filename)
+	return true
 
 
 
 '''Método para cargar progreso de la grilla'''
-func load_game():
+func load_game() -> void:
+	cancel_pending_save()
+	is_loading_game = true
 	Managerorder.reset()
+
 	if ManagerConfig.is_world_empty():
 		push_error("No hay world_config asignado")
+		is_loading_game = false
 		return
-	#print("id config: ", ManagerConfig.get_id_world())
-	var filename = "user://savegame_world_%s.tres" % str(ManagerConfig.get_id_world())
+
+	var id_world := ManagerConfig.get_id_world()
+	var filename := _get_save_filename(id_world)
+
 	if not FileAccess.file_exists(filename):
-		print("NO HAY SAVE para este mundo:", filename)
+		print("NO HAY SAVE para este mundo: ", filename)
+		is_loading_game = false
 		return
-	var save = load(filename)
-	get_grid(GridType.MAIN).deserialize(save.grid_main_data, ManagerConfig.world_config)
-	get_grid(GridType.INVENTORY).deserialize(save.grid_inventory_data, ManagerConfig.world_config)
+
+	var resource = ResourceLoader.load(filename,"",ResourceLoader.CACHE_MODE_IGNORE)
+	if not resource is SaveGame:
+		push_error("El archivo de guardado no es válido")
+		is_loading_game = false
+		return
+
+	var save := resource as SaveGame
+
+	get_grid(GridType.MAIN).deserialize(save.grid_main_data,ManagerConfig.world_config)
+	get_grid(GridType.INVENTORY).deserialize(save.grid_inventory_data,ManagerConfig.world_config)
+
 	ManagerStack.deserialize(save.stack_data)
 	Managerorder.deserialize(save.orders_data)
-		
-	# Actualizar generadores
-	for tipo in grids.keys():
-		for item in get_grid(tipo).array_items:
+
+	for grid_type in grids.keys():
+		for item in get_grid(grid_type).array_items:
 			if item is ItemGenerator:
 				item.update_state_from_time()
-	print("Juego cargado del mundo: world_%s" % ManagerConfig.get_id_world())
 
-func request_save():
-	if save_pending:
+	is_loading_game = false
+	print("Juego cargado del mundo: world_%s" % id_world)
+
+func request_save() -> void:
+	if ManagerBenchmark.should_skip_game_save():
 		return
-	save_pending = true
-	await get_tree().create_timer(2.0).timeout
-	await save_game()
-	save_pending = false
+	if is_loading_game:
+		return
+	save_timer.start()
+
+
+func _on_save_timer_timeout() -> void:
+	if is_loading_game:
+		return
+
+	save_game()
+
+'''Cancela el guardado pendiente y guarda inmediatamente'''
+func flush_save() -> bool:
+	if save_timer != null and not save_timer.is_stopped():
+		save_timer.stop()
+
+	return save_game()

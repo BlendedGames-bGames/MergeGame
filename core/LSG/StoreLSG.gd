@@ -1,5 +1,5 @@
 extends Control
-class_name LoggerLSG
+class_name StoreLSG
 
 #señal
 signal open_store
@@ -17,32 +17,34 @@ signal logout_requested
 
 func _ready() -> void:
 	button_closed_session.pressed.connect(panellogin._logout)
-	panelstore.item_redeemed.connect(panelprofile._on_item_redeemed)
+	panelstore.item_redeemed.connect(
+		panelprofile._on_item_redeemed
+	)
 	button_canjear.pressed.connect(_open_store)
 	panelstore.go_back.connect(_close_store)
-	
-	ManagerSession.open_profile.connect(_open_profile)
-	ManagerApi.api_core.points_success.connect(panelprofile._on_points_success)
-	ManagerSession.session_invalidated.connect(_on_session_lost)
-	
-	panelprofile.visible = false
-	panelstore.visible = false
-	
 	btn_closed_modal_lsg.pressed.connect(_close_modal_lsg)
-
+	ManagerSession.open_profile.connect(_open_profile)
+	ManagerSession.session_invalidated.connect(_on_session_lost)
+	ManagerSession.session_validation_finished.connect(_on_session_validation_finished)
+	ManagerApi.api_core.points_success.connect(panelprofile._on_points_success)
+	visibility_changed.connect(_on_visibility_changed)
 	_refresh_ui()
-	
-	# revisa si se tiene sesión previa para ir directo al profile
-	if ManagerSession.is_logged_in and !ManagerSession.user_data.is_empty():
+	if (ManagerSession.is_logged_in and not ManagerSession.user_data.is_empty()):
 		_open_profile(ManagerSession.user_data, ManagerSession.get_token())
 	
-func _refresh_ui():
+func _refresh_ui() -> void:
+	panelstore.hide()
 	if ManagerSession.is_validating:
-		panellogin.visible = false
-		panelprofile.visible = false
+		panellogin.hide()
+		panelprofile.hide()
 		return
-	panelprofile.visible = ManagerSession.is_logged_in
-	panellogin.visible = !ManagerSession.is_logged_in
+	var valid_session : bool = (
+		ManagerSession.is_logged_in
+		and not ManagerSession.get_token().is_empty()
+		and not ManagerSession.user_data.is_empty()
+	)
+	panellogin.visible = not valid_session
+	panelprofile.visible = valid_session
 	
 func _on_session_lost():
 	print("Sesión perdida")
@@ -63,12 +65,21 @@ func _close_profile():
 	panelstore.visible = false
 	print("Dirigiendo a login")
 	
-func _open_store():
+func _open_store() -> void:
+	var valid_session : bool = (
+		ManagerSession.is_logged_in
+		and not ManagerSession.get_token().is_empty()
+		and not ManagerSession.user_data.is_empty()
+	)
+	if not valid_session:
+		_refresh_ui()
+		return
 	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
-	panelprofile.visible = false
-	panellogin.visible = false
-	panelstore.visible = true
-	emit_signal("open_store")
+	panelprofile.hide()
+	panellogin.hide()
+	panelstore.show()
+
+	open_store.emit()
 	print("Dirigiendo a store")
 	
 func _close_store():
@@ -78,3 +89,10 @@ func _close_store():
 
 func _close_modal_lsg():
 	self.visible = false
+
+func _on_session_validation_finished(_valid: bool) -> void:
+	_refresh_ui()
+
+func _on_visibility_changed() -> void:
+	if visible:
+		_refresh_ui()

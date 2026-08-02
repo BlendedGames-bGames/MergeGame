@@ -1,25 +1,87 @@
-[gd_scene load_steps=11 format=3 uid="uid://ddpqe2ku2m33g"]
+[gd_scene load_steps=21 format=3 uid="uid://ddpqe2ku2m33g"]
 
-[ext_resource type="Script" uid="uid://coout17y44k56" path="res://core/LSG/LoggerLSG.gd" id="1_iipqi"]
-[ext_resource type="Script" uid="uid://dskgd3kd06wj1" path="res://core/LSG/ContainerLogin.gd" id="2_qjri8"]
-[ext_resource type="Texture2D" uid="uid://doh8y8fi3f1ej" path="res://assets/iconoLSG597x595.png" id="2_qq3g2"]
-[ext_resource type="FontFile" uid="uid://bktt408xlj7y8" path="res://assets/fonts/Nunito-Black.ttf" id="3_on47u"]
-[ext_resource type="Texture2D" uid="uid://duikfh82rq3ex" path="res://assets/circulo96x96.png" id="3_rxgtb"]
-[ext_resource type="Script" uid="uid://dvk2bhlfole88" path="res://core/LSG/ContainerProfile.gd" id="4_bvl4b"]
-[ext_resource type="Texture2D" uid="uid://c6mp4l0b0qtb" path="res://assets/images/icon/cross-156772_1280.png" id="4_o8r4u"]
-[ext_resource type="Script" uid="uid://sn3250xxtdlj" path="res://core/LSG/ContainterStore.gd" id="4_qq3g2"]
-[ext_resource type="Script" uid="uid://ci3gedsjyy1kq" path="res://ui/main/ScrollContainerV.gd" id="5_rxgtb"]
+[ext_resource type="Script" uid="uid://coout17y44k56" path="res://core/LSG/StoreLSG.gd" id="1_p02w8"]
+[ext_resource type="Texture2D" uid="uid://doh8y8fi3f1ej" path="res://assets/iconoLSG597x595.png" id="2_2rg4d"]
+[ext_resource type="Texture2D" uid="uid://c6mp4l0b0qtb" path="res://assets/images/icon/cross-156772_1280.png" id="4_cchwo"]
+[ext_resource type="Script" uid="uid://dskgd3kd06wj1" path="res://core/LSG/ContainerLogin.gd" id="5_2go0h"]
+[ext_resource type="Script" uid="uid://dvk2bhlfole88" path="res://core/LSG/ContainerProfile.gd" id="6_ku7jm"]
+[ext_resource type="Texture2D" uid="uid://duikfh82rq3ex" path="res://assets/circulo96x96.png" id="7_irqsq"]
+[ext_resource type="FontFile" uid="uid://cnwgmqvqmwqao" path="res://assets/fonts/Nunito-BlackItalic.ttf" id="8_2rg4d"]
+[ext_resource type="Script" uid="uid://sn3250xxtdlj" path="res://core/LSG/ContainterStore.gd" id="8_gva3u"]
+[ext_resource type="Script" uid="uid://ci3gedsjyy1kq" path="res://ui/main/ScrollContainerV.gd" id="9_dnece"]
+[ext_resource type="PackedScene" uid="uid://60533x1ru0ge" path="res://core/LSG/OptionItem.tscn" id="10_2rg4d"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_j6nj6"]
-font = ExtResource("3_on47u")
 font_size = 48
 outline_size = 8
 outline_color = Color(0.481061, 0.269969, 0.0319431, 1)
 
-[node name="LoggerLSG" type="Control"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2rg4d"]
+bg_color = Color(0.635294, 0.541176, 0.447059, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_04f2k"]
+bg_color = Color(0.490196, 0.407843, 0.32549, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cchwo"]
+bg_color = Color(0.635294, 0.541176, 0.447059, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_2go0h"]
+bg_color = Color(0.490196, 0.407843, 0.32549, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ku7jm"]
+bg_color = Color(0.635294, 0.541176, 0.447059, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_irqsq"]
+bg_color = Color(0.490196, 0.407843, 0.32549, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="LabelSettings" id="LabelSettings_04f2k"]
+font = ExtResource("8_2rg4d")
+font_size = 32
+outline_size = 8
+outline_color = Color(0.482353, 0.270588, 0.0313726, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hglgy"]
+bg_color = Color(0.635294, 0.541176, 0.447059, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dnece"]
+bg_color = Color(0.490196, 0.407843, 0.32549, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="StoreLSG" type="Control"]
 layout_mode = 3
 anchors_preset = 0
-script = ExtResource("1_iipqi")
+script = ExtResource("1_p02w8")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -39,7 +101,7 @@ theme_override_constants/separation = 60
 layout_mode = 2
 theme_override_constants/icon_max_width = 64
 button_mask = 0
-icon = ExtResource("2_qq3g2")
+icon = ExtResource("2_2rg4d")
 flat = true
 
 [node name="LabelTitleLSG" type="Label" parent="VBoxContainer/PanelContainerHeader/HBoxContainer"]
@@ -55,7 +117,7 @@ unique_name_in_owner = true
 custom_minimum_size = Vector2(48, 48)
 layout_mode = 2
 size_flags_horizontal = 8
-icon = ExtResource("4_o8r4u")
+icon = ExtResource("4_cchwo")
 flat = true
 icon_alignment = 1
 expand_icon = true
@@ -64,7 +126,7 @@ expand_icon = true
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_vertical = 0
-script = ExtResource("2_qjri8")
+script = ExtResource("5_2go0h")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainerLogin"]
 layout_mode = 2
@@ -108,12 +170,13 @@ theme_override_font_sizes/font_size = 28
 
 [node name="HSeparator" type="HSeparator" parent="VBoxContainer/PanelContainerLogin/VBoxContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_constants/separation = 10
 
 [node name="ButtonOnSesionLSG" type="Button" parent="VBoxContainer/PanelContainerLogin/VBoxContainer/MarginContainer/VBoxContainer"]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
+theme_override_styles/hover = SubResource("StyleBoxFlat_2rg4d")
+theme_override_styles/normal = SubResource("StyleBoxFlat_04f2k")
 text = "Iniciar sesión"
 
 [node name="PanelContainerProfile" type="PanelContainer" parent="VBoxContainer"]
@@ -122,7 +185,7 @@ visible = false
 custom_minimum_size = Vector2(0, 307)
 layout_mode = 2
 size_flags_vertical = 0
-script = ExtResource("4_bvl4b")
+script = ExtResource("6_ku7jm")
 
 [node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainerProfile"]
 layout_mode = 2
@@ -144,7 +207,7 @@ theme_override_constants/separation = 10
 [node name="TextureRect" type="TextureRect" parent="VBoxContainer/PanelContainerProfile/MarginContainer/VBoxContainer2/VBoxContainer"]
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-texture = ExtResource("3_rxgtb")
+texture = ExtResource("7_irqsq")
 expand_mode = 3
 
 [node name="LabelUserName" type="Label" parent="VBoxContainer/PanelContainerProfile/MarginContainer/VBoxContainer2/VBoxContainer"]
@@ -161,10 +224,13 @@ size_flags_horizontal = 2
 
 [node name="ButtonClosedSession" type="Button" parent="VBoxContainer/PanelContainerProfile/MarginContainer/VBoxContainer2/VBoxContainer"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 40)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 22
+theme_override_styles/hover = SubResource("StyleBoxFlat_cchwo")
+theme_override_styles/normal = SubResource("StyleBoxFlat_2go0h")
 text = "Cerrar sesión"
 
 [node name="GridContainer" type="GridContainer" parent="VBoxContainer/PanelContainerProfile/MarginContainer/VBoxContainer2"]
@@ -255,45 +321,79 @@ horizontal_alignment = 1
 
 [node name="ButtonCanjear" type="Button" parent="VBoxContainer/PanelContainerProfile/MarginContainer/VBoxContainer2"]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(280, 60)
 layout_mode = 2
 size_flags_horizontal = 4
 theme_override_font_sizes/font_size = 28
+theme_override_styles/hover = SubResource("StyleBoxFlat_ku7jm")
+theme_override_styles/normal = SubResource("StyleBoxFlat_irqsq")
 text = "Canjear puntos"
 
 [node name="PanelContainerStore" type="PanelContainer" parent="VBoxContainer" node_paths=PackedStringArray("main")]
 unique_name_in_owner = true
 visible = false
-custom_minimum_size = Vector2(630, 307)
+custom_minimum_size = Vector2(630, 500)
 layout_mode = 2
-script = ExtResource("4_qq3g2")
+script = ExtResource("8_gva3u")
 main = NodePath("../..")
 
-[node name="MarginContainer2" type="MarginContainer" parent="VBoxContainer/PanelContainerStore"]
+[node name="MarginContainer" type="MarginContainer" parent="VBoxContainer/PanelContainerStore"]
 layout_mode = 2
 theme_override_constants/margin_left = 30
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 30
+theme_override_constants/margin_bottom = 30
 
-[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainerStore/MarginContainer2"]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/PanelContainerStore/MarginContainer"]
 layout_mode = 2
 
-[node name="ButtonGoback" type="Button" parent="VBoxContainer/PanelContainerStore/MarginContainer2/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer/PanelContainerStore/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="LabelStoreName" type="Label" parent="VBoxContainer/PanelContainerStore/MarginContainer/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 2
+theme_override_constants/line_spacing = 50
+text = "TIENDA"
+label_settings = SubResource("LabelSettings_04f2k")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ButtonGoback" type="Button" parent="VBoxContainer/PanelContainerStore/MarginContainer/VBoxContainer/HBoxContainer"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 50)
 layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 4
 theme_override_font_sizes/font_size = 22
+theme_override_styles/hover = SubResource("StyleBoxFlat_hglgy")
+theme_override_styles/normal = SubResource("StyleBoxFlat_dnece")
 text = "VOLVER"
 
-[node name="HSeparator" type="HSeparator" parent="VBoxContainer/PanelContainerStore/MarginContainer2/VBoxContainer"]
+[node name="HSeparator" type="HSeparator" parent="VBoxContainer/PanelContainerStore/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 10
 
-[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/PanelContainerStore/MarginContainer2/VBoxContainer"]
+[node name="ScrollContainer" type="ScrollContainer" parent="VBoxContainer/PanelContainerStore/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 180)
 layout_mode = 2
-script = ExtResource("5_rxgtb")
+size_flags_vertical = 3
+script = ExtResource("9_dnece")
 
-[node name="VBoxContainerOptionItem" type="VBoxContainer" parent="VBoxContainer/PanelContainerStore/MarginContainer2/VBoxContainer/ScrollContainer"]
+[node name="VBoxContainerOptionItem" type="VBoxContainer" parent="VBoxContainer/PanelContainerStore/MarginContainer/VBoxContainer/ScrollContainer"]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_constants/separation = 10
+theme_override_constants/separation = 15
+alignment = 1
+
+[node name="OptionItem" parent="VBoxContainer/PanelContainerStore/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainerOptionItem" instance=ExtResource("10_2rg4d")]
+layout_mode = 2
+
+[node name="OptionItem2" parent="VBoxContainer/PanelContainerStore/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainerOptionItem" instance=ExtResource("10_2rg4d")]
+layout_mode = 2
+
+[node name="OptionItem3" parent="VBoxContainer/PanelContainerStore/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainerOptionItem" instance=ExtResource("10_2rg4d")]
+layout_mode = 2
+
+[node name="OptionItem4" parent="VBoxContainer/PanelContainerStore/MarginContainer/VBoxContainer/ScrollContainer/VBoxContainerOptionItem" instance=ExtResource("10_2rg4d")]
+layout_mode = 2

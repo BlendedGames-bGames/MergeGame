@@ -28,13 +28,16 @@ func _connect_signals():
 	board.item_selected.connect(itemdata.show_item)
 	itemdata.item_sold.connect(board.delete_item_to_grid)
 	
+	# Limpiar la selección cuando el ítem eliminado era el seleccionado.
+	board.item_about_to_be_deleted.connect(itemdata.clear_selection_if_deleted)
+	
 	# Señales de grid e itemdata para contentscrollview
 	board.grid_updated.connect(contentscrollview._on_grid_updated)
 	itemdata.grid_updated.connect(contentscrollview._on_grid_updated)
 	
 '''Método que busca referencias'''
 func _init_references():
-	panel_store = header.get_node("LoggerLSG/VBoxContainer/PanelContainerStore")
+	panel_store = header.get_node("StoreLSG/VBoxContainer/PanelContainerStore")
 	
 '''Método que carga mundo'''
 func _load_world():
@@ -43,9 +46,14 @@ func _load_world():
 		return
 
 	# Usar directamente el world_config ya cargado
-	_on_world_loaded()
-
+	await _on_world_loaded()
 	
+	if get_tree():
+		await get_tree().process_frame
+		await get_tree().process_frame
+
+	#ManagerBenchmark.on_board_ready(board) # esto es para pruebas
+
 func _on_world_loaded():
 	Manageruser.load_global()
 	Managernarrative.load_story()
@@ -65,6 +73,7 @@ func _on_world_loaded():
 	board.sync_ui()
 	inv.sync_inventory_ui()
 	contentscrollview.update_change_icon()
+
 	
 '''Método que configura la grilla de MAIN e INVENTORY'''
 func _setup_grids() -> void:
@@ -90,6 +99,7 @@ func _setup_grids() -> void:
 	itemdata.closed_modal_info.connect(modal_info_item.closed_modal)
 	
 	contentscrollview.open_modal_info_item.connect(modal_info_item.open_modal)
+	contentscrollview.closed_modal_info_item.connect(modal_info_item.closed_modal)
 	
 	# Conectar señales entre grillas
 	inv.item_to_grid.connect(board.add_item_to_grid)

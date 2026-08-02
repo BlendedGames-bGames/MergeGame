@@ -141,6 +141,9 @@ func serialize() -> Array:
 			if item is LimitedGenerator:
 				item_data["uses_current"] = item.uses_current
 				
+			if item is ItemCooldownReducer:
+				item_data["reduction"] = item.reduction
+				
 			data.append(item_data)	
 	return data
 	
@@ -153,12 +156,10 @@ func deserialize(data: Array, world: WorldConfig) -> void:
 		var item_data = data[i]
 		
 		if item_data == null:
-			
 			set_item_array(i, null)
 			continue
 			
 		var id: String = item_data.get("id", "")
-		
 		if id == "":
 			push_error("deserialize: item sin id en índice " + str(i))
 			continue
@@ -184,13 +185,15 @@ func deserialize(data: Array, world: WorldConfig) -> void:
 
 			if item_data.has("cooldown_end_time"):
 				new_item.cooldown_end_time = float(item_data["cooldown_end_time"])
-			
 			new_item.initialize_runtime()
 			
 		if new_item is LimitedGenerator:
 			if item_data.has("uses_current"):
 				new_item.uses_current = item_data["uses_current"]
-				
 			new_item.initialize_runtime()
+			
+		if new_item is ItemCooldownReducer:
+			if item_data.has("reduction"):
+				new_item.reduction = item_data["reduction"]
 			
 		set_item_array(i, new_item)

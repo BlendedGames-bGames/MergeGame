@@ -72,8 +72,8 @@ func _on_remaining_token(result: int, response_code: int, headers: PackedStringA
 			var bandera = segundos > 0
 			emit_signal("remaining_success", bandera)
 
-			# Umbral de seguridad: si quedan menos de 300 segundos (~5 min), refrescar
-			if segundos < 300:
+			# Umbral de seguridad: si quedan menos de 600 segundos (~10 min), refrescar
+			if segundos < 600:
 				print("Token cerca de expirar, refrescando automáticamente…")
 				var token = load_session_secure()["token"]
 				if token != "":
@@ -101,9 +101,9 @@ func _on_refresh_token(result: int, response_code: int, headers: PackedStringArr
 			emit_signal("refresh_success", true)
 
 			# Log opcional
-			print("Nuevo token guardado, expira en: %s segundos" % data["expires_in_seconds"])
-			print("Expira en fecha: %s" % data["expires_at"])
-			print("Player: %s (%s)" % [name, player_id])
+			#print("Nuevo token guardado, expira en: %s segundos" % data["expires_in_seconds"])
+			#print("Expira en fecha: %s" % data["expires_at"])
+			#print("Player: %s (%s)" % [name, player_id])
 		else:
 			emit_signal("refresh_failed", false)
 	else:

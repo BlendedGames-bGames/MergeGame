@@ -24,7 +24,7 @@ func _ready():
 func get_status_server():
 	if req_health.get_http_client_status() == HTTPClient.STATUS_REQUESTING:
 		return
-	var url = "%s/health" % [baseUrl]
+	var url = "%s/api/health" % [baseUrl]
 	req_health.request(url)
 
 func get_start_info(story_id: int):

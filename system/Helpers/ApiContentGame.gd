@@ -7,7 +7,7 @@ var baseUrlContent = "https://aracelyu.github.io/game-world-data/"
 var cache_textures: Dictionary = {}
 
 # gestor de descargar
-const MAX_DOWNLOADS := 8
+const MAX_DOWNLOADS := 64
 var _download_queue: Array = [] # cosa de descargas
 var _active_downloads := 0
 var _completed_downloads := 0

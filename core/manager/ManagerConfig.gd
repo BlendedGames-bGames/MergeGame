@@ -28,7 +28,45 @@ func get_items():
 func is_world_empty():
 	return world_config == null
 
-func get_id_world():
+func get_id_world() -> int:
 	if is_world_empty():
-		return null
+		return -1
 	return world_config.id_world
+
+
+'''Método para seleccionar un mundo que ya fue descargado y procesado'''
+func select_loaded_world(id_world: int) -> bool:
+	for entry in config.list_worlds:
+		if not entry is Dictionary:
+			continue
+
+		var candidate = entry["world_config"]
+
+		if candidate == null:
+			continue
+
+		if not candidate is WorldConfig:
+			continue
+
+		if candidate.id_world == id_world:
+			world_config = candidate
+
+			print(
+				"ManagerConfig: mundo seleccionado: ",
+				id_world
+			)
+			
+			config.current_world_dir = entry["dir"]
+			config.current_characters_dir = entry["characters"]
+			config.current_backgrounds_dir = entry["background"]
+			config.current_items_dir = entry["items"]
+			config.current_other_dir = entry["other"]
+
+			return true
+
+	push_error(
+		"No se encontró WorldConfig para el mundo %s"
+		% id_world
+	)
+
+	return false
