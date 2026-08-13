@@ -68,12 +68,12 @@ func _notification(what: int) -> void:
 		NOTIFICATION_WM_CLOSE_REQUEST:
 			print("Aplicación cerrándose")
 			# Limpiar selección de mundo
-			config.current_world_res = ""
-			config.current_world_dir = ""
-			config.current_characters_dir = ""
-			config.current_backgrounds_dir = ""
-			config.current_items_dir = ""
-			config.current_other_dir = ""
+			global.current_world_res = ""
+			global.current_world_dir = ""
+			global.current_characters_dir = ""
+			global.current_backgrounds_dir = ""
+			global.current_items_dir = ""
+			global.current_other_dir = ""
 			quit_requested.emit()
 			is_running = false
 			app_exit_detected.emit()

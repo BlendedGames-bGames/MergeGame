@@ -175,8 +175,8 @@ func populate_grid_from_config(tipo: int) -> void:
 		GridType.INVENTORY:
 			layout = ManagerConfig.world_config.grid_inventory_layout.grid_config
 			
-	print("POBLAR MUNDO: ", ManagerConfig.world_config.name_world)
 	# Poblar slots con items del layout
+	print("LAYOUT DE LARGO:", layout.size())
 	for slot_config in layout:
 		var slot: int = slot_config.slot
 		var id: String = slot_config.id
@@ -239,25 +239,23 @@ func get_item_from_config(id: String) -> ItemBase:
 	
 '''Método que recupera un save'''
 func _get_save_filename(id_world: int) -> String:
-	return "user://savegame_world_%s.tres" % str(id_world)
+	return "user://savegame_world_%s.cfg" % str(id_world)
+
 
 '''Método que identifica si se tiene que cargar o guardar'''
 func _load_or_create_save(id_world: int) -> SaveGame:
 	var filename := _get_save_filename(id_world)
 
 	if FileAccess.file_exists(filename):
-		var loaded = ResourceLoader.load(
-			filename,
-			"",
-			ResourceLoader.CACHE_MODE_IGNORE
-		)
+		var existing_save := SaveGame.new()
+		existing_save.world_id = id_world
+		return existing_save
 
-		if loaded is SaveGame:
-			return loaded
-		push_warning("El archivo existente no es un SaveGame válido")
+	# no existe archivo
 	var new_save := SaveGame.new()
 	new_save.world_id = id_world
 	return new_save
+
 	
 '''Método para salvar progreso de la grilla'''
 func save_game() -> bool:
@@ -279,21 +277,23 @@ func save_game() -> bool:
 	var main_serialized: Array = main_grid.serialize()
 	var inv_serialized: Array = inv_grid.serialize()
 
-	# Se carga el SaveGame anterior, no se crea uno vacío.
 	var save := _load_or_create_save(id_world)
-
 	save.world_id = id_world
 	save.grid_main_data = main_serialized
 	save.grid_inventory_data = inv_serialized
 	save.stack_data = ManagerStack.serialize()
 	save.orders_data = Managerorder.serialize()
 
-	# Cuando tengas un método de serialización para las tareas:
-	# save.task_data = ManagerTask.serialize()
-
 	var filename := _get_save_filename(id_world)
-	var err := ResourceSaver.save(save, filename)
 
+	var config = ConfigFile.new()
+	config.set_value("save", "world_id", save.world_id)
+	config.set_value("save", "grid_main_data", save.grid_main_data)
+	config.set_value("save", "grid_inventory_data", save.grid_inventory_data)
+	config.set_value("save", "stack_data", save.stack_data)
+	config.set_value("save", "orders_data", save.orders_data)
+
+	var err := config.save_encrypted_pass(filename, global.ENCRYPTION_KEY)
 	if err != OK:
 		push_error("Error al guardar juego: %s" % str(err))
 		return false
@@ -301,9 +301,7 @@ func save_game() -> bool:
 	print("Juego guardado: ", filename)
 	return true
 
-
-
-'''Método para cargar progreso de la grilla'''
+'''Método para traer los datos'''
 func load_game() -> void:
 	cancel_pending_save()
 	is_loading_game = true
@@ -317,21 +315,22 @@ func load_game() -> void:
 	var id_world := ManagerConfig.get_id_world()
 	var filename := _get_save_filename(id_world)
 
-	if not FileAccess.file_exists(filename):
+	var config = ConfigFile.new()
+	var err = config.load_encrypted_pass(filename, global.ENCRYPTION_KEY)
+	if err != OK:
 		print("NO HAY SAVE para este mundo: ", filename)
 		is_loading_game = false
 		return
 
-	var resource = ResourceLoader.load(filename,"",ResourceLoader.CACHE_MODE_IGNORE)
-	if not resource is SaveGame:
-		push_error("El archivo de guardado no es válido")
-		is_loading_game = false
-		return
+	var save = SaveGame.new()
+	save.world_id = config.get_value("save", "world_id", -1)
+	save.grid_main_data = config.get_value("save", "grid_main_data", [])
+	save.grid_inventory_data = config.get_value("save", "grid_inventory_data", [])
+	save.stack_data = config.get_value("save", "stack_data", [])
+	save.orders_data = config.get_value("save", "orders_data", [])
 
-	var save := resource as SaveGame
-
-	get_grid(GridType.MAIN).deserialize(save.grid_main_data,ManagerConfig.world_config)
-	get_grid(GridType.INVENTORY).deserialize(save.grid_inventory_data,ManagerConfig.world_config)
+	get_grid(GridType.MAIN).deserialize(save.grid_main_data, ManagerConfig.world_config)
+	get_grid(GridType.INVENTORY).deserialize(save.grid_inventory_data, ManagerConfig.world_config)
 
 	ManagerStack.deserialize(save.stack_data)
 	Managerorder.deserialize(save.orders_data)
@@ -343,6 +342,7 @@ func load_game() -> void:
 
 	is_loading_game = false
 	print("Juego cargado del mundo: world_%s" % id_world)
+
 
 func request_save() -> void:
 	if ManagerBenchmark.should_skip_game_save():

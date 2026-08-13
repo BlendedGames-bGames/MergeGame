@@ -8,12 +8,12 @@ class_name Main
 
 func _ready() -> void:
 	# Resetear rutas globales
-	config.current_world_res = ""
-	config.current_world_dir = ""
-	config.current_characters_dir = ""
-	config.current_backgrounds_dir = ""
-	config.current_items_dir = ""
-	config.current_other_dir = ""
+	global.current_world_res = ""
+	global.current_world_dir = ""
+	global.current_characters_dir = ""
+	global.current_backgrounds_dir = ""
+	global.current_items_dir = ""
+	global.current_other_dir = ""
 	ManagerConfig.world_config = null # limpiar referencia
 
 	_create_world_cards()
@@ -21,9 +21,8 @@ func _ready() -> void:
 	btn_open_tutorial.pressed.connect(_open_tutorial)
 
 func _create_world_cards() -> void:
-	print("Entrar a crear cartas")
 	var world_card_scene = preload("res://ui/main/WorldCard.tscn")
-	for world_data in config.list_worlds:
+	for world_data in global.list_worlds:
 		var card = world_card_scene.instantiate()
 		vboxcontainer.add_child(card)
 		
@@ -38,14 +37,14 @@ func _create_world_cards() -> void:
 		
 
 func _on_world_selected(world_config: WorldConfig):
-	for world_data in config.list_worlds:
+	for world_data in global.list_worlds:
 		if world_data["world_config"] == world_config:
 			# Actualizar rutas globales desde el entry
-			config.current_world_dir = world_data["dir"]
-			config.current_characters_dir = world_data["characters"]
-			config.current_backgrounds_dir = world_data["background"]
-			config.current_items_dir = world_data["items"]
-			config.current_other_dir = world_data["other"]
+			global.current_world_dir = world_data["dir"]
+			global.current_characters_dir = world_data["characters"]
+			global.current_backgrounds_dir = world_data["background"]
+			global.current_items_dir = world_data["items"]
+			global.current_other_dir = world_data["other"]
 
 			# Asignar world_config directamente
 			ManagerConfig.world_config = world_config

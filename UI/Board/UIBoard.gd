@@ -52,7 +52,7 @@ func _load_world():
 		await get_tree().process_frame
 		await get_tree().process_frame
 
-	#ManagerBenchmark.on_board_ready(board) # esto es para pruebas
+	ManagerBenchmark.on_board_ready(board) # esto es para pruebas
 
 func _on_world_loaded():
 	Manageruser.load_global()

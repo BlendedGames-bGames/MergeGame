@@ -115,12 +115,12 @@ func save_session_secure(token: String, player_id: int, name: String) -> void:
 	config.set_value("auth", "token", token)
 	config.set_value("auth", "player_id", player_id)
 	config.set_value("auth", "name", name)	
-	config.save_encrypted_pass("user://auth.cfg", "clave_secreta_segura")
+	config.save_encrypted_pass("user://auth.cfg", "gQyaya3v1biB")
 
 '''Método que trae la información guardada en save'''
 func load_session_secure() -> Dictionary:
 	var config = ConfigFile.new()
-	var err = config.load_encrypted_pass("user://auth.cfg", "clave_secreta_segura")
+	var err = config.load_encrypted_pass("user://auth.cfg", "gQyaya3v1biB")
 	if err == OK:
 		return {
 			"token": config.get_value("auth", "token", ""),
@@ -135,6 +135,6 @@ func clear_session() -> void:
 	config.set_value("auth", "token", "")
 	config.set_value("auth", "player_id", -1)
 	config.set_value("auth", "name", "")
-	var err = config.save_encrypted_pass("user://auth.cfg","clave_secreta_segura")
+	var err = config.save_encrypted_pass("user://auth.cfg","gQyaya3v1biB")
 	if err != OK:
 		push_error("Error al limpiar sesión: %s" % err)

@@ -1,8 +1,6 @@
 extends Node
 # ManagerLogger
 
-
-
 # --- VARIABLES DE SESIÓN 
 var total_points_earned : int = 0
 var total_points_spent : int = 0
@@ -133,10 +131,10 @@ func _send_energy_log():
 	# Se prepara el payload
 	var payload = {
 		"player_id": ManagerSession.user_data.get("id_players", -1),
-		"videogame_id": ManagerApi.api_core.ID_GAME,
+		"videogame_id": global.ID_GAME,
 		"session_start": data.start,
 		"session_end": data.end,
-		"mod_version": str(ManagerApi.api_core.VERSION),
+		"mod_version": str(global.VERSION),
 		"total_points_earned": data.points_earned,
 		"total_points_spent": data.points_spent,
 		"redemptions_count": data.redemptions,
@@ -186,44 +184,39 @@ func reset_session_metrics():
 	total_points_spent = 0
 	redemptions_count = 0
 
-'''Método para cargar datos'''
+# --- MÉTODOS DE SAVE ENCRIPTADO ---
 func load_save_data():
-	var file_path = "user://save_logger.tres"
+	var file_path = "user://save_logger.cfg"
+	var config = ConfigFile.new()
+	var err = config.load_encrypted_pass(file_path, global.ENCRYPTION_KEY)
 	
-	if not FileAccess.file_exists(file_path):
+	if err != OK:
 		print("No se encontró archivo de logs previo, iniciando sesión limpia.")
 		return
 	
-	# cargar
-	var save = load(file_path) as SaveLogger
+	pending_energy = config.get_value("logger", "pending_energy", 0.0)
+	pending_actions = config.get_value("logger", "pending_actions", 0)
+	batch_start_energy = config.get_value("logger", "batch_start_energy", 0.0)
+	batch_start_time = config.get_value("logger", "batch_start_time", "")
 	
-	# rellenar
-	if save:
-		pending_energy = save.pending_energy
-		pending_actions = save.pending_actions
-		batch_start_energy = save.batch_start_energy
-		batch_start_time = save.batch_start_time
-		
-		# Recuperamos también los puntos
-		total_points_earned = save.total_points_earned
-		total_points_spent = save.total_points_spent
-		redemptions_count = save.redemptions_count
-		
-		print("Datos del logger recuperados con éxito.")
-	else:
-		push_error("Error: No se pudo cargar el archivo save_logger.tres. El formato podría ser incorrecto.")
+	total_points_earned = config.get_value("logger", "total_points_earned", 0)
+	total_points_spent = config.get_value("logger", "total_points_spent", 0)
+	redemptions_count = config.get_value("logger", "redemptions_count", 0)
+	
+	print("Datos del logger recuperados con éxito.")
 
-'''Método para guardar datos'''
 func update_save_file():
-	var save = load("user://save_logger.tres") as SaveLogger
-	if not save: save = SaveLogger.new()
+	var file_path = "user://save_logger.cfg"
+	var config = ConfigFile.new()
 	
-	save.pending_energy = pending_energy
-	save.pending_actions = pending_actions
-	save.batch_start_energy = batch_start_energy
-	save.batch_start_time = batch_start_time
-	save.total_points_earned = total_points_earned
-	save.total_points_spent = total_points_spent
-	save.redemptions_count = redemptions_count
+	config.set_value("logger", "pending_energy", pending_energy)
+	config.set_value("logger", "pending_actions", pending_actions)
+	config.set_value("logger", "batch_start_energy", batch_start_energy)
+	config.set_value("logger", "batch_start_time", batch_start_time)
+	config.set_value("logger", "total_points_earned", total_points_earned)
+	config.set_value("logger", "total_points_spent", total_points_spent)
+	config.set_value("logger", "redemptions_count", redemptions_count)
 	
-	ResourceSaver.save(save, "user://save_logger.tres")
+	var err = config.save_encrypted_pass(file_path, global.ENCRYPTION_KEY)
+	if err != OK:
+		push_error("Error al guardar logger: %s" % str(err))

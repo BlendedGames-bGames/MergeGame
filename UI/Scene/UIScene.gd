@@ -18,8 +18,8 @@ var cache: Dictionary = {}
 var usage_order: Array = []
 var max_size: int = 100
 
-var ruta_characters = config.current_characters_dir
-var ruta_backgrounds = config.current_backgrounds_dir
+var ruta_characters = global.current_characters_dir
+var ruta_backgrounds = global.current_backgrounds_dir
 
 var normal_font: Font
 var italic_font: Font
@@ -309,7 +309,7 @@ func _set_background(name: String):
 	if current_background == name:
 		return
 
-	var path = config.current_backgrounds_dir + name
+	var path = global.current_backgrounds_dir + name
 	print("path: ", path)
 	var tex = await get_texture(path) # aquí entra el caché
 	if tex:
@@ -343,7 +343,7 @@ func _update_progress(save):
 	if current_background != "" and save.current_background != current_background:
 		save.current_background = current_background
 		
-	var path = config.current_backgrounds_dir + current_background
+	var path = global.current_backgrounds_dir + current_background
 	var tex : Texture2D = await ManagerApi.api_content_game.load_image_from_url(path)
 	
 	if tex != null:

@@ -16,10 +16,10 @@ func load_world_with_json(data: Dictionary, world_entry: Dictionary) -> WorldCon
 	world.id_world = data.get("id_world", 0)
 	world.name_world = data.get("name_world", "???")
 	world.story_id = data.get("story_id", -1)
-	world.grid_main_ancho = config.MAIN_ANCHO
-	world.grid_main_largo = config.MAIN_LARGO
-	world.grid_inventory_ancho = config.INV_ANCHO
-	world.grid_inventory_largo = config.INV_LARGO
+	world.grid_main_ancho = global.MAIN_ANCHO
+	world.grid_main_largo = global.MAIN_LARGO
+	world.grid_inventory_ancho = global.INV_ANCHO
+	world.grid_inventory_largo = global.INV_LARGO
 	
 	# Crear la tienda
 	world.store_lsg = Store.new()

@@ -36,7 +36,9 @@ func get_id_world() -> int:
 
 '''Método para seleccionar un mundo que ya fue descargado y procesado'''
 func select_loaded_world(id_world: int) -> bool:
-	for entry in config.list_worlds:
+	
+	for entry in global.list_worlds:
+		print("LISTA DE MUNDOS:\n", entry)
 		if not entry is Dictionary:
 			continue
 
@@ -56,11 +58,11 @@ func select_loaded_world(id_world: int) -> bool:
 				id_world
 			)
 			
-			config.current_world_dir = entry["dir"]
-			config.current_characters_dir = entry["characters"]
-			config.current_backgrounds_dir = entry["background"]
-			config.current_items_dir = entry["items"]
-			config.current_other_dir = entry["other"]
+			global.current_world_dir = entry["dir"]
+			global.current_characters_dir = entry["characters"]
+			global.current_backgrounds_dir = entry["background"]
+			global.current_items_dir = entry["items"]
+			global.current_other_dir = entry["other"]
 
 			return true
 

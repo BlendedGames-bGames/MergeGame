@@ -28,16 +28,16 @@ const BENCHMARK_DIRECTORY := "user://benchmark"
 const SCENARIO_DIRECTORY := "user://benchmark/scenarios"
 const RESULT_DIRECTORY := "user://benchmark/results"
 
-const SCENARIO_NAME := "prueba_world2test_1_minuto_v2"
+const SCENARIO_NAME := "prueba_world2test_2_minutos"
 const SCENARIO_PATH := SCENARIO_DIRECTORY + "/" + SCENARIO_NAME + ".json"
-const METRICS_PATH := RESULT_DIRECTORY + "/metricas_grid_sesion_cl.csv"
+const METRICS_PATH := RESULT_DIRECTORY + "/android_bateria_metricas_grid_normal.csv"
 
 const SCENARIO_VERSION := 2
-const RECORD_DURATION_SECONDS := 60.0
-const RECORD_DURATION_MS := 60_000
-const TOTAL_ITERATIONS := 20 # número de iteraciones
-const WARMUP_SECONDS := 2.0
-const REST_SECONDS := 30.0 # segundos de descansos
+const RECORD_DURATION_SECONDS := 120.0
+const RECORD_DURATION_MS := 120_000
+const TOTAL_ITERATIONS := 20
+const WARMUP_SECONDS := 5.0
+const REST_SECONDS := 60.0
 const SAMPLE_INTERVAL_SECONDS := 1.0
 const BENCHMARK_SEED := 123456
 
@@ -753,21 +753,41 @@ func _delete_file_if_exists(path: String) -> bool:
 func _ensure_metrics_file() -> bool:
 	if FileAccess.file_exists(METRICS_PATH):
 		return true
-	var file := FileAccess.open(METRICS_PATH, FileAccess.WRITE)
+
+	var file := FileAccess.open(
+		METRICS_PATH,
+		FileAccess.WRITE
+	)
+
 	if file == null:
+		push_error(
+			"No se pudo crear el CSV %s. Error: %s"
+			% [
+				METRICS_PATH,
+				error_string(
+					FileAccess.get_open_error()
+				)
+			]
+		)
 		return false
-	file.store_csv_line(PackedStringArray([
-		"Tiempo_s",
-		"FPS",
-		"Memoria_RAM_MB",
-		"CPU_ms",
-		"Memoria_GPU_MB",
-		"Iteracion",
-		"Bateria_movil_porcentaje",
-		"Bateria_mAh",
-		"Corriente_mA",
-		"Energia_Wh"
-	]))
+
+	file.store_csv_line(
+		PackedStringArray([
+			"Tiempo_s",
+			"FPS",
+			"Memoria_RAM_MB",
+			"CPU_ms",
+			"Memoria_GPU_MB",
+			"Iteracion",
+			"Bateria_movil_porcentaje",
+			"Bateria_mAh",
+			"Corriente_mA",
+			"Corriente_promedio_mA",
+			"Energia_Wh",
+			"Bateria_cargando"
+		])
+	)
+
 	file.close()
 	return true
 
@@ -788,27 +808,54 @@ func _collect_metric_frame(delta: float) -> void:
 		_flush_metric_sample()
 
 func _flush_metric_sample() -> void:
-	if _sample_frame_count <= 0 or _sample_elapsed_seconds <= 0.0:
+	if _sample_frame_count <= 0:
+		return
+
+	if _sample_elapsed_seconds <= 0.0:
 		return
 
 	var elapsed_seconds := float(
-		Time.get_ticks_msec() - _measurement_start_ms
+		Time.get_ticks_msec()
+		- _measurement_start_ms
 	) / 1000.0
-	var fps := float(_sample_frame_count) / _sample_elapsed_seconds
-	var average_cpu_ms := _sample_cpu_ms_sum / float(_sample_frame_count)
 
-	_metric_rows.append(PackedFloat64Array([
-		elapsed_seconds,
-		fps,
-		_get_ram_memory_mb(),
-		average_cpu_ms,
-		_get_gpu_memory_mb(),
-		float(_current_iteration),
-		_get_battery_percent(),
-		_get_battery_charge_counter(),
-		_get_battery_current_now(),
-		_get_battery_energy_counter()
-	]))
+	var fps := (
+		float(_sample_frame_count)
+		/ _sample_elapsed_seconds
+	)
+
+	var average_cpu_ms := (
+		_sample_cpu_ms_sum
+		/ float(_sample_frame_count)
+	)
+
+	var ram_mb := _get_ram_memory_mb()
+	var gpu_mb := _get_gpu_memory_mb()
+
+	# Métricas Android.
+	var battery_percent := _get_battery_percent()
+	var battery_mah := _get_battery_charge_counter()
+	var current_now_ma := _get_battery_current_now()
+	var current_average_ma := _get_battery_current_average()
+	var energy_wh := _get_battery_energy_counter()
+	var battery_charging := _get_battery_is_charging()
+
+	_metric_rows.append(
+		PackedFloat64Array([
+			elapsed_seconds,
+			fps,
+			ram_mb,
+			average_cpu_ms,
+			gpu_mb,
+			float(_current_iteration),
+			battery_percent,
+			battery_mah,
+			current_now_ma,
+			current_average_ma,
+			energy_wh,
+			battery_charging
+		])
+	)
 
 	_sample_elapsed_seconds = 0.0
 	_sample_frame_count = 0
@@ -863,51 +910,229 @@ func _get_gpu_memory_mb() -> float:
 		return UNAVAILABLE_VALUE
 	return memory_bytes * BYTES_TO_MB
 
+# ================================================================
+# MÉTRICAS DE BATERÍA ANDROID
+# ================================================================
+
+# Android devuelve Integer.MIN_VALUE cuando una propiedad int
+# no está disponible (para targetSdk >= Android 9 / API 28).
+const ANDROID_INT_MIN: int = -2147483648
+
+# getLongProperty() devuelve Long.MIN_VALUE si la propiedad
+# no está soportada.
+const ANDROID_LONG_MIN: int = -9223372036854775807 - 1
+
+
+func _android_battery_available() -> bool:
+	return (
+		OS.get_name() == "Android"
+		and _android_battery_manager != null
+		and _android_battery_class != null
+	)
+
+
+# ------------------------------------------------
+# PORCENTAJE DE BATERÍA
+# ------------------------------------------------
+# Devuelve:
+#   0–100 = porcentaje restante
+#   NAN   = no disponible
+#
+# BATTERY_PROPERTY_CAPACITY ya viene expresado
+# como porcentaje entero.
 func _get_battery_percent() -> float:
-	if OS.get_name() != "Android":
-		return UNAVAILABLE_VALUE
-	if _android_battery_manager == null or _android_battery_class == null:
-		return UNAVAILABLE_VALUE
+	if not _android_battery_available():
+		return NAN
 
-	var property_id = _android_battery_class.BATTERY_PROPERTY_CAPACITY
-	var capacity = _android_battery_manager.getIntProperty(property_id)
+	var property_id = (
+		_android_battery_class
+		.BATTERY_PROPERTY_CAPACITY
+	)
+
+	var raw_value: int = int(
+		_android_battery_manager.getIntProperty(
+			property_id
+		)
+	)
+
 	if _consume_java_exception():
-		return UNAVAILABLE_VALUE
+		return NAN
 
-	var result := float(capacity)
-	if result < 0.0 or result > 100.0:
-		return UNAVAILABLE_VALUE
-	return result
+	if raw_value == ANDROID_INT_MIN:
+		return NAN
 
+	if raw_value < 0 or raw_value > 100:
+		return NAN
+
+	return float(raw_value)
+
+
+# ------------------------------------------------
+# CARGA RESTANTE DE LA BATERÍA
+# ------------------------------------------------
+# Android entrega µAh.
+# Se transforma aquí a mAh para que el CSV quede:
+#
+# Bateria_mAh
+#
+# IMPORTANTE:
+# esto NO es "consumo".
+# Es la carga restante en ese instante.
 func _get_battery_charge_counter() -> float:
-	if OS.get_name() != "Android" or _android_battery_manager == null:
-		return UNAVAILABLE_VALUE
-	var property_id = _android_battery_class.BATTERY_PROPERTY_CHARGE_COUNTER
-	var charge = _android_battery_manager.getIntProperty(property_id)
-	if _consume_java_exception():
-		return UNAVAILABLE_VALUE
-	# µAh → mAh
-	return float(charge) / 1000.0
+	if not _android_battery_available():
+		return NAN
 
+	var property_id = (
+		_android_battery_class
+		.BATTERY_PROPERTY_CHARGE_COUNTER
+	)
+
+	var charge_uah: int = int(
+		_android_battery_manager.getIntProperty(
+			property_id
+		)
+	)
+
+	if _consume_java_exception():
+		return NAN
+
+	if charge_uah == ANDROID_INT_MIN:
+		return NAN
+
+	# Una carga restante negativa no tiene sentido.
+	if charge_uah < 0:
+		return NAN
+
+	# µAh -> mAh
+	return float(charge_uah) / 1000.0
+
+
+# ------------------------------------------------
+# CORRIENTE INSTANTÁNEA
+# ------------------------------------------------
+# Android entrega µA.
+#
+# Valores negativos:
+#   batería descargándose
+#
+# Valores positivos:
+#   batería cargándose
+#
+# NO se debe rechazar un valor por ser negativo.
 func _get_battery_current_now() -> float:
-	if OS.get_name() != "Android" or _android_battery_manager == null:
-		return UNAVAILABLE_VALUE
-	var property_id = _android_battery_class.BATTERY_PROPERTY_CURRENT_NOW
-	var current = _android_battery_manager.getIntProperty(property_id)
-	if _consume_java_exception():
-		return UNAVAILABLE_VALUE
-	# µA → mA
-	return float(current) / 1000.0
+	if not _android_battery_available():
+		return NAN
 
-func _get_battery_energy_counter() -> float:
-	if OS.get_name() != "Android" or _android_battery_manager == null:
-		return UNAVAILABLE_VALUE
-	var property_id = _android_battery_class.BATTERY_PROPERTY_ENERGY_COUNTER
-	var energy = _android_battery_manager.getIntProperty(property_id)
+	var property_id = (
+		_android_battery_class
+		.BATTERY_PROPERTY_CURRENT_NOW
+	)
+
+	var current_ua: int = int(
+		_android_battery_manager.getIntProperty(
+			property_id
+		)
+	)
+
 	if _consume_java_exception():
-		return UNAVAILABLE_VALUE
-	# nWh → Wh
-	return float(energy) / 1_000_000_000.0
+		return NAN
+
+	if current_ua == ANDROID_INT_MIN:
+		return NAN
+
+	# µA -> mA
+	return float(current_ua) / 1000.0
+
+
+# ------------------------------------------------
+# CORRIENTE PROMEDIO CALCULADA POR EL DISPOSITIVO
+# ------------------------------------------------
+# Útil como métrica secundaria de validación.
+#
+# Android NO garantiza cuál es la ventana temporal
+# utilizada para calcular este promedio.
+func _get_battery_current_average() -> float:
+	if not _android_battery_available():
+		return NAN
+
+	var property_id = (
+		_android_battery_class
+		.BATTERY_PROPERTY_CURRENT_AVERAGE
+	)
+
+	var current_ua: int = int(
+		_android_battery_manager.getIntProperty(
+			property_id
+		)
+	)
+
+	if _consume_java_exception():
+		return NAN
+
+	if current_ua == ANDROID_INT_MIN:
+		return NAN
+
+	# µA -> mA
+	return float(current_ua) / 1000.0
+
+
+# ------------------------------------------------
+# ENERGÍA RESTANTE
+# ------------------------------------------------
+# Android entrega BATTERY_PROPERTY_ENERGY_COUNTER
+# como LONG en nWh.
+#
+# Por eso debe utilizarse getLongProperty(),
+# NO getIntProperty().
+func _get_battery_energy_counter() -> float:
+	if not _android_battery_available():
+		return NAN
+
+	var property_id = (
+		_android_battery_class
+		.BATTERY_PROPERTY_ENERGY_COUNTER
+	)
+
+	var energy_nwh: int = int(
+		_android_battery_manager.getLongProperty(
+			property_id
+		)
+	)
+
+	if _consume_java_exception():
+		return NAN
+
+	if energy_nwh == ANDROID_LONG_MIN:
+		return NAN
+
+	if energy_nwh < 0:
+		return NAN
+
+	# nWh -> Wh
+	return float(energy_nwh) / 1_000_000_000.0
+
+
+# ------------------------------------------------
+# COMPROBACIÓN DE CARGA
+# ------------------------------------------------
+# 0 = no cargando
+# 1 = cargando
+# NAN = no disponible
+#
+# Para una prueba válida de batería debería ser
+# 0 durante toda la ejecución.
+func _get_battery_is_charging() -> float:
+	if not _android_battery_available():
+		return NAN
+
+	var charging = (
+		_android_battery_manager.isCharging()
+	)
+
+	if _consume_java_exception():
+		return NAN
+
+	return 1.0 if bool(charging) else 0.0
 
 
 # ================================================================

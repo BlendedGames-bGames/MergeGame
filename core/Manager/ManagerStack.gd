@@ -43,12 +43,15 @@ func save_stack_only() -> bool:
 	var save := ManagerGrids._load_or_create_save(id_world)
 
 	# Solo se reemplaza esta sección.
-	# Las demás permanecen como estaban en el archivo.
 	save.stack_data = ManagerStack.serialize()
 
 	var filename := ManagerGrids._get_save_filename(id_world)
-	var err := ResourceSaver.save(save, filename)
 
+	var config = ConfigFile.new()
+	# Guardamos únicamente la parte del stack
+	config.set_value("save", "stack_data", save.stack_data)
+
+	var err := config.save_encrypted_pass(filename, global.ENCRYPTION_KEY)
 	if err != OK:
 		push_error("Error al guardar stack: %s" % str(err))
 		return false

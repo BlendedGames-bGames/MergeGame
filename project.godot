@@ -32,7 +32,7 @@ config/icon="uid://brhthpdatg6ht"
 [autoload]
 
 ManagerApi="*res://core/manager/ManagerApi.gd"
-config="*res://core/Config.gd"
+global="*res://core/Config.gd"
 ManagerGameSession="*res://core/manager/ManagerGameSession.gd"
 ManagerBenchmark="*res://core/manager/ManagerBenchmark.gd"
 Manageruser="*res://core/manager/ManagerUser.gd"

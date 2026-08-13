@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="FusionConfig" load_steps=5 format=3 uid="uid://ci2km27233e7q"]
+
+[ext_resource type="Script" uid="uid://c5msf3pcm12ru" path="res://core/Fusion/FusionItem.gd" id="1_keryc"]
+[ext_resource type="Script" uid="uid://buvflakvlvfn4" path="res://core/Fusion/FusionConfig.gd" id="2_fh2jb"]
+[ext_resource type="Resource" uid="uid://boeayyugbirc8" path="res://items/item_b.tres" id="2_mg5oe"]
+
+[sub_resource type="Resource" id="Resource_nqs54"]
+script = ExtResource("1_keryc")
+combination = "item_a+item_a"
+result = ExtResource("2_mg5oe")
+metadata/_custom_type_script = "uid://c5msf3pcm12ru"
+
+[resource]
+script = ExtResource("2_fh2jb")
+fusion_items = Array[ExtResource("1_keryc")]([SubResource("Resource_nqs54")])
+metadata/_custom_type_script = "uid://buvflakvlvfn4"

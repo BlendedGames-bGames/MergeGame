@@ -89,8 +89,6 @@ func _update_slot_ui(index: int) -> void:
 
 	# Brillo de los generadores.
 	if item is LimitedGenerator:
-		print("limited: ", item.nombre)
-
 		if not item.category_chain.is_empty():
 			slot.glow_overlay.texture = preload(
 				"res://assets/images/icon/glow_box.png"
@@ -98,8 +96,6 @@ func _update_slot_ui(index: int) -> void:
 			slot.glow_overlay.visible = true
 
 	elif item is ItemGenerator:
-		print("generator: ", item.nombre)
-
 		if not item.category_chain.is_empty():
 			slot.glow_overlay.texture = preload(
 				"res://assets/images/icon/glow_battery.png"
@@ -320,6 +316,11 @@ func add_item_to_grid(
 
 	# Las generaciones tienen un flujo separado.
 	if is_generated and _is_generator_item(item):
+		
+		if gridItems.is_full():
+			_show_grid_full_message()
+			return {"ok": false, "error": "La grilla está llena"}
+		
 		return _generate_from_generator(item, slot, bloqueo, true)
 
 	if gridItems.is_full():
@@ -510,14 +511,14 @@ func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:
 
 			# Revisar qué quedó en el slot después de generar
 			if slot.is_slot_empty():
-				print("Generador se vacio")
+				#print("Generador se vacio")
 				# El generador desapareció y no hay nada en su lugar
 				slot.set_selected(false)
 				selected_slot = null
 				emit_signal("item_selected", null, null)
 			else:
 				# El generador fue reemplazado por otro ítem
-				print("Generador se reemplazo")
+				#print("Generador se reemplazo")
 				selected_slot = slot
 				selected_slot.set_selected(true)
 				emit_signal("item_selected", slot.slot_item, slot)

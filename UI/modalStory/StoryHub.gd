@@ -166,7 +166,7 @@ func set_background_main() -> void:
 		return
 
 	# No está en memoria, descargar
-	var path = config.current_backgrounds_dir + key
+	var path = global.current_backgrounds_dir + key
 	var texture : Texture2D = await ManagerApi.api_content_game.load_image_from_url(path)
 
 	if texture == null:

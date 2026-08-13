@@ -16,3 +16,5 @@ var INV_LARGO = 4
 
 var ID_GAME = 26
 var VERSION = "1.0"
+
+const ENCRYPTION_KEY = "a9f3c4d8b7e1f0a2c5d6e7f8a1b2c3d4"

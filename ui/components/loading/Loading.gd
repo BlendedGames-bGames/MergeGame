@@ -40,11 +40,11 @@ func _load_worlds() -> void:
 		var world_config: WorldConfig = await ManagerConfig.load_world(world_json, entry)
 		entry["world_config"] = world_config
 
-		config.list_worlds.append(entry)
+		global.list_worlds.append(entry)
 
 		# Save check
 		var id_world = world_config.id_world
-		var save_path = "user://savegame_world_%s.tres" % str(id_world)
+		var save_path = "user://savegame_world_%s.cfg" % str(id_world)
 		if not FileAccess.file_exists(save_path):
 			print("No existe save para mundo ", id_world, ", poblando desde config...")
 			ManagerGrids.populate_grid_from_config(ManagerGrids.GridType.MAIN)

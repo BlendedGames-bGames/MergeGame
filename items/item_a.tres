@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="ItemBase" load_steps=3 format=3 uid="uid://b2vewv168qexe"]
+
+[ext_resource type="Texture2D" uid="uid://doh8y8fi3f1ej" path="res://assets/iconoLSG597x595.png" id="1_hr6lq"]
+[ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://items/ItemBase.gd" id="1_hu5i4"]
+
+[resource]
+script = ExtResource("1_hu5i4")
+nombre = "Item a"
+tipo = "item"
+nivel = 1
+descripcion = "Un ítem de prueba"
+icono = ExtResource("1_hr6lq")
+is_fusion = true
+precio = 10.0
+bloqueado = false
+bloqueado_completo = false
+item_id = "item_a"
+metadata/_custom_type_script = "uid://bsyqx6np0a7fs"

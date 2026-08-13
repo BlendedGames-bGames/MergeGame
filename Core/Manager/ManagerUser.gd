@@ -200,60 +200,52 @@ func time_to_next_energy() -> int:
 
 # --- SISTEMA DE GUARDADO ---
 
-func save_global():
+func save_global() -> bool:
 	if ManagerBenchmark.should_skip_game_save():
 		return true
 	
-	var filename = "user://savegame_global.tres"
-	var save := SaveGlobal.new()
-	save.user_level = level
-	save.user_energy_base = energy_base
-	save.user_energy_bonus = energy_bonus
-	save.user_coin = coin
-	save.user_exp = exp
-	save.user_next_energy_time = int(next_energy_time)
-	
+	var filename = "user://savegame_global.cfg"  # cambiamos extensión a .cfg
+	var config = ConfigFile.new()
+
+	# Guardamos los mismos valores que antes
+	config.set_value("global", "user_level", level)
+	config.set_value("global", "user_energy_base", energy_base)
+	config.set_value("global", "user_energy_bonus", energy_bonus)
+	config.set_value("global", "user_coin", coin)
+	config.set_value("global", "user_exp", exp)
+	config.set_value("global", "user_next_energy_time", int(next_energy_time))
+
 	# Validar existencia
 	if FileAccess.file_exists(filename):
 		print("Archivo global ya existe, sobrescribiendo...")
 	else:
 		print("Creando archivo global nuevo...")
-	
-	var err = ResourceSaver.save(save, filename)
+
+	var err = config.save_encrypted_pass(filename, global.ENCRYPTION_KEY)
 	if err == OK:
 		print("Datos globales guardados en:", filename)
 	else:
 		push_error("Error al guardar datos globales: %s" % str(err))
 
+	return err == OK
+
+
 func load_global() -> void:
-	var filename := "user://savegame_global.tres"
+	var filename := "user://savegame_global.cfg"
 
 	if not FileAccess.file_exists(filename):
 		reset_global_to_default()
 		return
 
-	var save := ResourceLoader.load(
-		filename,
-		"",
-		ResourceLoader.CACHE_MODE_IGNORE
-	) as SaveGlobal
-	
-	if not save:
-		energy_base = 200.0
-		energy_bonus = 0.0
-		coin = 0.0
-		level = 1
-		next_energy_time = 0.0
+	var config = ConfigFile.new()
+	var err = config.load_encrypted_pass(filename, global.ENCRYPTION_KEY)
+	if err != OK:
+		reset_global_to_default()
 		return
-		
-	level = save.user_level
-	energy_base = save.user_energy_base
-	energy_bonus = save.user_energy_bonus
-	coin = save.user_coin
-	exp = save.user_exp
-	# Usar @default si el valor del save es inválido
-	next_energy_time = float(save.user_next_energy_time) if save.user_next_energy_time else 0.0
-	_update_energy()
+
+	# Recuperamos los mismos valores
+	level = config.get_value("global", "user_level", 1)
+	energy_base = config.get_value
 
 
 func reset_global_to_default() -> void:
