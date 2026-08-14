@@ -245,7 +245,11 @@ func load_global() -> void:
 
 	# Recuperamos los mismos valores
 	level = config.get_value("global", "user_level", 1)
-	energy_base = config.get_value
+	energy_base = config.get_value("global", "user_energy_base", 100)
+	energy_bonus = config.get_value("global", "user_energy_bonus", 0)
+	coin = config.get_value("global", "user_coin", 0)
+	exp = config.get_value("global", "user_exp", 0)
+	next_energy_time = config.get_value("global", "user_next_energy_time", 0)
 
 
 func reset_global_to_default() -> void:

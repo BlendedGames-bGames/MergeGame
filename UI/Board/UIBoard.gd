@@ -52,7 +52,7 @@ func _load_world():
 		await get_tree().process_frame
 		await get_tree().process_frame
 
-	ManagerBenchmark.on_board_ready(board) # esto es para pruebas
+	#ManagerBenchmark.on_board_ready(board) # esto es para pruebas
 
 func _on_world_loaded():
 	Manageruser.load_global()
@@ -136,6 +136,7 @@ func _setup_stack():
 	board.stack_complete.connect(contentscrollview.change_icon_stack)
 	contentscrollview.add_element_to_grid.connect(board.stack_add_item)
 	panel_store.item_redeemed.connect(_update_stack)
+	ManagerStack.load_stack_only()
 	
 func _update_stack():
 	contentscrollview.update_change_icon()

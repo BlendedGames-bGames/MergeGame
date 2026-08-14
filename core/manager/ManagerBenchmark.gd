@@ -28,17 +28,27 @@ const BENCHMARK_DIRECTORY := "user://benchmark"
 const SCENARIO_DIRECTORY := "user://benchmark/scenarios"
 const RESULT_DIRECTORY := "user://benchmark/results"
 
-const SCENARIO_NAME := "prueba_world2test_2_minutos"
+const SCENARIO_NAME := "prueba_world2test_10_minutos"
 const SCENARIO_PATH := SCENARIO_DIRECTORY + "/" + SCENARIO_NAME + ".json"
-const METRICS_PATH := RESULT_DIRECTORY + "/android_bateria_metricas_grid_normal.csv"
+const METRICS_PATH := RESULT_DIRECTORY + "/ANDROID_bateria_metricas_grid_normal.csv"
 
 const SCENARIO_VERSION := 2
+
+const RECORD_DURATION_SECONDS := 600.0
+const RECORD_DURATION_MS := 600_000
+const TOTAL_ITERATIONS := 10
+const WARMUP_SECONDS := 10.0
+const REST_SECONDS := 180.0
+const SAMPLE_INTERVAL_SECONDS := 1.0
+"""
 const RECORD_DURATION_SECONDS := 120.0
 const RECORD_DURATION_MS := 120_000
 const TOTAL_ITERATIONS := 20
 const WARMUP_SECONDS := 5.0
 const REST_SECONDS := 60.0
 const SAMPLE_INTERVAL_SECONDS := 1.0
+"""
+
 const BENCHMARK_SEED := 123456
 
 const CLOSE_AFTER_RECORDING := true

@@ -137,7 +137,7 @@ func _on_order_completed(
 
 	# Se eliminan los ítems requeridos de la grilla.
 	for item_id in order_data.items_required:
-		var slot_index :int= ManagerGrids.get_index_by_item(
+		var slot_index : int = ManagerGrids.get_index_by_item(
 			ManagerGrids.GridType.MAIN,
 			item_id
 		)

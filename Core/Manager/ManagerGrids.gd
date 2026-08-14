@@ -125,6 +125,8 @@ func get_index_by_item(tipo: GridType, item_id: String):
 	var item =  grid. get_item_by_id(item_id)
 	if item != null:
 		return item.slot_index
+		
+	return -1
 	
 '''Método para revisar si se cumple una orden'''
 func has_required_items(required_ids: Array[String]) -> bool:

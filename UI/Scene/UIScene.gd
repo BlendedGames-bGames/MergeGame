@@ -141,7 +141,7 @@ func _on_next() -> void:
 				await _show_current()
 			else:
 				state = DialogueState.END
-				_finish_scene()
+				await _finish_scene()
 			
 
 func _show_current() -> void:
@@ -257,6 +257,7 @@ func _finish_scene() -> void:
 		set_process_input(true)
 		return
 
+	ManagerStack.load_stack_only()
 	_apply_rewards(save)
 	await _update_progress(save)
 	_reset_pending(save)
@@ -324,16 +325,24 @@ func _set_background(name: String):
 		await anim_player.animation_finished
 
 
-func _apply_rewards(save):
+func _apply_rewards(save) -> void:
 	Manageruser.subtract_coin(save.pending_coins_required)
 	Manageruser.add_exp(save.pending_exp)
-	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/tithuh-level-up-02-528919.ogg"))
+
+	ManagerAudio.play_sfx(
+		preload(
+			"res://assets/sound/sfx/tithuh-level-up-02-528919.ogg"
+		)
+	)
 
 	for reward_id in save.pending_rewards_id:
-		var item = ManagerConfig.world_config.get_item_by_id(reward_id)
-		if item:
-			print("Recompensa: ", item.nombre)
-			ManagerStack.add_item_stack(item.item_id)
+		var id := String(reward_id)
+
+		if id.is_empty():
+			continue
+
+		ManagerStack.add_item_stack(id)
+
 	ManagerStack.emit_signal("update_icon_stack")
 
 func _update_progress(save):
@@ -369,8 +378,8 @@ func _safe_save_all() -> void:
 	else:
 		push_warning("No se guardó global: Manageruser nulo")
 
-	# ManagerStack serializa, pero ManagerGrids escribe el archivo.
-	ManagerStack.save_stack_only()
+	if not ManagerStack.save_stack_only():
+		push_error("No se pudo guardar el stack")
 
 '''Método que sirva de caché para img de la escena'''
 func get_texture(url: String) -> Texture2D:
