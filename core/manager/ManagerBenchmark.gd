@@ -28,26 +28,26 @@ const BENCHMARK_DIRECTORY := "user://benchmark"
 const SCENARIO_DIRECTORY := "user://benchmark/scenarios"
 const RESULT_DIRECTORY := "user://benchmark/results"
 
-const SCENARIO_NAME := "prueba_world2test_10_minutos"
+const SCENARIO_NAME := "prueba_world2test_prueba_tactil"
 const SCENARIO_PATH := SCENARIO_DIRECTORY + "/" + SCENARIO_NAME + ".json"
 const METRICS_PATH := RESULT_DIRECTORY + "/ANDROID_bateria_metricas_grid_normal.csv"
 
 const SCENARIO_VERSION := 2
-
+'''
 const RECORD_DURATION_SECONDS := 600.0
 const RECORD_DURATION_MS := 600_000
 const TOTAL_ITERATIONS := 10
 const WARMUP_SECONDS := 10.0
 const REST_SECONDS := 180.0
 const SAMPLE_INTERVAL_SECONDS := 1.0
-"""
+'''
 const RECORD_DURATION_SECONDS := 120.0
 const RECORD_DURATION_MS := 120_000
 const TOTAL_ITERATIONS := 20
 const WARMUP_SECONDS := 5.0
 const REST_SECONDS := 60.0
 const SAMPLE_INTERVAL_SECONDS := 1.0
-"""
+
 
 const BENCHMARK_SEED := 123456
 
@@ -206,25 +206,49 @@ func record_grid_action(
 	to_slot: int,
 	action_type: String,
 	duration_ms: int,
+	response_ms: float,
 	from_item_id: String,
 	to_item_id: String
 ) -> void:
 	if mode != Mode.RECORDING:
 		return
+
 	if action_type not in ["move", "fusion", "swap"]:
 		return
+
 	if from_slot < 0 or to_slot < 0 or from_slot == to_slot:
 		return
 
 	var elapsed_ms := _get_recording_elapsed_ms()
-	if elapsed_ms > RECORD_DURATION_MS:
+
+	var normalized_duration: int = max(duration_ms, 1)
+	var normalized_response: float = max(response_ms, 0.0)
+
+	# Como ahora se registra DESPUÉS de procesar la acción,
+	# se resta también response_ms para conservar el instante
+	# original en que comenzó el arrastre.
+	var action_start_ms : int = max(
+		int(
+			round(
+				float(elapsed_ms)
+				- normalized_response
+				- float(normalized_duration)
+			)
+		),
+		0
+	)
+
+	if action_start_ms > RECORD_DURATION_MS:
 		return
 
-	var normalized_duration :int= max(duration_ms, 1)
 	_recorded_actions.append({
 		"kind": "drop",
-		"start_time_ms": max(elapsed_ms - normalized_duration, 0),
+		"start_time_ms": action_start_ms,
 		"duration_ms": normalized_duration,
+
+		# Solo para análisis de rendimiento.
+		"response_ms": normalized_response,
+
 		"from_slot": from_slot,
 		"to_slot": to_slot,
 		"expected_result": action_type,

@@ -73,7 +73,7 @@ func _on_world_loaded():
 	board.sync_ui()
 	inv.sync_inventory_ui()
 	contentscrollview.update_change_icon()
-
+	
 	
 '''Método que configura la grilla de MAIN e INVENTORY'''
 func _setup_grids() -> void:

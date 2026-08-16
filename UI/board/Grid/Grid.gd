@@ -193,6 +193,7 @@ func _on_item_drop(
 	to_slot: Slot,
 	duration_ms: int = 300
 ) -> Dictionary:
+
 	if from_slot == null or to_slot == null:
 		return {"type": "none"}
 
@@ -204,6 +205,17 @@ func _on_item_drop(
 	if from_item == null:
 		return {"type": "none"}
 
+	# Se guardan antes de modificar la grilla.
+	var from_item_id := String(from_item.get_item_id())
+	var to_item_id := (
+		String(to_item.get_item_id())
+		if to_item != null
+		else ""
+	)
+
+	# Inicio del procesamiento de la acción.
+	var response_start_us := Time.get_ticks_usec()
+
 	var action := gridLogic.resolve_drop(
 		from_item,
 		to_item,
@@ -212,16 +224,6 @@ func _on_item_drop(
 	)
 
 	var action_type := String(action.get("type", "none"))
-
-	if action_type in ["move", "fusion", "swap"]:
-		ManagerBenchmark.record_grid_action(
-			from_idx,
-			to_idx,
-			action_type,
-			duration_ms,
-			String(from_item.get_item_id()),
-			String(to_item.get_item_id()) if to_item != null else ""
-		)
 
 	match action_type:
 		"none":
@@ -275,10 +277,13 @@ func _on_item_drop(
 			if new_item != null and _is_generator_item(new_item):
 				new_item.initialize_runtime()
 
-			ManagerAudio.play_sfx(preload("res://assets/sound/sfx/floraphonic-marimba-bloop-3-188151.ogg"))
+			ManagerAudio.play_sfx(
+				preload(
+					"res://assets/sound/sfx/floraphonic-marimba-bloop-3-188151.ogg"
+				)
+			)
 
 		"power":
-			# Se conserva, pero no forma parte del escenario grabado.
 			var items = action["items"]
 			gridItems.delete_item(from_idx)
 			gridItems.delete_item(to_idx)
@@ -300,6 +305,22 @@ func _on_item_drop(
 			gridItems.set_item_array(to_idx, from_item)
 			_commit([from_idx, to_idx])
 			to_slot.on_slot_clicked()
+
+	# Solo se registran las acciones usadas en la prueba.
+	if action_type in ["move", "fusion", "swap"]:
+		var response_ms := (
+			Time.get_ticks_usec() - response_start_us
+		) / 1000.0
+
+		ManagerBenchmark.record_grid_action(
+			from_idx,
+			to_idx,
+			action_type,
+			duration_ms,
+			response_ms,
+			from_item_id,
+			to_item_id
+		)
 
 	return {"type": action_type}
 

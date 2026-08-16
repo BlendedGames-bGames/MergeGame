@@ -62,8 +62,17 @@ func get_fusion_rules() -> Dictionary:
 		rules[fusion_item.combination] = fusion_item.result
 	return rules
 
+'''Método para traer un personaje según su ID'''
 func get_character_by_id(id: String) -> CharacterData:
 	for c in list_characters:
 		if c.character_id == id:
 			return c
 	return null
+	
+'''Método para traer todos los ítems de una categoría'''
+func get_items_category(category : String):
+	var array : Array = []
+	for item in item_db:
+		if item is ItemBase and item.get_item_tipo() == category:
+			array.append(item)
+	return array

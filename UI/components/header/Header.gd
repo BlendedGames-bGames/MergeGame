@@ -13,7 +13,7 @@ class_name Header
 @onready var canvas = $".."
 
 @onready var logger_instance : Control = $StoreLSG
-var store_scene = load("res://core/LSG/LoggerLSG.tscn")
+
 var open_lsg : bool = false
 
 func _ready() -> void:

@@ -56,7 +56,6 @@ func get_dimensions(tipo: int) -> Dictionary:
 	
 '''Método para obtener los items de la grilla que si se puedan usar para tareas'''
 func get_item_order(tipo) -> Array[ItemBase]:
-	print("ENTRO")
 	var grid = get_grid(tipo)
 	if not grid:
 		return []
@@ -65,17 +64,29 @@ func get_item_order(tipo) -> Array[ItemBase]:
 	var ids_procesados : Dictionary = {} # Filtro de unicidad
 	
 	# Obtener generadores válidos
-	var gens : Array[ItemGenerator] = []
+	var gens : Array = []
 	for item in grid.array_items:
-		if item is ItemGenerator and not (item is ItemModifier or item is LimitedGenerator):
+		if item is ItemGenerator or item is LimitedGenerator:
 			if not item.get_item_bloqueado() and not item in gens:
-				gens.append(item)
-	# Recolectar todas las categorías de los generadores
-	var categorias : Array[String] = []
+				var gens_temp = _get_generator_item(item)
+				gens = gens + gens_temp
+			
+	var resultado : Array = []
 	for g in gens:
-		for cat in g.category_chain:
-			if not categorias.has(cat):
-				categorias.append(cat)
+		if not g in resultado:
+			resultado.append(g)
+	gens = resultado
+	
+	#for g in gens:
+	#	print("resultado gens: ", g.nombre)
+	
+	# Recolectar todas las categorías de los generadores
+	var categorias : Array[String] = _get_category(gens)
+		
+	categorias = _agregate_category(categorias.duplicate())
+	
+	#for c in categorias:
+	#	print("resultado categoria: ", c)
 				
 	# Buscar ítems en el catálogo global (item_db es Array[ItemBase])
 	for base_item in ManagerConfig.world_config.item_db:
@@ -83,7 +94,7 @@ func get_item_order(tipo) -> Array[ItemBase]:
 			continue
 		
 		# Validaciones de tipo (evitamos generadores, modificadores, etc.)
-		if not (base_item is ItemGenerator or base_item is ItemModifier or base_item is LimitedGenerator):
+		if not base_item is ItemModifier and not base_item is ItemGenerator and not base_item is LimitedGenerator:
 			# Si el ítem pertenece a alguna categoría de la cadena
 			if categorias.has(base_item.tipo):
 				if not ids_procesados.has(base_item.item_id):
@@ -91,6 +102,33 @@ func get_item_order(tipo) -> Array[ItemBase]:
 					ids_procesados[base_item.item_id] = true
 	return items
 	
+	
+'''Método para obtener las categorías de un generador'''
+func _get_category(gens : Array) -> Array[String]:
+	var categorias : Array[String] = []
+	for g in gens:
+		for cat in g.category_chain:
+			if not categorias.has(cat):
+				categorias.append(cat)
+	return categorias
+	
+'''Método para obtener nuevas categorias'''
+func _agregate_category(category : Array[String]) -> Array[String]:
+	for c in category:
+		var array_items = ManagerConfig.world_config.get_items_category(c)
+		for it in array_items:
+			if it is LimitedGenerator and not it.category_chain.is_empty():
+				for cat in it.category_chain:
+					if not category.has(cat):
+						category.append(cat)
+	return category
+	
+'''Método para obtener todos los generadores de un item de manera recursiva'''
+func _get_generator_item(item : ItemBase) -> Array:
+	var array_gens : Array = []
+	if item is ItemGenerator:
+		array_gens.append(item)
+	return array_gens
 	
 """Método para traer todos los items según un tipo, ordenados y sin duplicados"""
 func get_items_by_type(base_item : ItemBase):
@@ -107,12 +145,10 @@ func get_items_by_type(base_item : ItemBase):
 			if not seen_ids.has(item.get_item_id()):
 				seen_ids[item.get_item_id()] = true
 				array_items.append(item)
-	
 	# Ordenar por nivel
 	array_items.sort_custom(func(a, b):
 		return a.get_item_nivel() < b.get_item_nivel()
 	)
-	
 	return array_items
 
 	
@@ -177,8 +213,6 @@ func populate_grid_from_config(tipo: int) -> void:
 		GridType.INVENTORY:
 			layout = ManagerConfig.world_config.grid_inventory_layout.grid_config
 			
-	# Poblar slots con items del layout
-	print("LAYOUT DE LARGO:", layout.size())
 	for slot_config in layout:
 		var slot: int = slot_config.slot
 		var id: String = slot_config.id

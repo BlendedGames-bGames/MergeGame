@@ -17,6 +17,8 @@ var current_total_energy := 0.0
 
 var logger_activate: bool = true # indica si el logger esta activado o no
 
+var post_game_log_override: Callable = Callable()
+
 func _ready():
 	load_save_data()
 	_setup_timer() # así bloqueo el logger
@@ -77,7 +79,6 @@ func _write_csv_log(row_data: PackedStringArray):
 				"Sesion_Fin", 
 				"Acciones", 
 				"Energia_Usada", 
-				"Puntos_Ganados", 
 				"Puntos_Gastados", 
 				"Redenciones"
 			])
@@ -108,7 +109,6 @@ func _capture_log_snapshot() -> Dictionary:
 		snapshot.end,
 		str(snapshot.actions),
 		str(snapshot.energy),
-		str(snapshot.points_earned),
 		str(snapshot.points_spent),
 		str(snapshot.redemptions)
 	])
@@ -145,7 +145,18 @@ func _send_energy_log():
 	}
 
 	# Se envia al servidor
-	var http_request = ManagerApi.api_core.post_game_log(payload, ManagerSession.get_token())
+	var http_request
+
+	if post_game_log_override.is_valid():
+		http_request = post_game_log_override.call(
+			payload,
+			ManagerSession.get_token()
+		)
+	else:
+		http_request = ManagerApi.api_core.post_game_log(
+			payload,
+			ManagerSession.get_token()
+		)
 	
 	# revisar respuesta del servidor
 	var response = await http_request.request_completed
