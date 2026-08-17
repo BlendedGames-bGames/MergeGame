@@ -101,19 +101,6 @@ func _capture_log_snapshot() -> Dictionary:
 		"points_spent": total_points_spent,
 		"redemptions": redemptions_count
 	}
-
-	# Se guardan en local
-	var row_data = PackedStringArray([
-		Time.get_datetime_string_from_system(),
-		snapshot.start,
-		snapshot.end,
-		str(snapshot.actions),
-		str(snapshot.energy),
-		str(snapshot.points_spent),
-		str(snapshot.redemptions)
-	])
-	_write_csv_log(row_data)
-	
 	return snapshot
 
 '''Método para enviar datos al servidor y guardar en local'''
@@ -165,6 +152,17 @@ func _send_energy_log():
 	# Se válida el resultado para saber si resetear o no
 	if response_code == 201:
 		print("¡Éxito! Limpiando memoria...")
+		# escribir en CSV solo si fue exitoso
+		var row_data = PackedStringArray([
+			Time.get_datetime_string_from_system(),
+			data.start,
+			data.end,
+			str(data.actions),
+			str(data.energy),
+			str(data.points_spent),
+			str(data.redemptions)
+		])
+		await _write_csv_log(row_data)
 		_clear_pending_data()
 	else:
 		print("Error al enviar (%s). Datos mantenidos en memoria para reintento." % response_code)
