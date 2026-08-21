@@ -59,11 +59,7 @@ func _start_session(data: Dictionary) -> void:
 	state = SessionState.STARTING
 
 	print("Solicitando el inicio de una sesión de juego")
-
-	ManagerApi.api_core.start_session(
-		token,
-		player_id
-	)
+	ManagerApi.api_core.start_session(token, player_id)
 
 # Recibe el resultado exitoso del servidor.
 func _on_session_started(data: Dictionary) -> void:

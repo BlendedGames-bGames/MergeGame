@@ -216,14 +216,15 @@ func save_global() -> bool:
 	config.set_value("global", "user_next_energy_time", int(next_energy_time))
 
 	# Validar existencia
-	if FileAccess.file_exists(filename):
-		print("Archivo global ya existe, sobrescribiendo...")
-	else:
-		print("Creando archivo global nuevo...")
+	#if FileAccess.file_exists(filename):
+	#	print("Archivo global ya existe, sobrescribiendo...")
+	#else:
+	#	print("Creando archivo global nuevo...")
 
 	var err = config.save_encrypted_pass(filename, global.ENCRYPTION_KEY)
 	if err == OK:
-		print("Datos globales guardados en:", filename)
+		pass
+		#print("Datos globales guardados en:", filename)
 	else:
 		push_error("Error al guardar datos globales: %s" % str(err))
 

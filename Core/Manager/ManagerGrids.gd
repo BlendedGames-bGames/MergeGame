@@ -100,6 +100,7 @@ func get_item_order(tipo) -> Array[ItemBase]:
 				if not ids_procesados.has(base_item.item_id):
 					items.append(base_item)
 					ids_procesados[base_item.item_id] = true
+					#print("item posible: ", base_item.nombre)
 	return items
 	
 	
@@ -334,7 +335,7 @@ func save_game() -> bool:
 		push_error("Error al guardar juego: %s" % str(err))
 		return false
 
-	print("Juego guardado: ", filename)
+	#print("Juego guardado: ", filename)
 	return true
 
 '''Método para traer los datos'''
@@ -377,7 +378,7 @@ func load_game() -> void:
 				item.update_state_from_time()
 
 	is_loading_game = false
-	print("Juego cargado del mundo: world_%s" % id_world)
+	#print("Juego cargado del mundo: world_%s" % id_world)
 
 
 func request_save() -> void:

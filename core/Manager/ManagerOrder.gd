@@ -41,39 +41,25 @@ func create_order(_tipo) -> void:
 	var possible_items := _get_valid_unique_items(raw_items)
 
 	if possible_items.is_empty():
-		push_warning(
-			"No hay ítems válidos de nivel 3 o superior para crear una orden."
-		)
+		push_warning("No hay ítems válidos de nivel 3 o superior para crear una orden.")
 		return
 
 	# Se realizan varios intentos para encontrar una combinación
 	# que todavía no se encuentre activa.
 	for attempt in range(MAX_CREATE_ATTEMPTS):
-		var difficulty := _get_available_random_difficulty(
-			possible_items
-		)
-
+		var difficulty := _get_available_random_difficulty(possible_items)
 		if difficulty < 0:
-			push_warning(
-				"No existen categorías de dificultad disponibles."
-			)
+			push_warning("No existen categorías de dificultad disponibles.")
 			return
 
-		var candidates := get_candidates(
-			possible_items,
-			difficulty
-		)
+		var candidates := get_candidates(possible_items,difficulty)
 
 		if candidates.is_empty():
 			continue
 
 		candidates.shuffle()
-
-		var num_items := _get_order_item_count(
-			difficulty,
-			candidates.size()
-		)
-
+		var num_items := _get_order_item_count(difficulty, candidates.size())
+		
 		if num_items <= 0:
 			continue
 
@@ -102,13 +88,8 @@ func create_order(_tipo) -> void:
 
 		new_order.items_required = selected_ids
 		new_order.difficulty = difficulty
-		new_order.reward_coins = _calculate_reward(
-			total_price,
-			difficulty
-		)
-
+		new_order.reward_coins = _calculate_reward(total_price,difficulty)
 		_assign_random_character(new_order)
-
 		list_order.append(new_order)
 		order_created.emit(new_order)
 		return
@@ -132,9 +113,7 @@ func is_duplicate_order(selected_ids: Array[String]) -> bool:
 		if order == null:
 			continue
 
-		var normalized_existing := _normalize_order_ids(
-			order.items_required
-		)
+		var normalized_existing := _normalize_order_ids(order.items_required)
 
 		if normalized_existing == normalized_selected:
 			return true
@@ -164,10 +143,7 @@ func count_hard_orders() -> int:
 	var count := 0
 
 	for order in list_order:
-		if (
-			order != null
-			and order.difficulty == OrderDifficulty.HARD
-		):
+		if (order != null and order.difficulty == OrderDifficulty.HARD):
 			count += 1
 
 	return count
@@ -264,7 +240,6 @@ func _get_difficulty_weight(difficulty: int) -> float:
 # ============================================================
 # CANDIDATOS E ÍTEMS
 # ============================================================
-
 func get_candidates(
 	items: Array[ItemBase],
 	difficulty: int

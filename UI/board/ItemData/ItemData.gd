@@ -133,6 +133,7 @@ func _on_vender_button_down() -> void:
 	label_time_item.visible = false
 	
 	emit_signal("item_sold", last_item_selected.get_item_slot_index())
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/u_vdwj1c20kz-coin-collision-sound-342335.ogg"))
 	emit_signal("update_label_coin")
 	emit_signal("grid_updated")  # revisar su ya no es necesario colocarlo, puesto que item_sold va a deleteitem
 

@@ -126,6 +126,7 @@ Se agradece a los siguientes autores por sus contribuciones.
 - Sound Effect by **Universfield** via Pixabay.
 - Sound Effect by **Latent Rick** via Pixabay.
 - Sound Effect by **Game Studio** via Pixabay.
+- Sound Effect by **freesound_community** via Pixabay.
 
 ## 🔤 Fuentes utilizadas
 
@@ -256,6 +257,7 @@ Special thanks to the following creators for their contributions.
 - Sound Effect by **Universfield** via Pixabay.
 - Sound Effect by **Latent Rick** via Pixabay.
 - Sound Effect by **Game Studio** via Pixabay.
+- Sound Effect by **freesound_community** via Pixabay.
 
 ## 🔤 Fonts
 

@@ -60,20 +60,8 @@ func load_stack_only() -> void:
 		push_error("No se pudo cargar el stack del mundo")
 		return
 
-	var data : Array = config.get_value(
-		"save",
-		"stack_data",
-		[]
-	)
-
+	var data : Array = config.get_value("save", "stack_data", [])
 	deserialize(data)
-
-	print(
-		"Stack cargado de world_",
-		id_world,
-		": ",
-		stack_items
-	)
 
 
 func save_stack_only() -> bool:
@@ -112,12 +100,5 @@ func save_stack_only() -> bool:
 	if err != OK:
 		push_error("Error al guardar stack: %s" % str(err))
 		return false
-
-	print(
-		"Stack guardado para world_",
-		id_world,
-		": ",
-		stack_items
-	)
 
 	return true

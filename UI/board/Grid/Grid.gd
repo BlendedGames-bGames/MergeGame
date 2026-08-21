@@ -136,20 +136,19 @@ func get_item_to_grid(id : String):
 '''Método para enviar un item de la pila stack a grid'''
 func stack_add_item(id_item : String):
 	if gridItems.is_full():
-		_show_grid_full_message()
+		_show_grid_full_message("¡La grilla está llena!")
 		emit_signal("stack_complete", false)
 		return
 	
 	var item = ManagerGrids.get_item_from_config(id_item)
-	add_item_to_grid(item, null, false, false)
+	add_item_to_grid(item, null, false, false, false)
 	emit_signal("stack_complete", true)
 	
 '''Método que recibe la señal de slot. Identifica en donde termino el arrastre'''
 func on_item_drop_attempt(from_slot: Slot, mouse_pos: Vector2, duration_ms: int) -> void:
 	# Si termino en un inventario se envia el item allá
 	if _is_mouse_over_inventory(mouse_pos):
-		var item = from_slot.get_slot_item()
-		add_item_to_inventory(item)
+		add_item_to_inventory(from_slot)
 		return
 	
 	var target_slot := _get_slot_under_mouse(mouse_pos)
@@ -174,18 +173,32 @@ func _is_mouse_over_inventory(mouse_pos: Vector2) -> bool:
 	return inventory_button.get_global_rect().has_point(mouse_pos)
 
 '''Método para enviar item a inventario'''
-func add_item_to_inventory(item: ItemBase) -> void:
-	delete_item_to_grid(item.get_item_slot_index()) 
+func add_item_to_inventory(from_slot: Slot) -> bool:
+	var item := from_slot.get_slot_item()
+	if item == null:
+		return false
+
+	var source_index := slots.find(from_slot)
+	if source_index == -1:
+		print("No se encontró el slot de origen")
+		return false
+
+	# Solo continuar si realmente se pudo eliminar de la grilla
+	if not delete_item_to_grid(source_index):
+		return false
+
 	emit_signal("item_to_inventory", item)
+	return true
 		
 '''Método para eliminar un ítem de la grilla'''
-func delete_item_to_grid(slot_index: int) -> void:
+func delete_item_to_grid(slot_index: int) -> bool:
 	# Se emite antes de eliminarlo para que el índice del ítem seleccionado todavía sea válido.
 	item_about_to_be_deleted.emit(slot_index)
 	_clear_selection_if_matches(slot_index)
 	gridItems.delete_item(slot_index)
 	# Como la posición ahora es null, se elimina su representación visual.
 	_commit([slot_index])
+	return true
 
 '''Método que maneja la mecánica de merge'''
 func _on_item_drop(
@@ -277,8 +290,7 @@ func _on_item_drop(
 			if new_item != null and _is_generator_item(new_item):
 				new_item.initialize_runtime()
 
-			ManagerAudio.play_sfx(
-				preload(
+			ManagerAudio.play_sfx(preload(
 					"res://assets/sound/sfx/floraphonic-marimba-bloop-3-188151.ogg"
 				)
 			)
@@ -289,13 +301,18 @@ func _on_item_drop(
 			gridItems.delete_item(to_idx)
 			_commit([from_idx, to_idx])
 
-			add_item_to_grid(items[0], to_slot, false, false)
+			add_item_to_grid(items[0], to_slot, false, false, false)
 			to_slot.on_slot_clicked()
 
 			for index in range(1, items.size()):
-				add_item_to_grid(items[index], null, false, false)
+				add_item_to_grid(items[index], null, false, false, false)
 
 			grid_updated.emit()
+			
+			ManagerAudio.play_sfx(preload(
+					"res://assets/sound/sfx/floraphonic-marimba-bloop-1-188150.ogg"
+				)
+			)
 
 		"blocked":
 			return {"type": "blocked"}
@@ -305,6 +322,11 @@ func _on_item_drop(
 			gridItems.set_item_array(to_idx, from_item)
 			_commit([from_idx, to_idx])
 			to_slot.on_slot_clicked()
+			
+			ManagerAudio.play_sfx(preload(
+					"res://assets/sound/sfx/floraphonic-bloop-2-186531.ogg"
+				)
+			)
 
 	# Solo se registran las acciones usadas en la prueba.
 	if action_type in ["move", "fusion", "swap"]:
@@ -324,30 +346,37 @@ func _on_item_drop(
 
 	return {"type": action_type}
 
-
 '''Método para añadir un ítem'''
 func add_item_to_grid(
 	item: ItemBase,
 	slot: Slot,
 	bloqueo: bool,
-	is_generated: bool
+	is_generated: bool,
+	from_inventory: bool = false
 ) -> Dictionary:
 	if item == null:
 		return {"ok": false, "error": "El ítem recibido es nulo"}
 
 	# Las generaciones tienen un flujo separado.
 	if is_generated and _is_generator_item(item):
-		
+
 		if gridItems.is_full():
-			_show_grid_full_message()
+			_show_grid_full_message("¡La grilla está llena!")
 			return {"ok": false, "error": "La grilla está llena"}
-		
+
 		return _generate_from_generator(item, slot, bloqueo, true)
 
 	if gridItems.is_full():
-		_show_grid_full_message()
-		ManagerStack.add_item_stack(item.get_item_id())
-		ManagerStack.emit_signal("update_icon_stack")
+		_show_grid_full_message("¡La grilla está llena!")
+
+		if from_inventory:
+			# Si venía del inventario, se devuelve.
+			emit_signal("item_to_inventory", item)
+		else:
+			# Se mantiene el comportamiento existente para Stack.
+			ManagerStack.add_item_stack(item.get_item_id())
+			ManagerStack.emit_signal("update_icon_stack")
+
 		return {"ok": false, "error": "La grilla está llena"}
 
 	var slot_index := -1
@@ -356,23 +385,32 @@ func add_item_to_grid(
 		slot_index = gridItems.get_empty_index()
 	else:
 		var requested_index := slot.get_index()
+
 		if gridItems.get_item_by_index(requested_index) == null:
 			slot_index = requested_index
 
 	if slot_index < 0:
+		if from_inventory:
+			emit_signal("item_to_inventory", item)
+
 		return {"ok": false, "error": "No se encontró un slot disponible"}
 
 	if not gridItems.add_item(item, slot_index):
+		if from_inventory:
+			emit_signal("item_to_inventory", item)
+
 		return {"ok": false, "error": "GridItems rechazó el ítem"}
 
 	item.set_item_bloqueado(bloqueo)
-	
+
 	# si es generador
 	if _is_generator_item(item):
 		item.initialize_runtime()
 
 	_commit([slot_index])
-	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/floraphonic-multi-pop-2-188167.ogg"))
+	ManagerAudio.play_sfx(
+		preload("res://assets/sound/sfx/floraphonic-multi-pop-2-188167.ogg")
+	)
 
 	return {
 		"ok": true,
@@ -491,13 +529,7 @@ func _generate_from_generator(
 			target_slot,
 			replaced_generator
 		)
-
-	ManagerAudio.play_sfx(
-		preload(
-			"res://assets/sound/sfx/floraphonic-multi-pop-2-188167.ogg"
-		)
-	)
-
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/floraphonic-multi-pop-2-188167.ogg"))
 	return {
 		"ok": true,
 		"generator_slot": generator_slot,
@@ -528,7 +560,7 @@ func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:
 	if selected_slot == slot:
 		# Generadores (normal o limitado)
 		if item.is_item_generator() or item is LimitedGenerator:
-			add_item_to_grid(item, slot, false, true)
+			add_item_to_grid(item, slot, false, true, false)
 
 			# Revisar qué quedó en el slot después de generar
 			if slot.is_slot_empty():
@@ -584,8 +616,8 @@ func _clear_selection_if_matches(slot_index: int) -> void:
 	selected_slot = null
 	item_selected.emit(null, null)
 		
-func _show_grid_full_message():
-	label_aviso.text = "¡La grilla está llena!"
+func _show_grid_full_message(text : String):
+	label_aviso.text = text
 	label_aviso.visible = true
 	label_aviso.modulate.a = 1.0
 	label_aviso.position.y = 200  # posición inicial
@@ -723,11 +755,7 @@ func benchmark_replay_generate(action: Dictionary) -> Dictionary:
 
 	_commit([target_slot])
 
-	ManagerAudio.play_sfx(
-		preload(
-			"res://assets/sound/sfx/floraphonic-multi-pop-2-188167.ogg"
-		)
-	)
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/floraphonic-multi-pop-2-188167.ogg"))
 
 	return {
 		"ok": true,

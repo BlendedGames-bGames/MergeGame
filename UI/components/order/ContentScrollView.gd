@@ -112,9 +112,7 @@ func rebuild_orders() -> void:
 		_on_order_created(order_data)
 
 
-func _on_order_completed(
-	order_data: OrderData
-) -> void:
+func _on_order_completed(order_data: OrderData) -> void:
 	if order_data == null:
 		return
 
@@ -128,19 +126,13 @@ func _on_order_completed(
 	if not ManagerGrids.has_required_items(
 		order_data.items_required
 	):
-		push_warning(
-			"La orden ya no dispone de todos los ítems requeridos."
-		)
-
+		push_warning("La orden ya no dispone de todos los ítems requeridos.")
 		_on_grid_updated()
 		return
 
 	# Se eliminan los ítems requeridos de la grilla.
 	for item_id in order_data.items_required:
-		var slot_index : int = ManagerGrids.get_index_by_item(
-			ManagerGrids.GridType.MAIN,
-			item_id
-		)
+		var slot_index : int = ManagerGrids.get_index_by_item(ManagerGrids.GridType.MAIN,item_id)
 
 		# El índice cero es válido. Solo un valor negativo
 		# representa que no se encontró el objeto.
@@ -160,6 +152,7 @@ func _on_order_completed(
 
 	# El manager entrega la recompensa, elimina los datos,
 	# repone las órdenes y guarda el estado.
+	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/u_vdwj1c20kz-coin-collision-sound-342335.ogg"))
 	Managerorder.complete_order(order_data)
 
 

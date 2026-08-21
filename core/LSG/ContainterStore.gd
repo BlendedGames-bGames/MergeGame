@@ -103,12 +103,61 @@ func _on_item_pressed(s_item):
 func _on_preview_success(data: Dictionary):
 	if data.get("can_redeem", false):
 		var dialog = ConfirmationDialog.new()
-		dialog.dialog_text = "Puedes canjear este ítem.\n¿Desea canjear?"
-		dialog.get_ok_button().text = "Sí"
-		dialog.get_cancel_button().text = "No"
+		dialog.title = ""
+		dialog.dialog_text = "Tienes puntos suficientes.\n¿Quieres canjear este ítem?"
+
+		# Hacer transparente la ventana exterior
+		dialog.transparent_bg = true
+
+		var window_background := StyleBoxFlat.new()
+		window_background.bg_color = Color(0, 0, 0, 0)
+
+		dialog.add_theme_stylebox_override(
+			"embedded_border",
+			window_background
+		)
+
+		dialog.add_theme_stylebox_override(
+			"embedded_unfocused_border",
+			window_background
+		)
+
+		# Fondo crema del contenido
+		var background := StyleBoxFlat.new()
+		background.bg_color = Color("#FEF2E1")
+		background.border_color = Color("#A28A72")
+		background.set_border_width_all(3)
+
+		background.corner_radius_top_left = 8
+		background.corner_radius_top_right = 8
+		background.corner_radius_bottom_left = 8
+		background.corner_radius_bottom_right = 8
+
+		background.content_margin_left = 20
+		background.content_margin_right = 20
+		background.content_margin_top = 18
+		background.content_margin_bottom = 18
+
+		dialog.add_theme_stylebox_override("panel", background)
+
+		# Texto principal
+		var label := dialog.get_label()
+		label.add_theme_color_override("font_color", Color("#5F4938"))
+		label.add_theme_font_size_override("font_size", 28)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+		# Botones
+		dialog.get_ok_button().text = "SÍ"
+		dialog.get_cancel_button().text = "NO"
+
+		_style_dialog_button(dialog.get_ok_button())
+		_style_dialog_button(dialog.get_cancel_button())
+
 		add_child(dialog)
 		dialog.popup_centered()
+
 		dialog.confirmed.connect(func(): _redeem_item(data))
+
 	else:
 		var dialog = AcceptDialog.new()
 		dialog.dialog_text = "No puedes canjear este ítem."
@@ -124,7 +173,6 @@ func _on_preview_failed(error: String):
 	current_item = ""
 
 func _redeem_item(data: Dictionary):
-	_show_toast("¡Canje exitoso! Revisa la grilla para recogerlo")
 	#print("Canjeando ítem con id:", data["modifiable_mechanic_videogame_id"])
 	var token = ManagerSession.get_token()
 	if token == "" or ManagerSession.user_data.is_empty():
@@ -157,6 +205,8 @@ func _on_redeem_success(data: Dictionary):
 		ManagerStack.save_stack_only()
 		emit_signal("item_redeemed")
 		current_item = ""
+		
+		_show_toast("¡Canje exitoso! Revisa la grilla para recogerlo")
 
 		# enviar al logger la información de gasto
 		var spent_amount = data.get("redeemed_amount", 0)
@@ -211,3 +261,41 @@ func _show_toast(message: String, duration: float = 2.0) -> void:
 	tween.tween_interval(duration)
 	tween.tween_property(toast, "modulate:a", 0.0, 0.5) # fade out
 	tween.finished.connect(func(): container.queue_free())
+
+func _style_dialog_button(button: Button) -> void:
+	button.add_theme_font_size_override("font_size", 24)
+
+	button.add_theme_color_override("font_color", Color("#FEF2E1"))
+	button.add_theme_color_override("font_hover_color", Color("#FEF2E1"))
+	button.add_theme_color_override("font_pressed_color", Color("#FEF2E1"))
+	button.add_theme_color_override("font_focus_color", Color("#FEF2E1"))
+	button.add_theme_color_override("font_disabled_color", Color("#FEF2E1"))
+
+	var normal := StyleBoxFlat.new()
+	normal.bg_color = Color("#A28A72")
+	normal.corner_radius_top_left = 6
+	normal.corner_radius_top_right = 6
+	normal.corner_radius_bottom_left = 6
+	normal.corner_radius_bottom_right = 6
+	normal.content_margin_left = 18
+	normal.content_margin_right = 18
+	normal.content_margin_top = 8
+	normal.content_margin_bottom = 8
+
+	var hover := normal.duplicate()
+	hover.bg_color = Color("#8E7661")
+
+	var pressed := normal.duplicate()
+	pressed.bg_color = Color("#765F4D")
+
+	var disabled := normal.duplicate()
+	disabled.bg_color = Color("#BFAE9D")
+
+	var focus := StyleBoxEmpty.new()
+
+	button.add_theme_stylebox_override("normal", normal)
+	button.add_theme_stylebox_override("hover", hover)
+	button.add_theme_stylebox_override("pressed", pressed)
+	button.add_theme_stylebox_override("hover_pressed", pressed)
+	button.add_theme_stylebox_override("disabled", disabled)
+	button.add_theme_stylebox_override("focus", focus)

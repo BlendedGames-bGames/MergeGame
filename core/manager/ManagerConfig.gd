@@ -52,12 +52,6 @@ func select_loaded_world(id_world: int) -> bool:
 
 		if candidate.id_world == id_world:
 			world_config = candidate
-
-			print(
-				"ManagerConfig: mundo seleccionado: ",
-				id_world
-			)
-			
 			global.current_world_dir = entry["dir"]
 			global.current_characters_dir = entry["characters"]
 			global.current_backgrounds_dir = entry["background"]
