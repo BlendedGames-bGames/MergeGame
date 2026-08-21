@@ -97,6 +97,17 @@ Para abrir el proyecto desde el código fuente:
 5. Importa y abre el proyecto.
 6. Ejecuta el juego desde el editor.
 
+## 🤖 Uso de inteligencia artificial generativa
+
+Parte de los recursos visuales utilizados en **Everyday Pieces** fueron generados mediante herramientas de inteligencia artificial generativa.
+
+Para la creación de algunas imágenes del videojuego se utilizaron:
+
+- **Google Gemini**.
+- **Microsoft Copilot**.
+
+Estos recursos fueron utilizados como parte del proceso de creación de los elementos visuales del juego.
+
 ## 🎵 Música y sonidos
 
 Este proyecto utiliza música y efectos de sonido obtenidos desde Pixabay.
@@ -215,6 +226,17 @@ To open the project from source:
 4. Locate the `project.godot` file included in the repository.
 5. Import and open the project.
 6. Run the game from the editor.
+
+## 🤖 Use of generative artificial intelligence
+
+Some of the visual assets used in **Everyday Pieces** were generated using generative artificial intelligence tools.
+
+The following tools were used to create some of the images included in the game:
+
+- **Google Gemini**.
+- **Microsoft Copilot**.
+
+These resources were used as part of the process of creating the game's visual elements.
 
 ## 🎵 Music and sound effects
 
