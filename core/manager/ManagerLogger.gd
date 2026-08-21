@@ -95,8 +95,6 @@ func _capture_log_snapshot() -> Dictionary:
 		"actions": pending_actions,
 		"start": batch_start_time if batch_start_time != "" else _current_iso8601(),
 		"end": last_event_time if last_event_time != "" else _current_iso8601(),
-		"initial_energy": batch_start_energy,
-		"final_energy": current_total_energy,
 		"points_earned": total_points_earned,
 		"points_spent": total_points_spent,
 		"redemptions": redemptions_count
@@ -122,7 +120,6 @@ func _send_energy_log():
 		"session_start": data.start,
 		"session_end": data.end,
 		"mod_version": str(global.VERSION),
-		"total_points_earned": data.points_earned,
 		"total_points_spent": data.points_spent,
 		"redemptions_count": data.redemptions,
 		"raw_log": {

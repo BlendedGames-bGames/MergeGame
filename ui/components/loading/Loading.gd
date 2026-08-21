@@ -2,7 +2,7 @@ extends Control
 class_name Loading
 
 @onready var progress_bar: ProgressBar = $VBoxContainer/ProgressBar
-@onready var status_label: Label = $VBoxContainer/StatusLabel
+@onready var status_label: Label = %StatusLabel
 
 var baseUrlContent = "https://aracelyu.github.io/game-world-data/"
 
