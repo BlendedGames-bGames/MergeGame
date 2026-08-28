@@ -1,15 +1,15 @@
 [gd_scene load_steps=21 format=3 uid="uid://ddpqe2ku2m33g"]
 
-[ext_resource type="Script" uid="uid://coout17y44k56" path="res://core/LSG/StoreLSG.gd" id="1_p02w8"]
+[ext_resource type="Script" uid="uid://coout17y44k56" path="res://core/lsg/StoreLSG.gd" id="1_p02w8"]
 [ext_resource type="Texture2D" uid="uid://doh8y8fi3f1ej" path="res://assets/iconoLSG597x595.png" id="2_2rg4d"]
 [ext_resource type="Texture2D" uid="uid://c6mp4l0b0qtb" path="res://assets/images/icon/cross-156772_1280.png" id="4_cchwo"]
-[ext_resource type="Script" uid="uid://dskgd3kd06wj1" path="res://core/LSG/ContainerLogin.gd" id="5_2go0h"]
-[ext_resource type="Script" uid="uid://dvk2bhlfole88" path="res://core/LSG/ContainerProfile.gd" id="6_ku7jm"]
+[ext_resource type="Script" uid="uid://dskgd3kd06wj1" path="res://core/lsg/ContainerLogin.gd" id="5_2go0h"]
+[ext_resource type="Script" uid="uid://dvk2bhlfole88" path="res://core/lsg/ContainerProfile.gd" id="6_ku7jm"]
 [ext_resource type="Texture2D" uid="uid://duikfh82rq3ex" path="res://assets/circulo96x96.png" id="7_irqsq"]
 [ext_resource type="FontFile" uid="uid://cnwgmqvqmwqao" path="res://assets/fonts/Nunito-BlackItalic.ttf" id="8_2rg4d"]
-[ext_resource type="Script" uid="uid://sn3250xxtdlj" path="res://core/LSG/ContainterStore.gd" id="8_gva3u"]
+[ext_resource type="Script" uid="uid://sn3250xxtdlj" path="res://core/lsg/ContainterStore.gd" id="8_gva3u"]
 [ext_resource type="Script" uid="uid://ci3gedsjyy1kq" path="res://ui/main/ScrollContainerV.gd" id="9_dnece"]
-[ext_resource type="PackedScene" uid="uid://60533x1ru0ge" path="res://core/LSG/OptionItem.tscn" id="10_2rg4d"]
+[ext_resource type="PackedScene" uid="uid://60533x1ru0ge" path="res://core/lsg/OptionItem.tscn" id="10_2rg4d"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_j6nj6"]
 font_size = 48

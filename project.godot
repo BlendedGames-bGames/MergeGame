@@ -23,7 +23,7 @@ resources_spreadsheet_view/freeze_first_column=true
 
 [application]
 
-config/name="Merge&Rest"
+config/name="Everyday Pieces"
 config/version="1.0"
 run/main_scene="uid://bbbdgppkpa2kv"
 config/features=PackedStringArray("4.4", "GL Compatibility")
@@ -38,7 +38,7 @@ ManagerBenchmark="*res://core/manager/ManagerBenchmark.gd"
 Manageruser="*res://core/manager/ManagerUser.gd"
 ManagerConfig="*res://core/manager/ManagerConfig.gd"
 ManagerLogger="*res://core/manager/ManagerLogger.gd"
-Systemfusion="*res://core/Fusion/SystemFusion.gd"
+Systemfusion="*res://core/fusion/SystemFusion.gd"
 Managernarrative="*res://core/manager/ManagerNarrative.gd"
 Managerorder="*res://core/manager/ManagerOrder.gd"
 ManagerSession="*res://core/manager/ManagerSession.gd"
@@ -63,9 +63,9 @@ folder_colors={
 "res://items/": "teal",
 "res://resource/": "orange",
 "res://system/": "blue",
-"res://system/Helpers/": "blue",
+"res://system/helpers/": "blue",
 "res://ui/": "pink",
-"res://ui/board/Grid/": "pink"
+"res://ui/board/grid/": "pink"
 }
 
 [gui]

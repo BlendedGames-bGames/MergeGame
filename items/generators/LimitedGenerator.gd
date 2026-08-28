@@ -34,7 +34,7 @@ func generate_item() -> ItemBase:
 			if item == null:
 				print("generate_item: id no encontrado en world_config: " + gen_item.id)
 				return null
-			var new_item = item.duplicate(true)
+			var new_item = item.duplicate(true) as ItemBase
 			if new_item is ItemGenerator:
 				new_item.initialize_runtime()
 			uses_current -= 1

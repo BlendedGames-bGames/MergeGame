@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://da6i1m00omp67"]
 
-[ext_resource type="Script" uid="uid://0uuabtn0b4aw" path="res://ui/board/Grid/Grid.gd" id="1_0nhro"]
-[ext_resource type="PackedScene" uid="uid://bn3t1g2rx366h" path="res://ui/board/Grid/Slot.tscn" id="2_p1wbd"]
+[ext_resource type="Script" uid="uid://0uuabtn0b4aw" path="res://ui/board/grid/Grid.gd" id="1_0nhro"]
+[ext_resource type="PackedScene" uid="uid://bn3t1g2rx366h" path="res://ui/board/grid/Slot.tscn" id="2_p1wbd"]
 [ext_resource type="FontFile" uid="uid://bktt408xlj7y8" path="res://assets/fonts/Nunito-Black.ttf" id="3_s8nyg"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_thgtn"]

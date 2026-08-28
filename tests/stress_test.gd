@@ -344,7 +344,7 @@ func run_inventory_moves(count: int) -> void:
 		if item == null:
 			continue
 
-		grid.add_item_to_inventory(item)
+		grid.add_item_to_inventory(slot)
 		moves_done += 1
 
 		if moves_done % 20 == 0:

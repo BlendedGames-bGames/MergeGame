@@ -9,6 +9,10 @@ signal item_redeemed() # para actualizar el icono si se canjea en board
 @onready var button_goback : Button = %ButtonGoback
 @onready var vboxcontainer : VBoxContainer = %VBoxContainerOptionItem
 
+var selected_button : Button = null
+var original_style : StyleBox = null
+var original_hover : StyleBox = null
+
 var current_item : String = ""# id del item
 
 func _ready() -> void:
@@ -74,10 +78,10 @@ func _fill_store():
 				option.icon = item_ref.icono
 		vboxcontainer.add_child(option)
 		var local_store_item = s_item
-		option.pressed.connect(func(): _on_item_pressed(local_store_item))
+		option.pressed.connect(func(): _on_item_pressed(local_store_item, option))
 		
 		
-func _on_item_pressed(s_item):
+func _on_item_pressed(s_item, button : Button):
 	ManagerAudio.play_sfx(preload("res://assets/sound/sfx/freesound_gamestudio-button-394464.ogg"))
 	var token = ManagerSession.get_token()
 	if token == "" or ManagerSession.user_data.is_empty():
@@ -90,6 +94,23 @@ func _on_item_pressed(s_item):
 		add_child(dialog)
 		dialog.popup_centered()
 		return
+			
+	# Guardar referencia y estilo original
+	selected_button = button
+	original_style = button.get_theme_stylebox("normal")
+	original_hover = button.get_theme_stylebox("hover")
+	
+	# Tomar el estilo de hover y aplicarlo como normal
+	if original_hover:
+		button.add_theme_stylebox_override("normal", original_hover)
+		
+	 # deshabilitar hover
+	for child in vboxcontainer.get_children():
+		if child is Button and child != button:
+			child.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	
+	# Mantener el seleccionado activo
+	button.mouse_filter = Control.MOUSE_FILTER_STOP
 
 	# Construir el body con los datos del ítem
 	var item_data = {
@@ -156,7 +177,14 @@ func _on_preview_success(data: Dictionary):
 		add_child(dialog)
 		dialog.popup_centered()
 
-		dialog.confirmed.connect(func(): _redeem_item(data))
+		dialog.confirmed.connect(func(): 
+			_redeem_item(data)
+			_restore_button_style()
+			)
+			
+		dialog.canceled.connect(func():
+			_restore_button_style()
+		)
 
 	else:
 		var dialog = AcceptDialog.new()
@@ -299,3 +327,18 @@ func _style_dialog_button(button: Button) -> void:
 	button.add_theme_stylebox_override("hover_pressed", pressed)
 	button.add_theme_stylebox_override("disabled", disabled)
 	button.add_theme_stylebox_override("focus", focus)
+
+
+func _restore_button_style():
+	# Restaurar hover en todos
+	for child in vboxcontainer.get_children():
+		if child is Button:
+			child.mouse_filter = Control.MOUSE_FILTER_STOP
+	
+	if selected_button and original_style and original_hover:
+		selected_button.add_theme_stylebox_override("normal", original_style)
+		selected_button.add_theme_stylebox_override("hover", original_hover)
+	
+	selected_button = null
+	original_style = null
+	original_hover = null

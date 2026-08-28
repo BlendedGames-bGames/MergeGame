@@ -1,7 +1,7 @@
 [gd_scene load_steps=4 format=3 uid="uid://b6ndklertjeuk"]
 
-[ext_resource type="Script" uid="uid://jss0es77hi0t" path="res://ui/inventory/Inventory.gd" id="1_f2wft"]
-[ext_resource type="PackedScene" uid="uid://bn3t1g2rx366h" path="res://ui/board/Grid/Slot.tscn" id="2_2k1b4"]
+[ext_resource type="Script" uid="uid://jss0es77hi0t" path="res://ui/components/inventory/Inventory.gd" id="1_f2wft"]
+[ext_resource type="PackedScene" uid="uid://bn3t1g2rx366h" path="res://ui/board/grid/Slot.tscn" id="2_2k1b4"]
 [ext_resource type="Texture2D" uid="uid://c6mp4l0b0qtb" path="res://assets/images/icon/cross-156772_1280.png" id="2_jv1su"]
 
 [node name="Inventory" type="PanelContainer" groups=["inventory_panel"]]

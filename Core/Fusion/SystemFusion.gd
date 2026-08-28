@@ -43,10 +43,19 @@ func is_fusion(item_a: ItemBase, item_b: ItemBase) -> Dictionary:
 	var key = _get_fusion_key(item_a, item_b)
 	var fusion_rules = ManagerConfig.world_config.get_fusion_rules()
 	if fusion_rules.has(key):
+		var item_template: ItemBase = fusion_rules[key]
+		if item_template == null:
+			return {}
+
+		var new_item := item_template.duplicate(true) as ItemBase
+		if new_item == null:
+			push_error("No se pudo duplicar el resultado de fusión: %s" % key)
+			return {}
+
 		return {
 			"type": "fusion",
-			"items": [fusion_rules[key]] 
-		}	
+			"items": [new_item]
+		}
 	
 	return {}
 	

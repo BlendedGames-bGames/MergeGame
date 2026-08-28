@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://dkb58r12ar8ut"]
 
-[ext_resource type="Script" uid="uid://c0unodppgpvp1" path="res://ui/board/ItemData/ItemData.gd" id="1_wrqni"]
+[ext_resource type="Script" uid="uid://c0unodppgpvp1" path="res://ui/board/itemData/ItemData.gd" id="1_wrqni"]
 [ext_resource type="FontFile" uid="uid://b86l8jv8kmoq3" path="res://assets/fonts/Nunito-Bold.ttf" id="2_yovwl"]
 [ext_resource type="Texture2D" uid="uid://c0nthxtxxgv36" path="res://assets/images/icon/coin.png" id="3_ixmc6"]
 [ext_resource type="Texture2D" uid="uid://bg6gyb4ug1ljq" path="res://assets/images/icon/info-symbol-vector-graphics.png" id="4_wpp5h"]

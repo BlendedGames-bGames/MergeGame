@@ -1,12 +1,12 @@
 [gd_resource type="Resource" script_class="WorldConfig" load_steps=23 format=3 uid="uid://b6181pnve6cf1"]
 
 [ext_resource type="Script" uid="uid://bsyqx6np0a7fs" path="res://items/ItemBase.gd" id="1_6mwh1"]
-[ext_resource type="Script" uid="uid://c5msf3pcm12ru" path="res://core/Fusion/FusionItem.gd" id="1_gpc5x"]
+[ext_resource type="Script" uid="uid://c5msf3pcm12ru" path="res://core/fusion/FusionItem.gd" id="1_gpc5x"]
 [ext_resource type="Script" uid="uid://dtbhwvt0gwqox" path="res://resource/CharacterData.gd" id="2_7qksu"]
 [ext_resource type="Script" uid="uid://b406whs00a580" path="res://items/generators/GeneratorProb.gd" id="2_bngum"]
-[ext_resource type="Script" uid="uid://qdj4rkdhgmqj" path="res://core/World/WorldConfig.gd" id="3_bngum"]
+[ext_resource type="Script" uid="uid://qdj4rkdhgmqj" path="res://core/world/WorldConfig.gd" id="3_bngum"]
 [ext_resource type="Script" uid="uid://c47selptss5pr" path="res://items/generators/ItemGenerator.gd" id="3_ie3ih"]
-[ext_resource type="Script" uid="uid://buvflakvlvfn4" path="res://core/Fusion/FusionConfig.gd" id="3_ierio"]
+[ext_resource type="Script" uid="uid://buvflakvlvfn4" path="res://core/fusion/FusionConfig.gd" id="3_ierio"]
 [ext_resource type="Script" uid="uid://dpjfhqpjc3pst" path="res://resource/grid/GridSlotConfig.gd" id="4_q2ip3"]
 [ext_resource type="Script" uid="uid://bfp8a5ngpgua8" path="res://resource/grid/GridConfig.gd" id="5_kqevs"]
 

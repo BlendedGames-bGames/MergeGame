@@ -424,25 +424,36 @@ func _can_generate(
 	slot: Slot,
 	require_selection: bool = true
 ) -> bool:
+
 	if not _is_generator_item(item):
+		print("GENERATE FAIL: no es generador")
 		return false
 
 	if slot == null:
+		print("GENERATE FAIL: slot null")
 		return false
 
-	# Un generador ubicado en un slot con bloqueo parcial
-	# o completo no puede producir ítems.
 	if _is_generator_slot_blocked(slot):
+		print("GENERATE FAIL: slot bloqueado")
 		return false
 
 	if require_selection:
-		if selected_slot == null or selected_slot != slot:
+		if selected_slot == null:
+			print("GENERATE FAIL: selected_slot null")
+			return false
+
+		if selected_slot != slot:
+			print("GENERATE FAIL: selected_slot != slot")
 			return false
 
 	if not item.can_generate():
+		print("GENERATE FAIL: item.can_generate() == false | ", item.get_item_id(),
+			" instance_id=", item.get_instance_id()
+		)
 		return false
 
 	if gridItems.is_full():
+		print("GENERATE FAIL: GridItems dice que está llena")
 		return false
 
 	return true
@@ -458,6 +469,13 @@ func _generate_from_generator(
 		return {
 			"ok": false,
 			"error": "El slot del generador es nulo"
+		}
+
+	if Manageruser.get_total_energy() <= 0:
+		return {
+			"ok": false,
+			"type": "no_energy",
+			"error": "No tienes energía suficiente"
 		}
 
 	if _is_generator_slot_blocked(generator_slot_node):
@@ -560,7 +578,15 @@ func _on_slot_item_clicked(item: ItemBase, slot: Slot) -> void:
 	if selected_slot == slot:
 		# Generadores (normal o limitado)
 		if item.is_item_generator() or item is LimitedGenerator:
-			add_item_to_grid(item, slot, false, true, false)
+			var result := add_item_to_grid(item, slot, false, true, false)
+			
+			if not result.get("ok", false):
+				match String(result.get("type", "")):
+					"no_energy":
+						_show_grid_message("¡No tienes energía!")
+					"blocked":
+						_show_grid_message("¡Este generador está bloqueado!")
+				return
 
 			# Revisar qué quedó en el slot después de generar
 			if slot.is_slot_empty():
@@ -806,4 +832,26 @@ func _is_generator_slot_blocked(slot: Slot) -> bool:
 	return (
 		slot.get_slot_bloqueo() != null
 		or slot.get_slot_bloqueo_completo() != null
+	)
+
+func _show_grid_message(text: String) -> void:
+	if label_aviso.visible and label_aviso.text == text:
+		return
+
+	label_aviso.text = text
+	label_aviso.visible = true
+	label_aviso.modulate.a = 1.0
+	label_aviso.position.y = 200
+
+	var tween := create_tween()
+	tween.set_trans(Tween.TRANS_SINE)
+	tween.set_ease(Tween.EASE_OUT)
+
+	tween.tween_property(label_aviso, "position:y", 160, 0.4)
+	tween.tween_interval(0.8)
+	tween.tween_property(label_aviso, "modulate:a", 0.0, 0.6)
+	tween.tween_property(label_aviso, "position:y", 180, 0.6)
+
+	tween.finished.connect(func():
+		label_aviso.visible = false
 	)
