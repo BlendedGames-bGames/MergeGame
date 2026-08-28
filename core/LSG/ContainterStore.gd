@@ -63,7 +63,7 @@ func _fill_store():
 		vboxcontainer.add_child(message)
 		return
 
-	var option_item_scene = preload("res://core/LSG/OptionItem.tscn")
+	var option_item_scene = preload("res://core/lsg/OptionItem.tscn")
 	for s_item in store.list_store:
 		var option = option_item_scene.instantiate()
 		var item_ref = ManagerConfig.world_config.get_item_by_id(s_item.id)
