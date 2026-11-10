@@ -9,9 +9,7 @@ signal scene_data_loaded(data: Dictionary, ok: bool) # traer metadata de la esce
 signal scene_dialogue_loaded(data: Dictionary, ok: bool) # traer la escena con el dialogo
 signal status_server(ok: bool)
 
-var baseUrl = "https://modulonarrativa.onrender.com"
-var dialogueBaseUrl = baseUrl + "/api/game"
-
+var dialogueBaseUrl = ManagerApi.baseUrlStory + "/api/game"
 
 func _ready():
 	add_child(req_info)
@@ -24,7 +22,7 @@ func _ready():
 func get_status_server():
 	if req_health.get_http_client_status() == HTTPClient.STATUS_REQUESTING:
 		return
-	var url = "%s/api/health" % [baseUrl]
+	var url = "%s/api/health" % [ManagerApi.baseUrlStory]
 	req_health.request(url)
 
 func get_start_info(story_id: int):

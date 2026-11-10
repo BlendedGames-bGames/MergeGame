@@ -4,8 +4,6 @@ class_name Loading
 @onready var progress_bar: ProgressBar = $VBoxContainer/ProgressBar
 @onready var status_label: Label = %StatusLabel
 
-var baseUrlContent = "https://aracelyu.github.io/game-world-data/"
-
 func _ready() -> void:
 	progress_bar.value = 0
 	status_label.text = "Cargando mundos..."
@@ -16,7 +14,7 @@ func _ready() -> void:
 
 '''Método para traer los mundos'''
 func _load_worlds() -> void:
-	var url = baseUrlContent + "worlds.json"
+	var url = ManagerApi.baseUrlContent + "worlds.json"
 	var json_worlds = await ManagerApi.api_content_game.load_json(url)
 
 	var total = json_worlds.size()
@@ -31,10 +29,10 @@ func _load_worlds() -> void:
 		var entry: Dictionary = {
 			"dir": dir,
 			"json": ManagerApi.api_content_game.get_world_json(dir, file),
-			"characters": baseUrlContent + dir + "/assets/characters/",
-			"background": baseUrlContent + dir + "/assets/background/",
-			"items": baseUrlContent + dir + "/assets/items/",
-			"other": baseUrlContent + dir + "/assets/other/"
+			"characters": ManagerApi.baseUrlContent + dir + "/assets/characters/",
+			"background": ManagerApi.baseUrlContent + dir + "/assets/background/",
+			"items": ManagerApi.baseUrlContent + dir + "/assets/items/",
+			"other": ManagerApi.baseUrlContent + dir + "/assets/other/"
 		}
 
 		var world_json = await ManagerApi.api_content_game.load_json(entry["json"])

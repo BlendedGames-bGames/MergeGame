@@ -1,8 +1,6 @@
 extends Node
 class_name ApiContentGame
 
-var baseUrlContent = "https://aracelyu.github.io/game-world-data/"
-
 # Cache para texturas ya descargadas
 var cache_textures: Dictionary = {}
 
@@ -205,7 +203,7 @@ func _on_download_finished(
 
 # Devuelve la URL completa del JSON del mundo
 func get_world_json(dir: String, file: String) -> String:
-	return baseUrlContent + dir + "/" + file
+	return ManagerApi.baseUrlContent + dir + "/" + file
 
 func get_texture(url:String) -> Texture2D:
 	return cache_textures.get(url)
