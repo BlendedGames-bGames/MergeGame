@@ -2,7 +2,7 @@ extends Node
 # autoload de ManagerApi
 
 # urls
-var baseUrlContent = "https://aracelyu.github.io/MergeGame-game-world-data/"
+var baseUrlContent = "https://blendedgames-bgames.github.io/MergeGame-game-world-data/"
 var baseUrlStory = "https://modulonarrativa.onrender.com"
 var baseAuth: String = "https://lsg.diinf.usach.cl/lsg-auth"
 var baseCore = "https://lsg.diinf.usach.cl/lsg-core-api"
